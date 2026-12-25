@@ -283,6 +283,13 @@
     ytBtn.rel = 'noopener';
     contactActions.appendChild(ytBtn);
   }
+  if (site.tiktok) {
+    var tkBtn = el('a', 'btn btn-ghost', esc(contact.tiktokLabel || 'تيك توك'));
+    tkBtn.href = site.tiktok;
+    tkBtn.target = '_blank';
+    tkBtn.rel = 'noopener';
+    contactActions.appendChild(tkBtn);
+  }
   if (site.phone) {
     var ph = el('a', 'contact-phone', esc(site.phone));
     ph.href = 'tel:' + String(site.phone).replace(/\s/g, '');
@@ -307,6 +314,20 @@
   waFoot.target = '_blank';
   waFoot.rel = 'noopener';
   fl.appendChild(waFoot);
+  if (site.youtube) {
+    var ytFoot = el('a', null, 'يوتيوب');
+    ytFoot.href = site.youtube;
+    ytFoot.target = '_blank';
+    ytFoot.rel = 'noopener';
+    fl.appendChild(ytFoot);
+  }
+  if (site.tiktok) {
+    var tkFoot = el('a', null, 'تيك توك');
+    tkFoot.href = site.tiktok;
+    tkFoot.target = '_blank';
+    tkFoot.rel = 'noopener';
+    fl.appendChild(tkFoot);
+  }
 
   /* ---------- الهيدر والقائمة ---------- */
   var header = $('#site-header');
