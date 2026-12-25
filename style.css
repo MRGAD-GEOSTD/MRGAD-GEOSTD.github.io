@@ -72,6 +72,7 @@ h2{font-size:clamp(24px,4.6vw,38px);color:var(--ink)}
 .lead{color:var(--ink-soft);font-size:16.5px;margin-top:12px;max-width:62ch}
 
 .section{padding:clamp(52px,7vw,96px) 0}
+section[id],#top{scroll-margin-top:82px}
 .section-head{max-width:70ch;margin-bottom:34px}
 
 .btn{
