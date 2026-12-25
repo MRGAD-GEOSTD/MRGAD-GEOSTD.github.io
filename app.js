@@ -61,6 +61,11 @@
   var hero = D.hero || {};
   if (hero.eyebrow) $('#hero-eyebrow').textContent = hero.eyebrow;
   if (hero.title) $('#hero-title').textContent = hero.title;
+  if (hero.tagline) {
+    var tag = el('p', 'hero-tagline', esc(hero.tagline));
+    var h1 = $('#hero-title');
+    h1.parentNode.insertBefore(tag, h1.nextSibling);
+  }
   if (hero.lead) $('#hero-lead').textContent = hero.lead;
 
   var heroActions = $('#hero-actions');
