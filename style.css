@@ -265,6 +265,15 @@ section[id],#top{scroll-margin-top:82px}
   transition:transform .5s var(--ease);
 }
 .game-card:hover .game-media img{transform:scale(1.045)}
+.game-media.no-cover{
+  aspect-ratio:3/4;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--navy-800),var(--navy-600));
+  padding:18px;text-align:center;
+}
+.game-media.no-cover span{
+  font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;font-weight:700;
+  color:var(--gold-2);line-height:1.6;
+}
 .game-grade{
   font-family:"Noto Kufi Arabic",sans-serif;font-size:12px;font-weight:700;
   color:#96751b;letter-spacing:.2px;margin-bottom:2px;
