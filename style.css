@@ -172,7 +172,15 @@ section[id],#top{scroll-margin-top:82px}
 .hero h1{
   font-size:clamp(29px,6.4vw,52px);
   font-weight:800;color:#fff;letter-spacing:-.5px;
-  margin-bottom:18px;
+  margin-bottom:10px;
+}
+.hero-tagline{
+  font-family:"Noto Kufi Arabic",sans-serif;
+  font-size:clamp(16px,3.6vw,22px);
+  font-weight:600;
+  color:var(--gold-2);
+  line-height:1.6;
+  margin:0 0 16px;
 }
 .hero-lead{color:rgba(255,255,255,.80);font-size:clamp(15.5px,2.2vw,18px);max-width:54ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
