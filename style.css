@@ -234,6 +234,22 @@ section[id],#top{scroll-margin-top:82px}
 .chip[aria-pressed="true"]{background:var(--navy-800);color:#fff;border-color:var(--navy-800);box-shadow:0 8px 20px rgba(8,21,39,.18)}
 
 .games-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.coming-soon{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:fit-content;max-width:100%;margin:26px auto 0;
+  padding:10px 22px;border-radius:999px;
+  font-family:"Noto Kufi Arabic",sans-serif;font-size:14px;font-weight:600;
+  color:var(--navy-800);background:#fff;
+  border:1.5px solid var(--gold-dim);
+  box-shadow:0 10px 26px rgba(8,21,39,.07);
+  text-align:center;
+}
+.coming-soon[hidden]{display:none}
+.coming-soon::before{
+  content:"";width:8px;height:8px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));
+  box-shadow:0 0 0 4px rgba(212,175,55,.16);
+}
 .game-card{
   display:flex;flex-direction:column;
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);
