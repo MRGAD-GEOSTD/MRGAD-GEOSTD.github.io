@@ -64,7 +64,7 @@ window.MRGAD_DATA = {
      url:   رابط اللعبة                                                      */
   games: {
     eyebrow: 'قسم الألعاب',
-    title: 'أربع ألعاب كاملة على منهج الوزارة',
+    title: 'ست ألعاب كاملة على منهج الوزارة',
     lead: 'كل لعبة فيها مراحل باسم الدروس، امتحان شامل في الآخر، وشهادة باسم الطالب. الطالب يكتب اسمه ويلعب.',
     comingSoon: 'قريبًا باقي المراحل والصفوف',   /* السطر اللي تحت الألعاب — سيبه فاضي لو مش عايزه يظهر */
     items: [
@@ -93,12 +93,28 @@ window.MRGAD_DATA = {
         url: 'https://mrgad-geostd.github.io/mr-gad-genius-g6/'
       },
       {
+        grade: 'أولى إعدادي',
+        stage: 'إعدادي',
+        title: 'بعثة الأطلس الأفريقي',
+        note: '١٣ محطة على خرائط أفريقيا ومصر + امتحان شامل',
+        cover: 'https://mrgad-geostd.github.io/mr-gad-genius-prep1/assets/cover.jpg',
+        url: 'https://mrgad-geostd.github.io/mr-gad-genius-prep1/'
+      },
+      {
         grade: 'تانية إعدادي',
         stage: 'إعدادي',
         title: 'رحلة في قارتي آسيا وأوروبا',
         note: '١٢ محطة على خريطة آسيا وأوروبا',
         cover: 'https://mrgad-geostd.github.io/mr-gad-genius-prep2/assets/cover.jpg',
         url: 'https://mrgad-geostd.github.io/mr-gad-genius-prep2/'
+      },
+      {
+        grade: 'ثالثة إعدادي',
+        stage: 'إعدادي',
+        title: 'أطلس الزمن',
+        note: '١٥ محطة على خرائط العالم + امتحان شامل',
+        cover: 'https://mrgad-geostd.github.io/mr-gad-genius-prep3/assets/cover.jpg',
+        url: 'https://mrgad-geostd.github.io/mr-gad-genius-prep3/'
       }
     ]
   },
