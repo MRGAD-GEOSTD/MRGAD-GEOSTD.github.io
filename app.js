@@ -259,6 +259,49 @@
     channel.parentNode.hidden = true;
   }
 
+  /* ---------- تيك توك ---------- */
+  var ttCfg = D.tiktok || {};
+  var ttItems = list(ttCfg.items);
+  var ttSection = $('#tiktok');
+  if (!ttItems.length) {
+    if (ttSection) ttSection.hidden = true;
+  } else {
+    head('tiktok', ttCfg);
+    var ttGrid = $('#tiktok-grid');
+    var ttHandle = String(ttCfg.handle || '').replace(/^@/, '') || 'gemygad97';
+    ttItems.forEach(function (it) {
+      var card = el('article', 'tt-card reveal');
+      var frame = el('div', 'tt-frame');
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.tiktok.com/player/v1/' + it.videoId +
+        '?autoplay=0&loop=0&rel=0&music_info=0&description=0';
+      iframe.title = it.title || 'فيديو تيك توك';
+      iframe.loading = 'lazy';
+      iframe.allow = 'encrypted-media; picture-in-picture; fullscreen; clipboard-write';
+      iframe.allowFullscreen = true;
+      frame.appendChild(iframe);
+      card.appendChild(frame);
+
+      var meta = el('div', 'tt-meta');
+      if (it.type) meta.appendChild(el('span', 'tt-type', esc(it.type)));
+      if (it.title) meta.appendChild(el('h3', null, esc(it.title)));
+      var open = el('a', 'tt-open', 'افتح على تيك توك <span class="arrow">←</span>');
+      open.href = 'https://www.tiktok.com/@' + ttHandle + '/video/' + it.videoId;
+      open.target = '_blank';
+      open.rel = 'noopener';
+      meta.appendChild(open);
+      card.appendChild(meta);
+      ttGrid.appendChild(card);
+    });
+    var ttChannel = $('#tiktok-channel');
+    if (ttChannel) {
+      ttChannel.href = ttCfg.url || site.tiktok || '#';
+      ttChannel.target = '_blank';
+      ttChannel.rel = 'noopener';
+      if (ttCfg.ctaLabel) ttChannel.textContent = ttCfg.ctaLabel;
+    }
+  }
+
   /* ---------- الملفات ---------- */
   var filesCfg = D.files || {};
   head('files', filesCfg);
@@ -294,6 +337,13 @@
     tkBtn.target = '_blank';
     tkBtn.rel = 'noopener';
     contactActions.appendChild(tkBtn);
+  }
+  if (site.facebook) {
+    var fbBtn = el('a', 'btn btn-ghost', esc(contact.facebookLabel || 'فيسبوك'));
+    fbBtn.href = site.facebook;
+    fbBtn.target = '_blank';
+    fbBtn.rel = 'noopener';
+    contactActions.appendChild(fbBtn);
   }
   if (site.phone) {
     var ph = el('a', 'contact-phone', esc(site.phone));
@@ -332,6 +382,14 @@
     tkFoot.target = '_blank';
     tkFoot.rel = 'noopener';
     fl.appendChild(tkFoot);
+  }
+
+  if (site.facebook) {
+    var fbFoot = el('a', null, 'فيسبوك');
+    fbFoot.href = site.facebook;
+    fbFoot.target = '_blank';
+    fbFoot.rel = 'noopener';
+    fl.appendChild(fbFoot);
   }
 
   /* ---------- الهيدر والقائمة ---------- */
