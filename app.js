@@ -166,6 +166,10 @@
       img.src = g.cover;
       img.alt = 'غلاف لعبة ' + (g.grade || '');
       img.loading = 'lazy';
+      img.addEventListener('error', function () {
+        media.classList.add('no-cover');
+        media.innerHTML = '<span>' + esc(g.grade || '') + '</span>';
+      });
       media.appendChild(img);
     }
     var body = el('div', 'game-body');
