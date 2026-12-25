@@ -449,6 +449,10 @@ section[id],#top{scroll-margin-top:82px}
 }
 
 @media (max-width:900px){
-  .tt-strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 12px;margin-inline:-20px}
-  .tt-strip .tt-card{flex:0 0 72%;scroll-snap-align:center}
+  .tt-strip{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:2px 20px 12px;margin-inline:-20px;scroll-padding-inline:20px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .tt-strip .tt-card{flex:0 0 72%;scroll-snap-align:start}
 }
