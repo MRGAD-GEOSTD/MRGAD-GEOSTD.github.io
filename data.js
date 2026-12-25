@@ -22,7 +22,9 @@ window.MRGAD_DATA = {
     whatsapp: '201155661264',             /* رقم الواتساب بصيغة دولية من غير + وبدون مسافات */
     whatsappMessage: 'السلام عليكم مستر جاد، جاي من منصة مستر جاد',
     youtube: 'https://www.youtube.com/@MRGAD_Studies',
-    youtubeName: 'MR. GAD على يوتيوب'
+    youtubeName: 'MR. GAD على يوتيوب',
+    tiktok: 'https://www.tiktok.com/@gemygad97',   /* حساب التيك توك */
+    tiktokName: '@gemygad97'
   },
 
   /* ---------- ٢) أول الصفحة (الهيرو) ---------- */
@@ -162,7 +164,8 @@ window.MRGAD_DATA = {
     title: 'تحب تحجز أو تسأل على حاجة؟',
     lead: 'كلّمنا على الواتساب في أي وقت، وهنرد عليك بأسرع وقت.',
     ctaLabel: 'كلّمنا على واتساب',
-    youtubeLabel: 'قناة يوتيوب'
+    youtubeLabel: 'قناة يوتيوب',
+    tiktokLabel: 'تيك توك'
   },
 
   footer: {
