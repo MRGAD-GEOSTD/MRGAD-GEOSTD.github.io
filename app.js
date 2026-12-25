@@ -137,6 +137,16 @@
   head('games', gamesCfg);
   if (!games.length) $('#games').hidden = true;
 
+  var coming = $('#games-coming');
+  if (coming) {
+    if (gamesCfg.comingSoon) {
+      coming.textContent = gamesCfg.comingSoon;
+      coming.hidden = false;
+    } else {
+      coming.hidden = true;
+    }
+  }
+
   var grid = $('#games-grid');
   var stages = [];
   games.forEach(function (g) {
