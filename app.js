@@ -25,9 +25,9 @@
     return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   }
   function list(v) { return Array.isArray(v) ? v : []; }
-  function waLink() {
+  function waLink(customText) {
     var base = 'https://wa.me/' + (site.whatsapp || '');
-    var msg = site.whatsappMessage;
+    var msg = customText || site.whatsappMessage;
     return msg ? base + '?text=' + encodeURIComponent(msg) : base;
   }
   function ytThumb(id) { return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; }
@@ -328,6 +328,49 @@
     filesGrid.appendChild(card);
   });
   if (!filesItems.length) $('#files').hidden = true;
+
+  /* ---------- عيّنات مجانية ---------- */
+  var samplesCfg = D.samples || {};
+  var sampleItems = list(samplesCfg.items);
+  var samplesSection = $('#samples');
+  if (!sampleItems.length) {
+    if (samplesSection) samplesSection.hidden = true;
+  } else {
+    head('samples', samplesCfg);
+    var samplesGrid = $('#samples-grid');
+    sampleItems.forEach(function (it) {
+      var card = el('article', 'sample-card reveal');
+
+      var link = el('a', 'sample-media');
+      link.href = it.image || '#';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      var img = document.createElement('img');
+      img.src = it.image || '';
+      img.alt = 'عينة مطوية ' + (it.grade || '');
+      img.loading = 'lazy';
+      link.appendChild(img);
+      link.appendChild(el('span', 'sample-zoom', 'افتح بالحجم الكامل'));
+      card.appendChild(link);
+
+      var body = el('div', 'sample-body');
+      if (it.grade) body.appendChild(el('span', 'sample-grade', esc(it.grade)));
+      if (it.title) body.appendChild(el('h3', null, esc(it.title)));
+      var cta = el('a', 'btn btn-dark sample-cta', esc(samplesCfg.ctaLabel || 'اطلب النسخة الكاملة'));
+      cta.href = waLink(it.grade ? 'السلام عليكم مستر جاد، عايز النسخة الكاملة — ' + it.grade : '');
+      cta.target = '_blank';
+      cta.rel = 'noopener';
+      body.appendChild(cta);
+      card.appendChild(body);
+
+      samplesGrid.appendChild(card);
+    });
+    var samplesNote = $('#samples-note');
+    if (samplesNote) {
+      if (samplesCfg.note) samplesNote.textContent = samplesCfg.note;
+      else samplesNote.hidden = true;
+    }
+  }
 
   /* ---------- التواصل ---------- */
   var contact = D.contact || {};
