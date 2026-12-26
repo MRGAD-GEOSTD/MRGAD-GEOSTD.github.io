@@ -406,6 +406,36 @@ section[id],#top{scroll-margin-top:82px}
   letter-spacing:1px;
 }
 
+/* ---------- عيّنات مجانية ---------- */
+.samples{background:linear-gradient(180deg,var(--cream),#fffdf8)}
+.samples-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sample-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-1);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;
+}
+.sample-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);border-color:var(--gold-dim)}
+.sample-media{position:relative;display:block;overflow:hidden;background:var(--navy-800)}
+.sample-media img{width:100%;aspect-ratio:1600/1131;object-fit:cover;transition:transform .5s var(--ease)}
+.sample-card:hover .sample-media img{transform:scale(1.02)}
+.sample-zoom{
+  position:absolute;inset-inline-start:12px;bottom:12px;
+  font-family:"Noto Kufi Arabic",sans-serif;font-size:11.5px;font-weight:600;
+  color:var(--navy-900);background:rgba(255,255,255,.92);
+  padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(8,21,39,.18);
+}
+.sample-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sample-grade{
+  font-family:"Noto Kufi Arabic",sans-serif;font-size:12px;font-weight:700;
+  color:#96751b;letter-spacing:.2px;
+}
+.sample-body h3{font-size:16px;color:var(--ink)}
+.sample-cta{margin-top:auto;align-self:flex-start;padding:11px 20px;font-size:13.5px}
+.samples-note{
+  margin-top:18px;text-align:center;font-size:13.5px;color:var(--muted);
+}
+
 /* ---------- الفوتر ---------- */
 .site-footer{background:var(--navy-950);color:rgba(255,255,255,.66);padding:36px 0}
 .footer-inner{display:grid;gap:14px}
@@ -471,6 +501,11 @@ section[id],#top{scroll-margin-top:82px}
   .game-grade{font-size:11px}
   .files-grid{gap:12px}
   .file-card{padding:18px 15px}
+}
+
+@media (max-width:760px){
+  .samples-grid{grid-template-columns:1fr;gap:16px}
+  .sample-cta{align-self:stretch;justify-content:center}
 }
 
 @media (max-width:900px){
