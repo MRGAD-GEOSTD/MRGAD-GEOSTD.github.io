@@ -3,170 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة متابعة «عباقرة الدراسات» | مهندس الدراسات</title>
-<meta name="description" content="أرقام حقيقية لمشاركة الطلاب في ألعاب عباقرة الدراسات مع مستر جاد — تتحدّث تلقائيًا من شيت التسجيل.">
-<meta name="theme-color" content="#0B1F3A">
+<title>لوحة أبطال «عباقرة الدراسات» | مهندس الدراسات</title>
+<meta name="description" content="أرقام حقيقية لمشاركة الطلاب في ألعاب عباقرة الدراسات مع مستر جاد — لوحة شرف، توزيع الصفوف، وآخر اللي خلّصوا التحدي.">
+<meta name="theme-color" content="#0B2545">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23081527'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23D4AF37' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B2545'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23E8B931' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0B1F3A; --navy2:#12395c; --gold:#D4AF37; --gold2:#B8912A;
-  --cream:#FDF8EE; --ink:#12243a; --muted:#6b7c90; --line:#e6dfcd;
-  --teal:#0E8A7D; --coral:#D9603B; --violet:#6B4FA0;
+  --navy:#0B2545; --navy2:#1B4F72; --navy3:#12395c;
+  --gold:#E8B931; --gold2:#C79A1E; --gold-soft:#F6E3A8;
+  --cream:#FDF8EE; --cream2:#F7EFDD;
+  --ink:#12243a; --muted:#6b7c90; --line:#e8dfc9;
+  --teal:#0E8A7D; --coral:#D9603B; --violet:#6B4FA0; --sky:#2E86AB;
+  --radius:20px;
+  --shadow:0 14px 30px -22px rgba(11,37,69,.55);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:var(--cream); color:var(--ink);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(232,185,49,.14), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(27,79,114,.10), transparent 45%),
+    var(--cream);
+  color:var(--ink);
   font-family:"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-  line-height:1.6;
+  line-height:1.65; font-size:16px;
+  -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-header.top{
-  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);
-  color:#fff;padding:26px 0 30px;border-bottom:5px solid var(--gold);
+h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif; line-height:1.35; margin:0}
+.wrap{width:100%; max-width:1100px; margin:0 auto; padding:0 16px}
+
+/* ===== header ===== */
+.hero-head{
+  position:relative; overflow:hidden; color:#fff;
+  background:linear-gradient(160deg,#0B2545 0%,#12395c 55%,#1B4F72 100%);
+  padding:22px 0 26px;
+  border-bottom:5px solid var(--gold);
 }
-.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand-txt b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:20px;letter-spacing:.2px}
-.brand-txt span{display:block;font-size:13px;color:#cfd8e3}
-header.top h1{font-size:clamp(22px,4.2vw,32px);margin:18px 0 6px;line-height:1.35}
-header.top p{margin:0;color:#d9e2ec;font-size:14px}
-.live{display:inline-flex;align-items:center;gap:7px;background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.5);color:#F3E3B0;border-radius:999px;padding:5px 12px;font-size:12px;margin-top:14px}
-.dot{width:8px;height:8px;border-radius:50%;background:#5BE49B;box-shadow:0 0 0 0 rgba(91,228,155,.7);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,228,155,.55)}70%{box-shadow:0 0 0 9px rgba(91,228,155,0)}100%{box-shadow:0 0 0 0 rgba(91,228,155,0)}}
-main{padding:26px 0 10px}
-.hero{
-  background:linear-gradient(135deg,#0F2C4D,#1B4F72);color:#fff;border-radius:20px;
-  padding:26px;border:1px solid #1d3f63;box-shadow:0 16px 34px -22px rgba(11,31,58,.9);
-  display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;
+.hero-head::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle at 88% -10%, rgba(232,185,49,.28), transparent 45%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 14px);
 }
-.hero .kicker{font-size:13px;color:#F0D98C;letter-spacing:.3px}
-.hero .big{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(44px,9vw,74px);line-height:1;color:#F5C542;margin:6px 0 4px}
-.hero .big small{font-size:.32em;color:#fff;opacity:.85;font-family:"Noto Sans Arabic",sans-serif}
-.hero .sub{font-size:15px;color:#dbe6f1;margin:0}
-.hero .side{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 18px}
-.hero .side .lab{font-size:12px;color:#c9d6e3}
-.hero .side .val{font-family:"Noto Kufi Arabic",sans-serif;font-size:22px;color:#fff;margin-top:2px}
-.hero .side .meta{font-size:12px;color:#a9bccd;margin-top:8px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:0 10px 22px -20px rgba(11,31,58,.55)}
-.card .lab{font-size:12px;color:var(--muted)}
-.card .val{font-family:"Noto Kufi Arabic",sans-serif;font-size:28px;margin-top:4px;color:var(--navy)}
-.card .val small{font-size:.55em;color:var(--muted);font-family:"Noto Sans Arabic",sans-serif}
-.src-line{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
-.src-pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:11px;background:#f1ece0;color:#7a6a3a;white-space:nowrap}
-.src-pill.game{background:#e8f1f7;color:#1B4F72}
-.src-pill.cert{background:#f6eefc;color:#6B4FA0}
-.card.teal{border-top:4px solid var(--teal)} .card.coral{border-top:4px solid var(--coral)}
-.card.violet{border-top:4px solid var(--violet)} .card.gold{border-top:4px solid var(--gold)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 22px -22px rgba(11,31,58,.5)}
-.panel h2{font-size:16px;margin:0 0 14px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.panel h2 .tag{font-family:"Noto Sans Arabic",sans-serif;font-size:11px;color:var(--muted);font-weight:400}
-.bar{margin-bottom:12px}
-.bar .row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px;flex-wrap:wrap}
-.bar .row b{font-weight:600}
-.bar .track{height:12px;background:#f0ece1;border-radius:99px;overflow:hidden}
-.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#1B4F72,#2E86AB);transition:width .7s ease}
-.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:6px}
-.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
-.chart .barv{width:100%;background:linear-gradient(180deg,#2E86AB,#1B4F72);border-radius:8px 8px 4px 4px;min-height:3px;transition:height .7s ease}
-.chart .cl{font-size:11px;color:var(--muted)}
+.brand{display:flex; align-items:center; gap:12px; position:relative; z-index:1}
+.brand .mark{width:48px;height:48px;border-radius:14px;border:2px solid rgba(232,185,49,.6);
+  background:rgba(255,255,255,.06); display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.brand b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:19px}
+.brand span{display:block;font-size:12.5px;color:#c8d6e4}
+.head-title{position:relative;z-index:1;margin-top:18px}
+.head-title h1{font-size:clamp(26px,7vw,40px); font-weight:800; letter-spacing:-.3px}
+.head-title h1 em{font-style:normal;color:var(--gold)}
+.head-title p{margin:8px 0 0; color:#d5e2ee; font-size:14.5px}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;position:relative;z-index:1;
+  background:rgba(232,185,49,.15); border:1px solid rgba(232,185,49,.45); color:#F7E6B0;
+  border-radius:999px; padding:6px 14px; font-size:12.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:#5BE49B;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,228,155,.6)}70%{box-shadow:0 0 0 10px rgba(91,228,155,0)}100%{box-shadow:0 0 0 0 rgba(91,228,155,0)}}
+
+main{padding:18px 0 8px}
+.section-title{display:flex;align-items:center;gap:9px;margin:22px 0 12px}
+.section-title i{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block;flex:0 0 auto}
+.section-title h2{font-size:19px}
+.section-title small{margin-inline-start:auto;color:var(--muted);font-size:12px;font-family:"Noto Sans Arabic",sans-serif}
+
+/* ===== KPI ===== */
+.kpi-main{
+  background:linear-gradient(140deg,#C79A1E 0%,#E8B931 48%,#F3D269 100%);
+  border-radius:var(--radius); padding:20px; color:#3a2c05;
+  box-shadow:0 18px 34px -26px rgba(150,117,27,.95);
+  display:grid; gap:16px; position:relative; overflow:hidden;
+}
+.kpi-main::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+  background:rgba(255,255,255,.20); left:-70px; top:-90px; pointer-events:none}
+.kpi-main .top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.kpi-main .num{font-family:"Noto Kufi Arabic",sans-serif;font-size:clamp(54px,15vw,86px);line-height:.9;font-weight:800}
+.kpi-main .lbl b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:19px}
+.kpi-main .lbl span{display:block;font-size:13.5px;color:#5b4a12;margin-top:2px}
+.kpi-main .champ{
+  background:rgba(255,255,255,.35); border:1px solid rgba(58,44,5,.16); border-radius:16px;
+  padding:11px 14px; display:flex; align-items:center; gap:10px; position:relative; z-index:1}
+.kpi-main .champ .ic{font-size:24px}
+.kpi-main .champ b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:16px}
+.kpi-main .champ span{font-size:12.5px;color:#5b4a12}
+
+/* ===== stat cards ===== */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.stat b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:26px;line-height:1.1;color:var(--navy)}
+.stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.stat .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.stat.t .ic{background:#e6f5f2;color:var(--teal)}
+.stat.g .ic{background:#fdf3d8;color:var(--gold2)}
+.stat.c .ic{background:#fdeee9;color:var(--coral)}
+.stat.v .ic{background:#f1ecfa;color:var(--violet)}
+
+/* ===== grades ===== */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:14px}
+.grade{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed #efe7d3}
+.grade:last-child{border-bottom:none;padding-bottom:2px}
+.grade .gname{font-weight:700;font-size:14.5px;min-width:104px}
+.grade .track{flex:1;height:16px;background:#f1ebdb;border-radius:99px;overflow:hidden;position:relative}
+.grade .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#1B4F72,#2E86AB)}
+.grade:nth-child(2) .fill{background:linear-gradient(90deg,#0E8A7D,#43b3a4)}
+.grade:nth-child(3) .fill{background:linear-gradient(90deg,#B8912A,#E8B931)}
+.grade:nth-child(4) .fill{background:linear-gradient(90deg,#6B4FA0,#9b83cc)}
+.grade:nth-child(5) .fill{background:linear-gradient(90deg,#D9603B,#eb8f70)}
+.grade .gcount{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;min-width:66px;text-align:left;color:var(--navy)}
+.grade .gcount small{display:block;font-family:"Noto Sans Arabic",sans-serif;font-size:11px;color:var(--muted)}
+
+/* ===== honor ===== */
+.honor{background:linear-gradient(160deg,#0B2545,#12395c);border-radius:var(--radius);padding:16px;color:#fff;margin-top:14px;
+  box-shadow:0 20px 40px -30px rgba(11,37,69,.9);border:1px solid rgba(232,185,49,.25)}
+.honor .h-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.honor .h-title h2{font-size:19px;color:var(--gold)}
+.honor .h-title small{margin-inline-start:auto;font-size:11.5px;color:#9fb2c6}
+.champ-row{display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px;background:rgba(255,255,255,.06);margin-bottom:9px}
+.champ-row:last-child{margin-bottom:0}
+.champ-row.top{background:linear-gradient(90deg,rgba(232,185,49,.22),rgba(255,255,255,.05));border:1px solid rgba(232,185,49,.45)}
+.champ-row .medal{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:rgba(232,185,49,.16);flex:0 0 auto}
+.champ-row .who{min-width:0}
+.champ-row .who b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.champ-row .who span{display:block;font-size:12px;color:#a9bccd}
+.champ-row .score{margin-inline-start:auto;text-align:left;flex:0 0 auto}
+.champ-row .score b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:16px;color:var(--gold)}
+.champ-row .score span{display:block;font-size:11px;color:#a9bccd}
+
+/* ===== finishers strips ===== */
+.strip{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:11px 13px;margin-bottom:10px;box-shadow:var(--shadow)}
+.strip .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#E8B931,#C79A1E);color:#3a2c05;
+  display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic",sans-serif;font-size:17px;flex:0 0 auto}
+.strip .info{min-width:0;flex:1}
+.strip .info b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .info .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;background:#eef4f8;color:#1B4F72}
+.pill.cert{background:#f4ecfb;color:#6B4FA0}
+.pill.game{background:#e8f1f7;color:#1B4F72}
+.pill.when{background:#f3f0e6;color:#7a6a3a}
+.strip .res{text-align:left;flex:0 0 auto}
+.strip .res b{display:block;font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;color:var(--navy)}
+.strip .res span{display:block;font-size:11px;color:var(--muted)}
+
+/* ===== daily chart ===== */
+.chart{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:6px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.chart .barv{width:100%;background:linear-gradient(180deg,#2E86AB,#1B4F72);border-radius:8px 8px 3px 3px;min-height:4px}
 .chart .cv{font-size:12px;font-weight:700;color:var(--navy)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:9px 8px;text-align:right;border-bottom:1px solid #efe9da}
-th{font-size:12px;color:var(--muted);font-weight:600;background:#faf7ef}
-tr:last-child td{border-bottom:none}
-.medal{font-size:15px}
-.name{font-weight:600}
-.pill{display:inline-block;background:#eef4f8;color:#1B4F72;border-radius:99px;padding:1px 9px;font-size:12px}
-.pill.ok{background:#e8f6ef;color:#17714f}
-.note{font-size:12px;color:var(--muted);margin-top:10px}
-.empty{text-align:center;padding:30px 14px;color:var(--muted)}
-.empty b{display:block;color:var(--navy);font-family:"Noto Kufi Arabic",sans-serif;font-size:17px;margin-bottom:6px}
-footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center}
-footer a{color:var(--navy)}
-.warn{background:#fff4e5;border:1px solid #f0d5ab;color:#8a5a10;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:16px}
-@media(max-width:820px){
-  .hero{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr 1fr}
-  .grid2{grid-template-columns:1fr}
+.chart .cl{font-size:11px;color:var(--muted)}
+
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+.empty{text-align:center;padding:34px 16px;color:var(--muted)}
+.empty b{display:block;font-family:"Noto Kufi Arabic",sans-serif;color:var(--navy);font-size:17px;margin:10px 0 6px}
+.empty .em{font-size:44px;line-height:1}
+.warn{background:#fff4e5;border:1px solid #f0d5ab;color:#8a5a10;border-radius:14px;padding:12px 14px;font-size:13px;margin-top:14px}
+footer{padding:26px 0 38px;text-align:center;color:var(--muted);font-size:12.5px}
+footer a{color:var(--navy);font-weight:600}
+
+/* ===== tablet / desktop ===== */
+@media(min-width:700px){
+  body{font-size:16.5px}
+  .wrap{padding:0 24px}
+  .hero-head{padding:30px 0 34px}
+  .head-title h1{font-size:42px}
+  .kpi-main{grid-template-columns:1.4fr .6fr;align-items:center;padding:24px 26px}
+  .kpi-main .champ{flex-direction:row}
+  .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat b{font-size:30px}
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+  .two > .panel{margin-top:14px}
+  .champ-row .who b{max-width:260px;font-size:16.5px}
+  .strip .info b{font-size:16px}
 }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="hero-head">
   <div class="wrap">
     <div class="brand">
-      <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0B1F3A"/><circle cx="24" cy="24" r="12" fill="none" stroke="#D4AF37" stroke-width="2.4"/><path d="M24 12v24M12 24h24" stroke="#D4AF37" stroke-width="1.6" opacity=".5"/></svg>
-      <div class="brand-txt">
+      <div class="mark">
+        <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0B2545"/><circle cx="24" cy="24" r="12" fill="none" stroke="#E8B931" stroke-width="2.6"/><path d="M24 12v24M12 24h24" stroke="#E8B931" stroke-width="1.6" opacity=".55"/></svg>
+      </div>
+      <div>
         <b>مهندس الدراسات</b>
-        <span>أ. محمد جمال جاد · متابعة ألعاب «عباقرة الدراسات»</span>
+        <span>أ. محمد جمال جاد · الدراسات الاجتماعية</span>
       </div>
     </div>
-    <h1>لوحة متابعة مشاركة الطلاب</h1>
-    <p>أرقام حقيقية من تسجيل الطلاب في الألعاب الأربعة — من غير أي أرقام تقديرية.</p>
+    <div class="head-title">
+      <h1>لوحة <em>أبطال</em> عباقرة الدراسات</h1>
+      <p>أرقام حقيقية من اللعب ومن شهادات الطلبة — بتتحدّث لوحدها.</p>
+    </div>
     <div class="live"><span class="dot"></span><span id="live-txt">جارٍ التحديث…</span></div>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
+<main class="wrap">
 
-    <section class="hero" id="hero" hidden>
+  <section class="kpi-main" id="kpi" hidden>
+    <div class="top">
+      <div class="num" id="kpi-passed">٠</div>
+      <div class="lbl">
+        <b>بطل خلّصوا التحدي</b>
+        <span id="kpi-passed-sub">من إجمالي اللاعبين</span>
+      </div>
+    </div>
+    <div class="champ">
+      <div class="ic">🏅</div>
       <div>
-        <div class="kicker">نجحوا وخلّصوا تحدي «عباقرة الدراسات»</div>
-        <div class="big" id="kpi-passed">٠</div>
-        <p class="sub" id="kpi-passed-sub">من إجمالي اللاعبين</p>
+        <b id="kpi-grade">—</b>
+        <span id="kpi-grade-meta">أكتر صف خلّص التحدي</span>
       </div>
-      <div class="side">
-        <div class="lab">أكتر صف خلّص التحدي</div>
-        <div class="val" id="kpi-grade">—</div>
-        <div class="meta" id="kpi-grade-meta"></div>
+    </div>
+  </section>
+
+  <section class="stats" id="cards" hidden>
+    <div class="stat t">
+      <div class="ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
       </div>
+      <b id="c-players">٠</b><span>إجمالي اللاعبين</span>
+      <span class="sub" id="c-players-src"></span>
+    </div>
+    <div class="stat g">
+      <div class="ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+      </div>
+      <b id="c-avg">—</b><span>متوسط نتيجة الامتحان</span>
+    </div>
+    <div class="stat c">
+      <div class="ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+      </div>
+      <b id="c-top">—</b><span>أعلى نتيجة</span>
+    </div>
+    <div class="stat v">
+      <div class="ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/></svg>
+      </div>
+      <b id="c-complete">—</b><span>خلّصوا كل المراحل</span>
+    </div>
+  </section>
+
+  <div class="two">
+    <section>
+      <div class="section-title"><i></i><h2>توزيع الأبطال على الصفوف</h2><small>لاعب · نجحوا</small></div>
+      <div class="panel" id="grades"><div class="empty">مفيش بيانات لسه.</div></div>
     </section>
 
-    <section class="cards" id="cards" hidden>
-      <div class="card teal"><div class="lab">إجمالي اللاعبين</div><div class="val" id="c-players">٠</div><div class="src-line" id="c-players-src"></div></div>
-      <div class="card gold"><div class="lab">متوسط نتيجة الامتحان</div><div class="val" id="c-avg">—</div></div>
-      <div class="card coral"><div class="lab">أعلى نتيجة</div><div class="val" id="c-top">—</div></div>
-      <div class="card violet"><div class="lab">خلّصوا كل المراحل</div><div class="val" id="c-complete">—</div></div>
-    </section>
-
-    <div class="grid2">
-      <section class="panel">
-        <h2>التوزيع على الصفوف <span class="tag">لاعب · نجحوا</span></h2>
-        <div id="grades"><div class="empty">مفيش بيانات لسه.</div></div>
-      </section>
-      <section class="panel">
-        <h2>المشاركة آخر ٧ أيام <span class="tag">لاعب في اليوم</span></h2>
+    <section>
+      <div class="section-title"><i></i><h2>المشاركة آخر ٧ أيام</h2><small>لاعب في اليوم</small></div>
+      <div class="panel">
         <div class="chart" id="chart"></div>
         <div class="note" id="chart-note"></div>
-      </section>
-    </div>
-
-    <section class="panel" style="margin-top:16px">
-      <h2>آخر اللي خلّصوا التحدي <span class="tag">بالأحدث</span></h2>
-      <div id="finishers"><div class="empty">لسه محدش خلّص التحدي — أول ما حد يخلّص هيظهر هنا.</div></div>
+      </div>
     </section>
-
-    <div id="warn" class="warn" hidden></div>
-    <div class="note" id="source-note">المصدر: شيت «سجل لاعبي عباقرة الدراسات» على درايف مستر جاد — تسجيلات اللعبة + شهادات واتساب اللي بعتها مستر جاد. الأرقام بتتحدّث تلقائيًا كل دقيقة.</div>
-
   </div>
-</main>
 
-<footer>
-  <div class="wrap">
+  <div class="section-title"><i></i><h2>لوحة الشرف</h2><small>أعلى النتايج</small></div>
+  <section class="honor" id="honor"><div class="empty" style="color:#a9bccd">لسه محدش خلّص التحدي.</div></section>
+
+  <div class="section-title"><i></i><h2>آخر اللي خلّصوا</h2><small>بالأحدث</small></div>
+  <section id="finishers"><div class="empty"><div class="em">🏁</div><b>مفيش نتايج لسه</b>أول ما حد يخلّص التحدي هيظهر اسمه هنا.</div></section>
+
+  <div id="warn" class="warn" hidden></div>
+  <div class="note" id="source-note">المصدر: شيت «سجل لاعبي عباقرة الدراسات» على درايف مستر جاد — تسجيلات اللعبة + شهادات واتساب اللي بعتها مستر جاد. الأرقام بتتحدّث تلقائيًا كل دقيقة.</div>
+
+  <footer>
     <div>عباقرة الدراسات مع مستر جاد — <a href="https://mrgad-geostd.github.io/">منصة مستر جاد</a></div>
     <div id="stamp" style="margin-top:6px"></div>
-  </div>
-</footer>
+  </footer>
+</main>
 
 <script>
 (function () {
@@ -174,20 +286,26 @@ footer a{color:var(--navy)}
   var ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   var el = function (id) { return document.getElementById(id); };
   var loaded = false;
+  var MEDALS = ['🥇', '🥈', '🥉'];
 
   function timeAr(iso) {
     if (!iso) return '';
     try {
-      return new Intl.DateTimeFormat('ar-EG', {
-        day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit',
-        timeZone: 'Africa/Cairo'
-      }).format(new Date(iso));
+      return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(new Date(iso));
+    } catch (e) { return ''; }
+  }
+  function dateAr(iso) {
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' }).format(new Date(iso));
     } catch (e) { return ''; }
   }
   function shortDay(d) {
-    try {
-      return new Intl.DateTimeFormat('ar-EG', { weekday: 'short', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00'));
-    } catch (e) { return d.slice(5); }
+    try { return new Intl.DateTimeFormat('ar-EG', { weekday: 'short', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00')); }
+    catch (e) { return d.slice(5); }
+  }
+  function initials(name) {
+    var p = String(name).trim().split(/\s+/);
+    return (p[0] || '').charAt(0) + (p[1] ? p[1].charAt(0) : '');
   }
 
   function render(d) {
@@ -195,93 +313,94 @@ footer a{color:var(--navy)}
     el('warn').hidden = true;
     var t = d.totals || {};
     var players = t.players || 0;
-
     el('live-txt').textContent = 'بيانات حقيقية · آخر تحديث ' + (timeAr(d.updatedAt) || '—');
     el('stamp').textContent = 'آخر تحديث: ' + (timeAr(d.updatedAt) || '—');
 
     if (!players) {
-      el('hero').hidden = true;
-      el('cards').hidden = true;
-      el('grades').innerHTML = '<div class="empty"><b>لسه مفيش بيانات</b>أول ما الطلاب يفتحوا الألعاب ويسجّلوا أسماءهم، الأرقام هتظهر هنا لوحدها.</div>';
-      el('chart').innerHTML = '';
-      el('finishers').innerHTML = '<div class="empty"><b>مفيش نتائج لسه</b>اللي هيخلّص التحدي هيظهر اسمه هنا.</div>';
-      el('chart-note').textContent = '';
+      el('kpi').hidden = true; el('cards').hidden = true;
+      el('grades').innerHTML = '<div class="empty"><div class="em">📚</div><b>لسه مفيش بيانات</b>أول ما الطلاب يفتحوا الألعاب ويسجّلوا أسماءهم، الأرقام هتظهر هنا لوحدها.</div>';
+      el('chart').innerHTML = ''; el('chart-note').textContent = '';
+      el('honor').innerHTML = '<div class="empty" style="color:#a9bccd"><div class="em">🏆</div><b style="color:#F5C542">لوحة الشرف فاضية</b>أول بطل يخلّص التحدي هيتكتب اسمه هنا.</div>';
+      el('finishers').innerHTML = '<div class="empty"><div class="em">🏁</div><b>مفيش نتايج لسه</b>أول ما حد يخلّص التحدي هيظهر اسمه هنا.</div>';
       return;
     }
 
-    el('hero').hidden = false;
-    el('cards').hidden = false;
-    el('kpi-passed').innerHTML = ar(t.passed || 0) + ' <small>طالب</small>';
+    el('kpi').hidden = false; el('cards').hidden = false;
+    el('kpi-passed').textContent = ar(t.passed || 0);
     el('kpi-passed-sub').textContent = 'من إجمالي ' + ar(players) + ' لاعب' + (t.passRate !== null && t.passRate !== undefined ? ' — ' + ar(t.passRate) + '٪' : '');
     el('kpi-grade').textContent = d.topGrade || '—';
     var topRow = (d.byGrade || [])[0];
-    el('kpi-grade-meta').textContent = topRow ? ar(topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب في الصف ده' : '';
+    el('kpi-grade-meta').textContent = topRow ? ('أكتر صف خلّص التحدي — ' + ar(topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب') : 'أكتر صف خلّص التحدي';
 
     el('c-players').textContent = ar(players);
-    var gp = (t.gamePlayers === undefined ? null : t.gamePlayers);
-    var cp = (t.certPlayers === undefined ? null : t.certPlayers);
-    el('c-players-src').textContent = (gp === null) ? '' : ('من اللعبة: ' + ar(gp) + ' · شهادات واتساب: ' + ar(cp));
-    el('c-avg').innerHTML = (t.avgPct === null || t.avgPct === undefined) ? '—' : ar(t.avgPct) + '<small>٪</small>';
-    el('c-top').innerHTML = (t.topPct === null || t.topPct === undefined) ? '—' : ar(t.topPct) + '<small>٪</small>';
-    el('c-complete').innerHTML = (t.completionRate === null || t.completionRate === undefined) ? '—' : ar(t.allStages) + ' <small>(' + ar(t.completionRate) + '٪)</small>';
+    var gp = t.gamePlayers, cp = t.certPlayers;
+    el('c-players-src').textContent = (gp === undefined || gp === null) ? '' : ('من اللعبة ' + ar(gp) + ' · شهادات ' + ar(cp));
+    el('c-avg').textContent = (t.avgPct === null || t.avgPct === undefined) ? '—' : ar(t.avgPct) + '٪';
+    el('c-top').textContent = (t.topPct === null || t.topPct === undefined) ? '—' : ar(t.topPct) + '٪';
+    el('c-complete').textContent = (t.completionRate === null || t.completionRate === undefined) ? '—' : ar(t.allStages) + ' (' + ar(t.completionRate) + '٪)';
 
     var maxPlayers = 1;
     (d.byGrade || []).forEach(function (g) { if (g.players > maxPlayers) maxPlayers = g.players; });
     el('grades').innerHTML = (d.byGrade || []).map(function (g) {
-      var w = Math.max(4, Math.round(g.players / maxPlayers * 100));
-      return '<div class="bar"><div class="row"><b>' + g.grade + '</b><span>' + ar(g.players) + ' لاعب · ' + ar(g.passed) + ' نجحوا' + (g.avgPct === null || g.avgPct === undefined ? '' : ' · متوسط ' + ar(g.avgPct) + '٪') + '</span></div>' +
-             '<div class="track"><div class="fill" style="width:' + w + '%"></div></div></div>';
+      var w = Math.max(6, Math.round(g.players / maxPlayers * 100));
+      return '<div class="grade"><div class="gname">' + g.grade + '</div>' +
+             '<div class="track"><div class="fill" style="width:' + w + '%"></div></div>' +
+             '<div class="gcount">' + ar(g.players) + '<small>' + ar(g.passed) + ' نجحوا</small></div></div>';
     }).join('');
 
-    var daily = d.daily || [];
-    var maxD = 1;
+    var daily = d.daily || [], maxD = 1;
     daily.forEach(function (x) { if (x.players > maxD) maxD = x.players; });
     el('chart').innerHTML = daily.map(function (x) {
-      var h = Math.max(3, Math.round(x.players / maxD * 118));
+      var h = Math.max(5, Math.round(x.players / maxD * 100));
       return '<div class="col"><div class="cv">' + ar(x.players) + '</div><div class="barv" style="height:' + h + 'px"></div><div class="cl">' + shortDay(x.day) + '</div></div>';
     }).join('');
     el('chart-note').textContent = 'كل لاعب بيتحسب في اليوم اللي لعب فيه أول مرة.';
 
-    var f = d.latestFinishers || [];
+    var f = (d.latestFinishers || []).slice(0, 12);
     if (!f.length) {
-      el('finishers').innerHTML = '<div class="empty">لسه محدش خلّص التحدي — أول ما حد يخلّص هيظهر هنا.</div>';
-    } else {
-      el('finishers').innerHTML = '<table><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>النتيجة</th><th>المصدر</th><th>خلّص التحدي</th></tr></thead><tbody>' +
-        f.map(function (x, i) {
-          var medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ar(i + 1);
-          var score = (x.score !== null && x.score !== undefined) ? ar(x.score) + ' / ' + ar(x.total) + ' (' + ar(x.pct) + '٪)' : '—';
-          var isCert = x.src && x.src.indexOf('شهادة') >= 0;
-          var when = '—';
-          if (x.at) {
-            var dt = new Date(x.at);
-            when = isCert
-              ? new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' }).format(dt)
-              : timeAr(dt.toISOString());
-          }
-          var srcPill = isCert ? '<span class="src-pill cert">شهادة واتساب</span>' : '<span class="src-pill game">لعبة</span>';
-          return '<tr><td class="medal">' + medal + '</td><td class="name">' + x.name + '</td><td><span class="pill">' + (x.grade || '—') + '</span></td><td>' + score + '</td><td>' + srcPill + '</td><td><span class="pill ok">' + when + '</span></td></tr>';
-        }).join('') + '</tbody></table>';
+      el('honor').innerHTML = '<div class="empty" style="color:#a9bccd"><div class="em">🏆</div><b style="color:#F5C542">لوحة الشرف فاضية</b>أول بطل يخلّص التحدي هيتكتب اسمه هنا.</div>';
+      el('finishers').innerHTML = '<div class="empty"><div class="em">🏁</div><b>مفيش نتايج لسه</b>أول ما حد يخلّص التحدي هيظهر اسمه هنا.</div>';
+      return;
     }
+
+    el('honor').innerHTML = '<div class="h-title"><h2>🏆 أحسن ٥ أبطال</h2><small>بالنتيجة</small></div>' +
+      f.slice().sort(function (a, b) { return (b.pct || 0) - (a.pct || 0); }).slice(0, 5).map(function (x, i) {
+        var score = (x.score !== null && x.score !== undefined) ? ar(x.score) + ' / ' + ar(x.total) : '—';
+        return '<div class="champ-row' + (i === 0 ? ' top' : '') + '">' +
+          '<div class="medal">' + (MEDALS[i] || ar(i + 1)) + '</div>' +
+          '<div class="who"><b>' + x.name + '</b><span>' + (x.grade || '—') + '</span></div>' +
+          '<div class="score"><b>' + score + '</b><span>' + (x.pct !== null ? ar(x.pct) + '٪' : '') + '</span></div></div>';
+      }).join('');
+
+    el('finishers').innerHTML = f.map(function (x) {
+      var isCert = x.src && x.src.indexOf('شهادة') >= 0;
+      var when = x.at ? (isCert ? dateAr(new Date(x.at).toISOString()) : timeAr(new Date(x.at).toISOString())) : '—';
+      var score = (x.score !== null && x.score !== undefined) ? ar(x.score) + '/' + ar(x.total) : '—';
+      var pct = (x.pct !== null && x.pct !== undefined) ? ar(x.pct) + '٪' : '';
+      return '<div class="strip">' +
+        '<div class="av">' + initials(x.name) + '</div>' +
+        '<div class="info"><b>' + x.name + '</b><div class="meta">' +
+          '<span class="pill">' + (x.grade || '—') + '</span>' +
+          '<span class="pill ' + (isCert ? 'cert' : 'game') + '">' + (isCert ? 'شهادة واتساب' : 'لعبة') + '</span>' +
+          '<span class="pill when">' + when + '</span>' +
+        '</div></div>' +
+        '<div class="res"><b>' + score + '</b><span>' + pct + '</span></div></div>';
+    }).join('');
   }
 
   function fail() {
     el('warn').hidden = false;
     el('warn').textContent = 'مش قادر أوصل لبيانات التسجيل دلوقتي. جرّب تحديث الصفحة بعد شوية — اللعبة نفسها شغالة عادي.';
-    if (!loaded) {
-      el('hero').hidden = true;
-      el('cards').hidden = true;
-    }
+    if (!loaded) { el('kpi').hidden = true; el('cards').hidden = true; }
   }
 
   var busy = false;
   function load() {
     if (busy) return;
     busy = true;
-    var name = 'mrGadStats_' + Date.now();
-    var done = false;
+    var name = 'mrGadStats_' + Date.now(), done = false;
     window[name] = function (d) {
-      done = true;
-      busy = false;
+      done = true; busy = false;
       try { render(d); } catch (e) { fail(); }
       delete window[name];
     };
@@ -294,9 +413,7 @@ footer a{color:var(--navy)}
 
   load();
   setInterval(load, 60000);
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') load();
-  });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(); });
 })();
 </script>
 </body>
