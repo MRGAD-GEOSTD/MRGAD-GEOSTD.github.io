@@ -63,6 +63,15 @@ h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif; lin
   border-radius:999px; padding:6px 14px; font-size:12.5px}
 .dot{width:8px;height:8px;border-radius:50%;background:#5BE49B;animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,228,155,.6)}70%{box-shadow:0 0 0 10px rgba(91,228,155,0)}100%{box-shadow:0 0 0 0 rgba(91,228,155,0)}}
+.gallery-link{
+  position:relative; z-index:1; display:inline-flex; align-items:center; gap:8px;
+  margin-top:12px; text-decoration:none;
+  background:linear-gradient(140deg,#E8B931,#F3D269); color:#3a2c05;
+  border-radius:999px; padding:9px 18px; font-size:13.5px; font-weight:800;
+  font-family:"Noto Kufi Arabic",sans-serif;
+  box-shadow:0 10px 22px -14px rgba(0,0,0,.6);
+}
+.gallery-link:active{transform:scale(.98)}
 
 main{padding:18px 0 8px}
 .section-title{display:flex;align-items:center;gap:9px;margin:22px 0 12px}
@@ -204,6 +213,10 @@ footer a{color:var(--navy);font-weight:600}
       <p>أرقام حقيقية من اللعب ومن شهادات الطلبة — بتتحدّث لوحدها.</p>
     </div>
     <div class="live"><span class="dot"></span><span id="live-txt">جارٍ التحديث…</span></div>
+    <a class="gallery-link" href="/certificates/">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+      معرض الشهادات
+    </a>
   </div>
 </header>
 
@@ -279,7 +292,7 @@ footer a{color:var(--navy);font-weight:600}
   <div class="note" id="source-note">المصدر: شيت «سجل لاعبي عباقرة الدراسات» على درايف مستر جاد — تسجيلات اللعبة + شهادات واتساب اللي بعتها مستر جاد. الأرقام بتتحدّث تلقائيًا كل دقيقة.</div>
 
   <footer>
-    <div>عباقرة الدراسات مع مستر جاد — <a href="https://mrgad-geostd.github.io/">منصة مستر جاد</a></div>
+    <div>عباقرة الدراسات مع مستر جاد — <a href="https://mrgad-geostd.github.io/">منصة مستر جاد</a> · <a href="/certificates/">معرض الشهادات</a></div>
     <div id="stamp" style="margin-top:6px"></div>
   </footer>
 </main>

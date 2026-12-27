@@ -132,6 +132,22 @@
     if (l && cfg.lead) l.textContent = cfg.lead;
   }
 
+  /* ---------- معرض الشهادات ---------- */
+  var certsCfg = D.certificates || {};
+  var certsSection = $('#certificates');
+  if (certsSection) {
+    if (certsCfg.hidden || !certsCfg.title) {
+      certsSection.hidden = true;
+    } else {
+      head('certificates', certsCfg);
+      var certsCta = $('#certificates-cta');
+      if (certsCta) {
+        certsCta.href = certsCfg.href || 'certificates/';
+        if (certsCfg.ctaLabel) certsCta.textContent = certsCfg.ctaLabel;
+      }
+    }
+  }
+
   /* ---------- الألعاب ---------- */
   var gamesCfg = D.games || {};
   head('games', gamesCfg);
@@ -415,7 +431,7 @@
   if (footer.line) $('#footer-line').textContent = footer.line;
   if (footer.rights) $('#footer-rights').textContent = footer.rights;
   var fl = $('#footer-links');
-  var navLinks = [['#about', 'التعريف'], ['#games', 'الألعاب'], ['#interviews', 'اللقاءات'], ['#lessons', 'الشروحات'], ['#files', 'المراجعات']];
+  var navLinks = [['#about', 'التعريف'], ['#games', 'الألعاب'], ['#certificates', 'الشهادات'], ['#interviews', 'اللقاءات'], ['#lessons', 'الشروحات'], ['#files', 'المراجعات']];
   navLinks.forEach(function (l) {
     var a = el('a', null, esc(l[1]));
     a.href = l[0];
