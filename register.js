@@ -63,7 +63,8 @@
   function send(force) {
     var p = payload();
     if (!p || !p.name) return;
-    var sig = [p.name, p.stagesDone, p.examScore, p.examTotal, p.points].join('|');
+    /* البصمة: الاسم والمراحل والامتحان بس — النقاط بتتغير كل سؤال فمش تدخل في التكرار */
+    var sig = [p.name, p.stagesDone, p.examScore, p.examTotal].join('|');
     var meta = {};
     try { meta = JSON.parse(localStorage.getItem(META) || '{}'); } catch (e) {}
     var now = Date.now();
