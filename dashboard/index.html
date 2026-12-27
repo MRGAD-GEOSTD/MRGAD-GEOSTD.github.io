@@ -57,6 +57,10 @@ main{padding:26px 0 10px}
 .card .lab{font-size:12px;color:var(--muted)}
 .card .val{font-family:"Noto Kufi Arabic",sans-serif;font-size:28px;margin-top:4px;color:var(--navy)}
 .card .val small{font-size:.55em;color:var(--muted);font-family:"Noto Sans Arabic",sans-serif}
+.src-line{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.src-pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:11px;background:#f1ece0;color:#7a6a3a;white-space:nowrap}
+.src-pill.game{background:#e8f1f7;color:#1B4F72}
+.src-pill.cert{background:#f6eefc;color:#6B4FA0}
 .card.teal{border-top:4px solid var(--teal)} .card.coral{border-top:4px solid var(--coral)}
 .card.violet{border-top:4px solid var(--violet)} .card.gold{border-top:4px solid var(--gold)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
@@ -128,7 +132,7 @@ footer a{color:var(--navy)}
     </section>
 
     <section class="cards" id="cards" hidden>
-      <div class="card teal"><div class="lab">إجمالي اللاعبين</div><div class="val" id="c-players">٠</div></div>
+      <div class="card teal"><div class="lab">إجمالي اللاعبين</div><div class="val" id="c-players">٠</div><div class="src-line" id="c-players-src"></div></div>
       <div class="card gold"><div class="lab">متوسط نتيجة الامتحان</div><div class="val" id="c-avg">—</div></div>
       <div class="card coral"><div class="lab">أعلى نتيجة</div><div class="val" id="c-top">—</div></div>
       <div class="card violet"><div class="lab">خلّصوا كل المراحل</div><div class="val" id="c-complete">—</div></div>
@@ -152,7 +156,7 @@ footer a{color:var(--navy)}
     </section>
 
     <div id="warn" class="warn" hidden></div>
-    <div class="note" id="source-note">المصدر: شيت تسجيل اللاعبين على درايف مستر جاد — الأرقام بتتحدّث تلقائيًا كل دقيقة.</div>
+    <div class="note" id="source-note">المصدر: شيت «سجل لاعبي عباقرة الدراسات» على درايف مستر جاد — تسجيلات اللعبة + شهادات واتساب اللي بعتها مستر جاد. الأرقام بتتحدّث تلقائيًا كل دقيقة.</div>
 
   </div>
 </main>
@@ -214,6 +218,9 @@ footer a{color:var(--navy)}
     el('kpi-grade-meta').textContent = topRow ? ar(topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب في الصف ده' : '';
 
     el('c-players').textContent = ar(players);
+    var gp = (t.gamePlayers === undefined ? null : t.gamePlayers);
+    var cp = (t.certPlayers === undefined ? null : t.certPlayers);
+    el('c-players-src').textContent = (gp === null) ? '' : ('من اللعبة: ' + ar(gp) + ' · شهادات واتساب: ' + ar(cp));
     el('c-avg').innerHTML = (t.avgPct === null || t.avgPct === undefined) ? '—' : ar(t.avgPct) + '<small>٪</small>';
     el('c-top').innerHTML = (t.topPct === null || t.topPct === undefined) ? '—' : ar(t.topPct) + '<small>٪</small>';
     el('c-complete').innerHTML = (t.completionRate === null || t.completionRate === undefined) ? '—' : ar(t.allStages) + ' <small>(' + ar(t.completionRate) + '٪)</small>';
@@ -239,12 +246,20 @@ footer a{color:var(--navy)}
     if (!f.length) {
       el('finishers').innerHTML = '<div class="empty">لسه محدش خلّص التحدي — أول ما حد يخلّص هيظهر هنا.</div>';
     } else {
-      el('finishers').innerHTML = '<table><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>النتيجة</th><th>خلّص التحدي</th></tr></thead><tbody>' +
+      el('finishers').innerHTML = '<table><thead><tr><th>#</th><th>اسم الطالب</th><th>الصف</th><th>النتيجة</th><th>المصدر</th><th>خلّص التحدي</th></tr></thead><tbody>' +
         f.map(function (x, i) {
           var medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ar(i + 1);
           var score = (x.score !== null && x.score !== undefined) ? ar(x.score) + ' / ' + ar(x.total) + ' (' + ar(x.pct) + '٪)' : '—';
-          var when = x.at ? timeAr(new Date(x.at).toISOString()) : '—';
-          return '<tr><td class="medal">' + medal + '</td><td class="name">' + x.name + '</td><td><span class="pill">' + (x.grade || '—') + '</span></td><td>' + score + '</td><td><span class="pill ok">' + when + '</span></td></tr>';
+          var isCert = x.src && x.src.indexOf('شهادة') >= 0;
+          var when = '—';
+          if (x.at) {
+            var dt = new Date(x.at);
+            when = isCert
+              ? new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' }).format(dt)
+              : timeAr(dt.toISOString());
+          }
+          var srcPill = isCert ? '<span class="src-pill cert">شهادة واتساب</span>' : '<span class="src-pill game">لعبة</span>';
+          return '<tr><td class="medal">' + medal + '</td><td class="name">' + x.name + '</td><td><span class="pill">' + (x.grade || '—') + '</span></td><td>' + score + '</td><td>' + srcPill + '</td><td><span class="pill ok">' + when + '</span></td></tr>';
         }).join('') + '</tbody></table>';
     }
   }
