@@ -19,148 +19,138 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0B2545; --navy2:#12395c;
-  --gold:#E8B931; --gold2:#C79A1E; --gold-line:#D9C48A;
-  --cream:#FDF8EE; --cream2:#FBF3E2;
+  --navy:#0B2545; --navy2:#12395c; --navy3:#173f63;
+  --gold:#E8B931; --gold2:#C79A1E; --gold-soft:#F6E3A8; --gold-line:#DFCB93;
+  --cream:#FDFAF2; --cream2:#FAF2E1; --card:#FFFDF8;
   --ink:#12243a; --muted:#6b7c90; --red:#B5342B;
-  --radius:18px;
-  --shadow:0 14px 30px -22px rgba(11,37,69,.55);
+  --radius:20px;
+  --sh:0 18px 40px -28px rgba(11,37,69,.55);
+  --sh-hover:0 26px 50px -26px rgba(11,37,69,.42);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
 html,body{margin:0;padding:0}
 body{
-  background:
-    radial-gradient(circle at 100% 0%, rgba(232,185,49,.16), transparent 42%),
-    radial-gradient(circle at 0% 100%, rgba(27,79,114,.10), transparent 45%),
-    var(--cream);
   color:var(--ink);
   font-family:"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
-  line-height:1.65; font-size:16px;
-  -webkit-font-smoothing:antialiased;
+  line-height:1.7; font-size:16px; -webkit-font-smoothing:antialiased;
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(232,185,49,.20), transparent 40%),
+    radial-gradient(circle at 0% 22%, rgba(27,79,114,.10), transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(232,185,49,.12), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C79A1E' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M60 30l6 10 11 2-8 8 2 11-11-5-11 5 2-11-8-8 11-2z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat;
+  background-size:auto,auto,auto,96px 96px;
 }
 h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif; line-height:1.35; margin:0}
-.wrap{width:100%; max-width:1100px; margin:0 auto; padding:0 16px}
+.wrap{width:100%; max-width:1120px; margin:0 auto; padding:0 16px}
 a{color:inherit}
 
-/* ===== الهيدر ===== */
-.top{
-  position:sticky; top:0; z-index:20;
-  background:rgba(253,248,238,.92); backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(217,196,138,.55);
-}
+/* ===== هيدر ===== */
+.top{position:sticky; top:0; z-index:30; background:rgba(253,250,242,.9); backdrop-filter:blur(12px); border-bottom:1px solid rgba(223,203,147,.6)}
 .top-in{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0}
 .brand{display:flex; align-items:center; gap:10px; text-decoration:none}
-.brand svg{display:block; border-radius:11px}
-.brand b{font-family:"Noto Kufi Arabic",sans-serif; font-size:15px; color:var(--navy); display:block; line-height:1.2}
+.brand svg{display:block; border-radius:12px; box-shadow:0 6px 14px -8px rgba(11,37,69,.6)}
+.brand b{font-family:"Noto Kufi Arabic",sans-serif; font-size:15px; color:var(--navy); display:block; line-height:1.25}
 .brand small{font-size:11px; color:var(--muted); display:block}
-.back{
-  display:inline-flex; align-items:center; gap:6px;
-  font-size:13px; font-weight:600; color:var(--navy);
-  text-decoration:none; padding:8px 13px; border-radius:999px;
-  border:1.5px solid rgba(11,37,69,.18); background:#fff;
-}
-.back:active{transform:scale(.98)}
+.back{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--navy); text-decoration:none; padding:8px 14px; border-radius:999px; border:1.5px solid rgba(11,37,69,.16); background:#fff; transition:.18s}
+.back:hover{border-color:var(--gold2); box-shadow:0 8px 18px -14px rgba(11,37,69,.7)}
 
-/* ===== الهيرو ===== */
-.hero{padding:26px 0 8px; text-align:center}
-.eyebrow{
-  display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.4px;
-  color:var(--gold2); background:rgba(232,185,49,.14);
-  border:1px solid rgba(232,185,49,.4); padding:4px 12px; border-radius:999px;
-}
-.hero h1{font-size:24px; color:var(--navy); margin:12px 0 6px}
-.hero p{margin:0 auto; max-width:560px; color:var(--muted); font-size:14px}
-.count{
-  display:inline-flex; align-items:center; gap:7px; margin-top:14px;
-  background:var(--navy); color:#F6E3A8; border-radius:999px;
-  padding:6px 16px; font-size:13px; font-weight:700;
-}
-.count .dot{width:7px; height:7px; border-radius:50%; background:#57D6A5; box-shadow:0 0 0 3px rgba(87,214,165,.22)}
+/* ===== هيرو ===== */
+.hero{position:relative; padding:30px 16px 6px; text-align:center}
+.eyebrow{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.4px; color:var(--gold2); background:rgba(232,185,49,.14); border:1px solid rgba(232,185,49,.45); padding:5px 14px; border-radius:999px}
+.hero h1{font-size:clamp(24px,6vw,36px); color:var(--navy); margin:14px 0 8px; letter-spacing:-.3px}
+.hero h1 em{font-style:normal; color:var(--gold2)}
+.hero .sub{margin:0 auto; max-width:600px; color:var(--muted); font-size:14.5px}
+.rule{width:74px; height:3px; margin:16px auto 0; border-radius:3px; background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
 
-/* ===== فلتر الصفوف ===== */
-.chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:18px 0 6px}
-.chip{
-  font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
-  color:var(--navy); background:#fff; border:1.5px solid rgba(11,37,69,.15);
-  border-radius:999px; padding:7px 15px; transition:.15s;
+/* بانر العدد */
+.tally{
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  margin:22px auto 0; padding:14px 22px; max-width:420px;
+  background:linear-gradient(150deg,#0B2545,#173f63 60%,#1B4F72);
+  border-radius:22px; color:#fff; box-shadow:0 22px 44px -28px rgba(11,37,69,.85);
+  border:1px solid rgba(232,185,49,.35); position:relative; overflow:hidden;
 }
-.chip[aria-pressed="true"]{background:var(--navy); color:#F6E3A8; border-color:var(--navy)}
+.tally::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(circle at 88% -20%, rgba(232,185,49,.35), transparent 55%),
+             repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 13px);}
+.tally .seal{position:relative; z-index:1; flex:0 0 auto}
+.tally .num{position:relative; z-index:1; font-family:"Noto Kufi Arabic",sans-serif; font-size:34px; font-weight:800; color:var(--gold); line-height:1}
+.tally .lbl{position:relative; z-index:1; text-align:right; font-size:13px; color:#d5e2ee; line-height:1.5}
+.tally .lbl b{display:block; font-size:14.5px; color:#fff; font-family:"Noto Kufi Arabic",sans-serif}
 
-/* ===== شبكة الشهادات ===== */
-.grid{
-  display:grid; gap:14px; padding:16px 0 8px;
-  grid-template-columns:1fr;
-}
+/* ===== مجموعات الصفوف ===== */
+.grade-block{padding:26px 0 4px}
+.grade-head{display:flex; align-items:center; gap:12px; margin:0 0 14px}
+.grade-head h2{font-size:clamp(17px,4.4vw,21px); color:var(--navy); white-space:nowrap}
+.grade-head .line{flex:1; height:1px; background:linear-gradient(90deg,rgba(223,203,147,0),rgba(223,203,147,.95))}
+.grade-head .pill{font-size:12px; font-weight:700; color:var(--gold2); background:rgba(232,185,49,.15); border:1px solid rgba(232,185,49,.45); border-radius:999px; padding:3px 11px; white-space:nowrap}
+
+/* ===== الكروت ===== */
+.grid{display:grid; gap:14px; grid-template-columns:1fr}
 @media (min-width:560px){ .grid{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:900px){ .grid{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:940px){ .grid{grid-template-columns:repeat(3,1fr)} }
 
 .cert{
-  display:flex;
-  background:#fff; border-radius:var(--radius); padding:9px;
-  box-shadow:var(--shadow); border:1px solid rgba(217,196,138,.7);
+  position:relative; display:flex; padding:8px; border-radius:var(--radius);
+  background:linear-gradient(180deg,#fff,#FFFCF4);
+  border:1px solid rgba(223,203,147,.85);
+  box-shadow:var(--sh);
+  opacity:1;
+  transition:opacity .55s ease, transform .55s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.cert.pre{opacity:0; transform:translateY(14px)}
+.cert.pre.in{opacity:1; transform:none}
+@media (hover:hover){
+  .cert:hover{box-shadow:var(--sh-hover); border-color:var(--gold2); transform:translateY(-3px)}
 }
 .frame{
   position:relative; flex:1; display:flex; flex-direction:column;
-  border:2px solid var(--gold); border-radius:11px; overflow:hidden;
-  background:
-    repeating-linear-gradient(45deg, var(--cream) 0 11px, var(--cream2) 11px 22px);
+  border:2px solid var(--gold); border-radius:14px; overflow:hidden;
+  background:repeating-linear-gradient(45deg,#FEFBF3 0 12px,#FAF3E3 12px 24px);
 }
-.strip{
-  background:var(--navy); color:#F1D98B; text-align:center;
-  font-size:9.5px; font-weight:600; padding:5px 8px; line-height:1.5;
-  letter-spacing:.1px;
-}
-.cbody{
-  flex:1; display:flex; flex-direction:column; justify-content:center;
-  padding:12px 12px 10px; text-align:center;
-}
-.ct{
-  font-family:"Noto Kufi Arabic",sans-serif; font-size:15px; font-weight:800;
-  color:var(--navy); margin:0;
-}
-.cg{font-size:10px; font-weight:700; color:var(--red); margin:4px 0 0}
-.sep{height:1px; margin:10px 18px; background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
+.frame::before{content:""; position:absolute; inset:5px; border:1px solid rgba(199,154,30,.42); border-radius:9px; pointer-events:none; z-index:2}
+.strip{background:linear-gradient(180deg,var(--navy),#123252); color:var(--gold-soft); display:flex; align-items:center; justify-content:center; gap:6px; font-size:9px; font-weight:700; padding:6px 8px; letter-spacing:.15px}
+.strip svg{flex:0 0 auto; opacity:.95}
+.cbody{flex:1; display:flex; flex-direction:column; justify-content:center; padding:16px 14px 12px; text-align:center}
+.ct{font-family:"Noto Kufi Arabic",sans-serif; font-size:14.5px; font-weight:800; color:var(--navy); letter-spacing:-.2px}
+.cg{font-size:10px; font-weight:700; color:var(--red); margin:5px 0 0}
+.orn{display:flex; align-items:center; justify-content:center; gap:7px; margin:12px 0 8px}
+.orn i{height:1px; width:34px; background:linear-gradient(90deg,transparent,var(--gold-line))}
+.orn i:last-child{background:linear-gradient(90deg,var(--gold-line),transparent)}
+.orn b{width:6px; height:6px; background:var(--gold2); transform:rotate(45deg); border-radius:1px; display:block}
 .cname{
-  font-family:"Noto Kufi Arabic",sans-serif; font-size:19px; font-weight:800;
-  color:var(--navy2); line-height:1.4; word-break:break-word;
+  font-family:"Noto Kufi Arabic",sans-serif; font-weight:800; color:var(--navy2);
+  font-size:clamp(19px,5.2vw,23px); line-height:1.35; word-break:break-word;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
 }
-.cdate{font-size:11.5px; color:var(--muted); margin-top:6px; display:flex; align-items:center; justify-content:center; gap:5px}
-.cdate svg{opacity:.65}
-.cfoot{
-  background:var(--navy); color:#F1D98B; text-align:center;
-  font-size:8.5px; padding:5px 6px; line-height:1.5;
-}
-.seal{
-  position:absolute; inset-inline-end:8px; bottom:32px;
-  width:38px; height:38px; border-radius:50%;
-  border:1.5px solid var(--gold2); color:var(--gold2);
-  display:flex; align-items:center; justify-content:center;
-  font-family:"Noto Kufi Arabic",sans-serif; font-size:7.5px; font-weight:700;
-  text-align:center; line-height:1.15; background:rgba(253,248,238,.85);
-  transform:rotate(-8deg);
+.cdate{display:flex; align-items:center; justify-content:center; gap:6px; font-size:11.5px; color:var(--muted); margin-top:9px}
+.cdate svg{opacity:.6}
+.cfoot{display:flex; align-items:center; justify-content:center; gap:8px; background:linear-gradient(180deg,#123252,var(--navy)); color:var(--gold-soft); font-size:8.5px; padding:5px 6px; letter-spacing:.1px}
+.cfoot span{opacity:.55}
+.seal-badge{
+  position:absolute; inset-inline-end:9px; bottom:36px; width:34px; height:34px; border-radius:50%;
+  border:1.4px solid var(--gold2); background:rgba(255,253,248,.9); color:var(--gold2);
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:"Noto Kufi Arabic",sans-serif; font-size:7px; font-weight:700; line-height:1.15;
+  transform:rotate(-8deg); box-shadow:0 6px 12px -10px rgba(11,37,69,.8); z-index:3;
 }
 
 /* ===== حالات ===== */
-.state{
-  margin:22px 0; padding:26px 18px; text-align:center; border-radius:var(--radius);
-  background:#fff; border:1px dashed rgba(11,37,69,.2); color:var(--muted); font-size:14px;
-}
+.state{margin:22px 0; padding:26px 18px; text-align:center; border-radius:var(--radius); background:#fff; border:1px dashed rgba(11,37,69,.2); color:var(--muted); font-size:14px}
 .state b{display:block; color:var(--navy); font-family:"Noto Kufi Arabic",sans-serif; margin-bottom:4px; font-size:15px}
-.skel{height:190px; border-radius:var(--radius); background:linear-gradient(100deg,#fff 30%,#F6EFE0 50%,#fff 70%); background-size:200% 100%; animation:sh 1.2s linear infinite}
+.skel{height:200px; border-radius:var(--radius); background:linear-gradient(100deg,#fff 30%,#F7F0DF 50%,#fff 70%); background-size:200% 100%; animation:sh 1.2s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
-
-.note{
-  margin:18px 0 8px; padding:12px 16px; border-radius:14px;
-  background:rgba(232,185,49,.12); border:1px solid rgba(232,185,49,.35);
-  font-size:12.5px; color:#6b5a2a; text-align:center;
-}
-
-footer.site{
-  margin-top:26px; padding:22px 0 30px; border-top:1px solid rgba(217,196,138,.55);
-  text-align:center; font-size:12.5px; color:var(--muted);
-}
+.note{margin:26px 0 6px; padding:13px 16px; border-radius:16px; background:rgba(232,185,49,.12); border:1px solid rgba(232,185,49,.4); font-size:12.5px; color:#6b5a2a; text-align:center}
+footer.site{margin-top:26px; padding:24px 0 34px; border-top:1px solid rgba(223,203,147,.7); text-align:center; font-size:12.5px; color:var(--muted)}
 footer.site a{color:var(--navy); font-weight:700; text-decoration:none}
-footer.site .wa{display:inline-block; margin-top:8px}
+footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11,37,69,.15); border-radius:999px; padding:6px 16px; background:#fff}
+@media (prefers-reduced-motion:reduce){
+  .cert, .cert.pre{opacity:1; transform:none; transition:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -168,11 +158,8 @@ footer.site .wa{display:inline-block; margin-top:8px}
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="../">
-      <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0B2545"/><circle cx="24" cy="24" r="12" fill="none" stroke="#E8B931" stroke-width="2.4"/><path d="M24 12v24M12 24h24" stroke="#E8B931" stroke-width="1.6" opacity=".5"/></svg>
-      <span>
-        <b>مهندس الدراسات</b>
-        <small>أ. محمد جمال جاد</small>
-      </span>
+      <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0B2545"/><circle cx="24" cy="24" r="12" fill="none" stroke="#E8B931" stroke-width="2.4"/><path d="M24 12v24M12 24h24" stroke="#E8B931" stroke-width="1.6" opacity=".5"/></svg>
+      <span><b>مهندس الدراسات</b><small>أ. محمد جمال جاد</small></span>
     </a>
     <a class="back" href="../">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -184,14 +171,25 @@ footer.site .wa{display:inline-block; margin-top:8px}
 <main>
   <section class="hero wrap">
     <span class="eyebrow">معرض الشهادات</span>
-    <h1>شهادات عباقرة الدراسات</h1>
-    <p>كل طالب خلّص تحدي «عباقرة الدراسات» شهادته موجودة هنا — بالاسم والصف والتاريخ.</p>
-    <div class="count" id="count" hidden><span class="dot"></span><span id="count-txt"></span></div>
+    <h1>شهادات <em>عباقرة</em> الدراسات</h1>
+    <p class="sub">كل طالب خلّص تحدي «عباقرة الدراسات» شهادته هنا — بالاسم والصف والتاريخ.</p>
+    <div class="rule"></div>
+
+    <div class="tally" id="tally" hidden>
+      <span class="seal">
+        <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="none" stroke="#E8B931" stroke-width="1.6" opacity=".9"/>
+          <circle cx="24" cy="24" r="16.5" fill="none" stroke="#E8B931" stroke-width="1" opacity=".55"/>
+          <path d="M24 15l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#E8B931" opacity=".95"/>
+        </svg>
+      </span>
+      <span class="num" id="tally-num">٠</span>
+      <span class="lbl"><b>شهادة في المعرض</b>بتتحدّث لوحدها أول ما توصل</span>
+    </div>
   </section>
 
-  <div class="wrap">
-    <div class="chips" id="chips" role="group" aria-label="فلتر الصفوف" hidden></div>
-    <div class="grid" id="grid" aria-live="polite">
+  <div class="wrap" id="body">
+    <div class="grid" id="grid">
       <div class="skel"></div><div class="skel"></div><div class="skel"></div>
     </div>
     <div class="state" id="state" hidden></div>
@@ -209,22 +207,21 @@ footer.site .wa{display:inline-block; margin-top:8px}
 <script>
 /* ============================================================
    معرض الشهادات — عباقرة الدراسات مع مستر جاد
-   البيانات بتيجي من نفس سجل الألعاب على شيت محمد (Apps Script).
-   الكارت فيه: الاسم + الصف + التاريخ. مفيش درجات ولا نجوم.
+   المصدر: شيت «سجل لاعبي عباقرة الدراسات» عبر Apps Script.
+   الكارت: الاسم + الصف + التاريخ. مفيش درجات ولا نجوم ولا ترتيب.
    ============================================================ */
 (function () {
   'use strict';
 
-  /* ---------- الإعدادات ---------- */
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzzg-l_xv1I6W9Aosv_GhbYs3yRzhtrAQhq87D-DrU4rf9LJmj4pRqvXpPsJtV2BCOEiw/exec';
 
-  /* الاسم اللي بيتعرض: 'first' = الاسم الأول بس (النشر العام) · 'full' = الاسم الكامل.
-     تقدر تبدّل من غير ما تلمس الكود: زوّد ?names=full أو ?names=first على اللينك. */
+  /* الاسم المعروض: 'first' = الاسم الأول + أول حرف من اسم العيلة (النشر العام)
+     'full' = الاسم الكامل. تقدر تبدّل من اللينك: ?names=full أو ?names=first */
   var NAME_MODE = 'first';
+  var GRADE_ORDER = ['رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي', 'تانية إعدادي', 'أولى إعدادي', 'ثالثة إعدادي'];
 
-  /* ---------- أدوات ---------- */
   var ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
-  function el(id) { return document.getElementById(id); }
+  function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -236,99 +233,107 @@ footer.site .wa{display:inline-block; margin-top:8px}
       return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }).format(new Date(ms));
     } catch (e) { return '—'; }
   }
-  function firstName(n) {
-    var p = String(n).trim().split(/\s+/);
-    return p[0] || '';
-  }
-
-  /* ---------- وضع الأسماء ---------- */
   var mode = NAME_MODE;
   try {
     var q = new URLSearchParams(location.search).get('names');
     if (q === 'full' || q === 'first') mode = q;
   } catch (e) {}
-  var showName = function (n) { return mode === 'full' ? n : firstName(n); };
 
-  /* ---------- رسم ---------- */
-  var all = [];
-  var grade = 'all';
+  function shortName(n) {
+    var p = String(n).trim().split(/\s+/);
+    if (mode === 'full' || p.length < 2) return p[0] || '';
+    return p[0] + ' ' + p[1].charAt(0) + '.';
+  }
+
+  var SEAL = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.5 3 3.2.5-2.3 2.2.6 3.2-3-1.6-3 1.6.6-3.2-2.3-2.2 3.2-.5z"/></svg>';
 
   function card(c) {
-    var nm = showName(c.name);
     return '<article class="cert">' +
       '<div class="frame">' +
-        '<div class="strip">مهندس الدراسات · الدراسات الاجتماعية · أ. محمد جمال جاد</div>' +
+        '<div class="strip">' + SEAL + 'مهندس الدراسات · أ. محمد جمال جاد</div>' +
         '<div class="cbody">' +
-          '<h2 class="ct">شهادة عباقرة الدراسات</h2>' +
-          '<p class="cg">' + esc(c.grade) + ' — لعبة عباقرة الدراسات مع مستر جاد</p>' +
-          '<div class="sep"></div>' +
-          '<div class="cname">' + esc(nm) + '</div>' +
+          '<div class="ct">شهادة عباقرة الدراسات</div>' +
+          '<div class="cg">' + esc(c.grade) + '</div>' +
+          '<div class="orn"><i></i><b></b><i></i></div>' +
+          '<div class="cname">' + esc(shortName(c.name)) + '</div>' +
           '<div class="cdate">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>' +
             esc(dateAr(c.at)) +
           '</div>' +
         '</div>' +
-        '<div class="cfoot">mrgad-geostd.github.io · ٠١١٥٥٦٦١٢٦٤</div>' +
-        '<div class="seal">مهندس<br>الدراسات</div>' +
+        '<div class="cfoot">mrgad-geostd.github.io<span>·</span>٠١١٥٥٦٦١٢٦٤</div>' +
+        '<div class="seal-badge">مهندس<br>الدراسات</div>' +
       '</div>' +
     '</article>';
   }
 
-  function render() {
-    var rows = all.filter(function (c) { return grade === 'all' || c.grade === grade; });
-    el('grid').innerHTML = rows.map(card).join('');
-    if (!rows.length) {
-      el('state').hidden = false;
-      el('state').innerHTML = '<b>مفيش شهادات في الصف ده</b>اختار «الكل» عشان تشوف المعرض كله.';
-    } else {
-      el('state').hidden = true;
+  var io = null, fallback = null;
+  function watch() {
+    if (!('IntersectionObserver' in window)) return;
+    var items = document.querySelectorAll('.cert:not(.in)');
+    Array.prototype.forEach.call(items, function (n) { n.classList.add('pre'); });
+    if (fallback) clearTimeout(fallback);
+    fallback = setTimeout(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.cert'), function (n) { n.classList.add('in'); });
+    }, 1600);
+    if (!io) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var n = en.target;
+          var i = Number(n.getAttribute('data-i') || 0) % 6;
+          setTimeout(function () { n.classList.add('in'); }, i * 55);
+          io.unobserve(n);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     }
+    Array.prototype.forEach.call(items, function (n) { io.observe(n); });
   }
 
-  function chips(grades) {
-    var box = el('chips');
-    var items = [['all', 'الكل']].concat(grades.map(function (g) { return [g, g]; }));
-    box.innerHTML = items.map(function (it) {
-      return '<button class="chip" type="button" data-g="' + esc(it[0]) + '" aria-pressed="' + (grade === it[0]) + '">' + esc(it[1]) + '</button>';
-    }).join('');
-    box.hidden = items.length < 3;
-    box.onclick = function (ev) {
-      var b = ev.target.closest('.chip');
-      if (!b) return;
-      grade = b.getAttribute('data-g');
-      Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (x) {
-        x.setAttribute('aria-pressed', x.getAttribute('data-g') === grade);
-      });
-      render();
-    };
-  }
-
-  function show(data) {
-    all = (data.certs || []).filter(function (c) { return c && c.name; });
-    var seen = {};
-    var grades = [];
-    all.forEach(function (c) {
-      if (c.grade && grades.indexOf(c.grade) < 0) grades.push(c.grade);
+  function render(certs) {
+    var groups = {};
+    certs.forEach(function (c) {
+      var g = c.grade || 'بدون صف';
+      (groups[g] = groups[g] || []).push(c);
     });
-    if (!all.length) {
-      el('grid').innerHTML = '';
-      el('state').hidden = false;
-      el('state').innerHTML = '<b>المعرض لسه فاضي</b>أول ما طالب يخلّص التحدي شهادته هتظهر هنا لوحدها.';
+    var order = GRADE_ORDER.filter(function (g) { return groups[g]; });
+    Object.keys(groups).forEach(function (g) { if (order.indexOf(g) < 0) order.push(g); });
+
+    var i = 0;
+    $('body').querySelectorAll('.grade-block').forEach(function (n) { n.remove(); });
+    var holder = document.createElement('div');
+    holder.innerHTML = order.map(function (g) {
+      var list = groups[g];
+      return '<section class="grade-block">' +
+        '<div class="grade-head"><h2>' + esc(g) + '</h2><span class="pill">' + ar(list.length) + ' شهادة</span><span class="line"></span></div>' +
+        '<div class="grid">' + list.map(function (c) { return card(c).replace('<article class="cert">', '<article class="cert" data-i="' + (i++) + '">'); }).join('') + '</div>' +
+      '</section>';
+    }).join('');
+    $('grid').innerHTML = '';
+    $('grid').hidden = true;
+    while (holder.firstChild) $('body').insertBefore(holder.firstChild, $('state'));
+    watch();
+  }
+
+  function show(d) {
+    var certs = (d.certs || []).filter(function (c) { return c && c.name; });
+    if (!certs.length) {
+      $('grid').hidden = true;
+      $('state').hidden = false;
+      $('state').innerHTML = '<b>المعرض لسه فاضي</b>أول ما طالب يخلّص التحدي شهادته هتظهر هنا لوحدها.';
       return;
     }
-    el('count').hidden = false;
-    el('count-txt').textContent = ar(all.length) + ' شهادة';
-    chips(grades);
-    render();
+    $('tally').hidden = false;
+    $('tally-num').textContent = ar(certs.length);
+    render(certs);
   }
 
   function fail() {
-    el('grid').innerHTML = '';
-    el('state').hidden = false;
-    el('state').innerHTML = '<b>مش قادر يجيب الشهادات دلوقتي</b>جرّب تحديث الصفحة بعد شوية — الألعاب نفسها شغالة عادي.';
+    $('grid').hidden = true;
+    $('state').hidden = false;
+    $('state').innerHTML = '<b>مش قادر يجيب الشهادات دلوقتي</b>جرّب تحديث الصفحة بعد شوية — الألعاب نفسها شغالة عادي.';
   }
 
-  /* ---------- التحميل ---------- */
   var busy = false, tries = 0;
   function load() {
     if (busy) return;
@@ -344,13 +349,13 @@ footer.site .wa{display:inline-block; margin-top:8px}
     s.onerror = function () {
       if (done) return;
       busy = false;
-      if (tries++ < 1) { setTimeout(load, 1200); } else { fail(); }
+      if (tries++ < 1) setTimeout(load, 1200); else fail();
     };
     document.body.appendChild(s);
     setTimeout(function () {
       if (done) return;
       busy = false;
-      if (tries++ < 1) { setTimeout(load, 1200); } else { fail(); }
+      if (tries++ < 1) setTimeout(load, 1200); else fail();
     }, 15000);
   }
 
