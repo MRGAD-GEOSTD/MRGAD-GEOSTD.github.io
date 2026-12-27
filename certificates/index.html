@@ -240,10 +240,15 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
     if (q === 'full' || q === 'first') mode = q;
   } catch (e) {}
 
+  // لو الاسم الأول متكرر (مع توحيد الهمزات) بنكتب اسم الأب كامل بدل حرف مقطوع،
+  // عشان مفيش لبس زي «ح» اللي بتتقري «ج» لو جنبها نقطة.
+  var firstCounts = {};
+  function normName(s) { return String(s).replace(/[\u064B-\u0652\u0670]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'); }
   function shortName(n) {
     var p = String(n).trim().split(/\s+/);
     if (mode === 'full' || p.length < 2) return p[0] || '';
-    return p[0] + ' ' + p[1].charAt(0) + '.';
+    if ((firstCounts[normName(p[0])] || 0) > 1) return p[0] + ' ' + p[1];
+    return p[0];
   }
 
   var SEAL = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.5 3 3.2.5-2.3 2.2.6 3.2-3-1.6-3 1.6.6-3.2-2.3-2.2 3.2-.5z"/></svg>';
@@ -306,6 +311,11 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
   }
 
   function render(certs) {
+    firstCounts = {};
+    certs.forEach(function (c) {
+      var f = normName(String(c.name).trim().split(/\s+/)[0] || '');
+      firstCounts[f] = (firstCounts[f] || 0) + 1;
+    });
     var groups = {};
     certs.forEach(function (c) {
       var g = c.grade || 'بدون صف';
