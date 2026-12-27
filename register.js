@@ -67,7 +67,8 @@
     var meta = {};
     try { meta = JSON.parse(localStorage.getItem(META) || '{}'); } catch (e) {}
     var now = Date.now();
-    if (!force && meta.sig === sig && now - (meta.at || 0) < 21600000) return;
+    /* نفس الحالة بالظبط: مفيش تسجيل جديد إلا لو عدّى وقت كافٍ (يمنع تكرار الصفوف) */
+    if (meta.sig === sig && now - (meta.at || 0) < (force ? 120000 : 21600000)) return;
     var url = ENDPOINT + '?d=' + encodeURIComponent(JSON.stringify(p));
     try {
       if (window.fetch) {
