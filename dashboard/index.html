@@ -512,9 +512,10 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
        الحقل finished جاي من سكربت الشيت نفسه (allStages && examPct !== null). */
     var sheetNames = (t.finished === null || t.finished === undefined) ? ((t.passed === null || t.passed === undefined) ? 0 : t.passed) : t.finished;
     var galleryCount = (window.CERTS || []).length;
-    /* عدد الأسماء = الأكبر بين الشيت والمعرض. مش بنزوّد محمود هنا لأنه بقى متسجل في المعرض نفسه،
-       فإضافته كانت بتعدّه مرتين (٣٥ بدل ٣٤). */
-    var haveNames = Math.max(galleryCount, sheetNames);
+    /* رقم «خلّصوا التحدي» = عدد شهادات المعرض نفسه (قرار مستر جاد ٢٨/١٢ — ٩:٤١ م)
+       عشان الرقم اللي الطلبة وأولياء الأمور بيشوفوه يبقى واحد في الداشبورد والمعرض،
+       ويتحدّث لوحده أول ما شهادة تترفع، مش محسوب من الشيت. */
+    var haveNames = galleryCount;
     /* الرقم الكبير = إجمالي اللاعبين المسجّلين (حي من الشيت) */
     el('kpi-passed').textContent = ar(players);
     el('kpi-passed-sub').textContent = ar(haveNames) + ' منهم خلّصوا التحدي';
