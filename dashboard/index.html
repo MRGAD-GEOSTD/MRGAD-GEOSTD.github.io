@@ -507,7 +507,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     var TEACHER_TOTAL = 65;
     /* طلاب خلّصوا وعندنا شهادتهم في المعرض، بس مش مسجّلين في الشيت
        (محمود أحمد محمود خلّص ٢٥/١٢ قبل ما التتبع يشتغل) */
-    var GALLERY_ONLY = [{n:'محمود أحمد محمود', g:'سادسة ابتدائي', t:'2026-12-25'}];
+    var GALLERY_ONLY = [];
     /* عدد اللي خلّصوا التحدي = خلّص كل المراحل + عمل الامتحان (زي المعرض بالظبط).
        الحقل finished جاي من سكربت الشيت نفسه (allStages && examPct !== null). */
     var sheetNames = (t.finished === null || t.finished === undefined) ? ((t.passed === null || t.passed === undefined) ? 0 : t.passed) : t.finished;
@@ -565,12 +565,30 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     el('chart-note').textContent = 'كل لاعب بيتحسب في اليوم اللي لعب فيه أول مرة.';
 
     var f = (d.latestFinishers || []).slice(0, 12);
-    /* طالب عنده شهادة في المعرض بس مش مسجّل في الشيت — بيتضاف للقايمة بعلامة واضحة */
-    GALLERY_ONLY.forEach(function (x) {
-      if (!f.some(function (y) { return y.name === x.n; })) {
-        f.unshift({ name: x.n, grade: x.g, score: null, total: null, pct: null, at: x.t, src: 'شهادة معرض', galleryOnly: true });
-      }
+    /* أي شهادة في المعرض ومش ظاهرة في قايمة الشيت بتتضاف بعلامة «شهادة معرض».
+       المقارنة بتتجاهل المسافات وأشكال الحروف (أ/ا، ى/ي، ة/ه) عشان الاسم الملزوق في الشيت
+       يطابق الاسم المكتوب في الشهادة. المصدر الرسمي لعدد اللي خلّصوا = المعرض. */
+    function nameKey(x) {
+      return String(x == null ? '' : x)
+        .replace(/[\s\u200e\u200f\u0640]+/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه');
+    }
+    var seenNames = {};
+    f.forEach(function (y) { seenNames[nameKey(y.name)] = 1; });
+    (window.CERTS || []).forEach(function (c) {
+      if (!c || !c.n) return;
+      var k = nameKey(c.n);
+      if (seenNames[k]) return;
+      seenNames[k] = 1;
+      f.push({ name: c.n, grade: c.g, score: null, total: null, pct: null, at: c.t || c.d, src: 'شهادة معرض', galleryOnly: true });
     });
+    f.sort(function (a, b) {
+      var ta = Date.parse(a.at || '') || 0, tb = Date.parse(b.at || '') || 0;
+      return tb - ta;
+    });
+    f = f.slice(0, 12);
     if (!f.length) {
       el('honor').innerHTML = '<div class="empty" style="color:#B4C2DA"><b style="color:#F5C542">لوحة الشرف فاضية</b>أول بطل يخلّص التحدي هيتكتب اسمه هنا.</div>';
       el('finishers').innerHTML = '<div class="empty"><b>مفيش أبطال لسه</b>أول ما حد يخلّص التحدي هيظهر اسمه هنا.</div>';
