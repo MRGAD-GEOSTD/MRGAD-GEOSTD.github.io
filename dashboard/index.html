@@ -351,7 +351,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     <div class="top">
       <div class="num" id="kpi-passed">٠</div>
       <div class="lbl">
-        <b>بطل خلّصوا التحدي</b>
+        <b>بطل خلّصوا كل المراحل</b>
         <span id="kpi-passed-sub">من إجمالي اللاعبين</span>
       </div>
     </div>
@@ -388,7 +388,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
       <div class="ic">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/></svg>
       </div>
-      <b id="c-complete">—</b><span>خلّصوا كل المراحل</span>
+      <b id="c-complete">—</b><span>نسبة إكمال التحدي</span>
     </div>
   </section>
 
@@ -472,8 +472,8 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     }
 
     el('kpi').hidden = false; el('cards').hidden = false;
-    el('kpi-passed').textContent = ar(t.passed || 0);
-    el('kpi-passed-sub').textContent = 'من إجمالي ' + ar(players) + ' لاعب' + (t.passRate !== null && t.passRate !== undefined ? ' — ' + ar(t.passRate) + '٪' : '');
+    el('kpi-passed').textContent = ar((t.allStages === null || t.allStages === undefined) ? 0 : t.allStages);
+    el('kpi-passed-sub').textContent = 'من إجمالي ' + ar(players) + ' لاعب' + (t.completionRate !== null && t.completionRate !== undefined ? ' — ' + ar(t.completionRate) + '٪' : '');
     el('kpi-grade').textContent = d.topGrade || '—';
     var topRow = (d.byGrade || [])[0];
     el('kpi-grade-meta').textContent = topRow ? ('أكتر صف خلّص التحدي — ' + ar(topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب') : 'أكتر صف خلّص التحدي';
@@ -483,7 +483,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     el('c-players-src').textContent = (gp === undefined || gp === null) ? '' : ('من اللعبة ' + ar(gp) + ' · شهادات ' + ar(cp));
     el('c-avg').textContent = (t.avgPct === null || t.avgPct === undefined) ? '—' : ar(t.avgPct) + '٪';
     el('c-top').textContent = (t.topPct === null || t.topPct === undefined) ? '—' : ar(t.topPct) + '٪';
-    el('c-complete').textContent = (t.completionRate === null || t.completionRate === undefined) ? '—' : ar(t.allStages) + ' (' + ar(t.completionRate) + '٪)';
+    el('c-complete').textContent = (t.completionRate === null || t.completionRate === undefined) ? '—' : ar(t.completionRate) + '٪';
 
     var maxPlayers = 1;
     (d.byGrade || []).forEach(function (g) { if (g.players > maxPlayers) maxPlayers = g.players; });
