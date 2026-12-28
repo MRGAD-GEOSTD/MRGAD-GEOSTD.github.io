@@ -105,6 +105,10 @@
         <h2>أبطال المنصة — أول بأول</h2>
         <p class="lead" id="champions-lead">أعلى الدرجات في الامتحان الشامل، وآخر الطلبة اللي خلّصوا. كل ده بيتحدّث لوحده من سجل اللاعبين.</p>
       </div>
+      <div class="heroes-count" id="heroes-count" hidden>
+        <div class="hc-num" id="hc-num">٠</div>
+        <div class="hc-txt"><b>بطل خلّصوا التحدي</b><span id="hc-sub"></span></div>
+      </div>
       <h3 class="board-sub">أعلى خمسة</h3>
       <div class="champ-list" id="champions-list"></div>
       <h3 class="board-sub" id="recent-head" hidden>آخر اللي خلّصوا</h3>
@@ -221,6 +225,9 @@
   var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
   var RANK=['r1','r2','r3'];
   var RECENT_MAX=10;
+  var WING='<svg class="wing" viewBox="0 0 24 18" aria-hidden="true" focusable="false"><g><ellipse cx="15" cy="4.7" rx="8.6" ry="2.1" transform="rotate(-12 15 4.7)"/><ellipse cx="14" cy="9" rx="7.8" ry="1.9" transform="rotate(-22 14 9)"/><ellipse cx="12.8" cy="13" rx="6.4" ry="1.7" transform="rotate(-32 12.8 13)"/></g></svg>';
+  var WINGL=WING.replace('class="wing"','class="wing l"');
+  function badge(cls){return '<span class="rank-badge '+cls+'">'+WING+'<b>بطل اللعبة</b>'+WINGL+'</span>';}
   function rel(ms){
     var d=Date.now()-ms; if(!isFinite(d)||d<0) d=0;
     var m=Math.floor(d/60000);
@@ -235,24 +242,30 @@
   }
   function render(d){
     var f=(d&&d.latestFinishers)||[];
+    var t=(d&&d.totals)||{};
+    var hasCount=(t.passed!==null&&t.passed!==undefined);
+    if(hasCount){
+      document.getElementById('hc-num').textContent=ar(t.passed);
+      document.getElementById('hc-sub').textContent='من إجمالي '+(t.players!==null&&t.players!==undefined?ar(t.players):'—')+' لاعب';
+      document.getElementById('heroes-count').hidden=false;
+      document.getElementById('champions').hidden=false;
+    }
     if(!f.length) return;
     var top=f.slice().sort(function(a,b){return (b.pct||0)-(a.pct||0);}).slice(0,5);
     document.getElementById('champions-list').innerHTML=top.map(function(x,i){
-      var score=(x.score!==null&&x.score!==undefined)?'<span>'+ar(x.score)+'</span><i>/</i><span>'+ar(x.total)+'</span>':'—';
-      var pct=(x.pct!==null&&x.pct!==undefined)?(x.pct===100?'الدرجة كاملة':ar(x.pct)+'٪'):'';
+      var cls=i===0?'b1':i===1?'b2':i===2?'b3':'bm';
       return '<div class="champ-row'+(i===0?' top':'')+'">'+
         '<div class="medal '+(RANK[i]||'')+'">'+ar(i+1)+'</div>'+
         '<div class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.grade||'—')+'</span></div>'+
-        '<div class="score"><b>'+score+'</b><span>'+pct+'</span></div></div>';
+        badge(cls)+'</div>';
     }).join('');
     var rec=f.slice(0,RECENT_MAX);
     if(rec.length){
       document.getElementById('recent-list').innerHTML=rec.map(function(x){
-        var score=(x.score!==null&&x.score!==undefined)?'<span>'+ar(x.score)+'</span><i>/</i><span>'+ar(x.total)+'</span>':'—';
         var when=x.at?rel(x.at):'';
         return '<div class="recent-row"><span class="dot" aria-hidden="true"></span>'+
-          '<div class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.grade||'—')+'</span></div>'+
-          '<div class="meta"><b>'+score+'</b>'+(when?'<span>'+when+'</span>':'')+'</div></div>';
+          '<div class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.grade||'—')+(when?' · '+when:'')+'</span></div>'+
+          badge('')+'</div>';
       }).join('');
       document.getElementById('recent-list').hidden=false;
       document.getElementById('recent-head').hidden=false;
