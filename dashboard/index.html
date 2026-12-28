@@ -564,7 +564,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     }).join('');
     el('chart-note').textContent = 'كل لاعب بيتحسب في اليوم اللي لعب فيه أول مرة.';
 
-    var f = (d.latestFinishers || []).slice(0, 12);
+    var f = (d.latestFinishers || []).slice();
     /* أي شهادة في المعرض ومش ظاهرة في قايمة الشيت بتتضاف بعلامة «شهادة معرض».
        المقارنة بتتجاهل المسافات وأشكال الحروف (أ/ا، ى/ي، ة/ه) عشان الاسم الملزوق في الشيت
        يطابق الاسم المكتوب في الشهادة. المصدر الرسمي لعدد اللي خلّصوا = المعرض. */
