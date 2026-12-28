@@ -351,8 +351,8 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     <div class="top">
       <div class="num" id="kpi-passed">٠</div>
       <div class="lbl">
-        <b>بطل خلّصوا التحدي</b>
-        <span id="kpi-passed-sub">من إجمالي اللاعبين</span>
+        <b>لاعب مسجّل</b>
+        <span id="kpi-passed-sub">منهم خلّصوا التحدي</span>
       </div>
     </div>
     <div class="champ">
@@ -500,8 +500,9 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     var sheetNames = (t.allStages === null || t.allStages === undefined) ? 0 : t.allStages;
     var galleryCount = (window.CERTS || []).length;
     var haveNames = Math.max(galleryCount, sheetNames + GALLERY_ONLY.length);
-    el('kpi-passed').textContent = ar(TEACHER_TOTAL);
-    el('kpi-passed-sub').textContent = 'الأسماء اللي عندنا: ' + ar(haveNames) + ' منهم — من إجمالي ' + ar(players) + ' لاعب مسجّل';
+    /* الرقم الكبير = إجمالي اللاعبين المسجّلين (حي من الشيت) */
+    el('kpi-passed').textContent = ar(players);
+    el('kpi-passed-sub').textContent = ar(haveNames) + ' منهم خلّصوا التحدي';
     el('kpi-grade').textContent = d.topGrade || '—';
     var topRow = (d.byGrade || [])[0];
     var topComp = topRow ? ((topRow.allStages !== null && topRow.allStages !== undefined) ? topRow.allStages : topRow.passed) : 0;
