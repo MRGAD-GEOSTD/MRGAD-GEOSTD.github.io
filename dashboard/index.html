@@ -394,7 +394,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
 
   <div class="two">
     <section>
-      <div class="section-title"><i></i><h2>توزيع الأبطال على الصفوف</h2><small>نجحوا · باقي اللاعبين</small></div>
+      <div class="section-title"><i></i><h2>توزيع الأبطال على الصفوف</h2><small>خلّصوا كل المراحل · باقي اللاعبين</small></div>
       <div class="panel" id="grades"><div class="empty">مفيش بيانات لسه.</div></div>
     </section>
 
@@ -491,12 +491,13 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     var maxPlayers = 1;
     (d.byGrade || []).forEach(function (g) { if (g.players > maxPlayers) maxPlayers = g.players; });
     el('grades').innerHTML = (d.byGrade || []).map(function (g) {
-      var okW = Math.round((g.passed || 0) / maxPlayers * 100);
-      var restW = Math.round(((g.players || 0) - (g.passed || 0)) / maxPlayers * 100);
+      var comp = (g.allStages === null || g.allStages === undefined) ? (g.passed || 0) : g.allStages;
+      var okW = Math.round(comp / maxPlayers * 100);
+      var restW = Math.round(((g.players || 0) - comp) / maxPlayers * 100);
       return '<div class="grade"><div class="gname">' + g.grade + '</div>' +
              '<div class="track"><div class="seg ok" style="width:' + okW + '%"></div>' +
              '<div class="seg rest" style="width:' + restW + '%"></div></div>' +
-             '<div class="gcount">' + ar(g.passed) + ' من ' + ar(g.players) + '<small>نجحوا</small></div></div>';
+             '<div class="gcount">' + ar(comp) + ' من ' + ar(g.players) + '<small>خلّصوا</small></div></div>';
     }).join('');
 
     var daily = d.daily || [], maxD = 1;
