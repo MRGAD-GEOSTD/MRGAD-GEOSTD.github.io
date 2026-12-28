@@ -577,14 +577,14 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     }
     var seenNames = {};
     f.forEach(function (y) { seenNames[nameKey(y.name)] = 1; });
-    var newestSheet = 0;
-    f.forEach(function (y) { var ty = Date.parse(y.at || '') || 0; if (ty > newestSheet) newestSheet = ty; });
+    var maxCertDate = '';
+    (window.CERTS || []).forEach(function (c) { var dd = String((c && c.d) || ''); if (dd > maxCertDate) maxCertDate = dd; });
     (window.CERTS || []).forEach(function (c) {
       if (!c || !c.n) return;
       var k = nameKey(c.n);
       if (seenNames[k]) return;
       /* بنضيف بس الشهادات الأحدث من آخر خلاصة مسجّلة في الشيت، عشان ميتحوّلش للقايمة كلها */
-      if ((Date.parse(c.t || c.d || '') || 0) < newestSheet) return;
+      if (String(c.d || '') !== maxCertDate) return;
       seenNames[k] = 1;
       f.push({ name: c.n, grade: c.g, score: null, total: null, pct: null, at: c.t || c.d, src: 'شهادة معرض', galleryOnly: true });
     });
@@ -620,7 +620,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
         '<div class="av">' + initials(x.name) + '</div>' +
         '<div class="info"><b>' + x.name + '</b><div class="meta">' +
           '<span class="pill">' + (x.grade || '—') + '</span>' +
-          '<span class="pill ' + (isCert ? 'cert' : 'game') + '">' + (x.galleryOnly ? 'شهادة معرض · مش في الشيت' : (isCert ? 'شهادة واتساب' : 'لعبة')) + '</span>' +
+          '<span class="pill ' + (isCert ? 'cert' : 'game') + '">' + (x.galleryOnly ? 'شهادة معرض' : (isCert ? 'شهادة واتساب' : 'لعبة')) + '</span>' +
           '<span class="pill when">' + when + '</span>' +
         '</div></div>' +
         badge('sm') + '</div>';
