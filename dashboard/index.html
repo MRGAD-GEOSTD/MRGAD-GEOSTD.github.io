@@ -351,7 +351,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     <div class="top">
       <div class="num" id="kpi-passed">٠</div>
       <div class="lbl">
-        <b>بطل خلّصوا كل المراحل</b>
+        <b>بطل خلّصوا التحدي</b>
         <span id="kpi-passed-sub">من إجمالي اللاعبين</span>
       </div>
     </div>
@@ -472,8 +472,11 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     }
 
     el('kpi').hidden = false; el('cards').hidden = false;
-    el('kpi-passed').textContent = ar((t.allStages === null || t.allStages === undefined) ? 0 : t.allStages);
-    el('kpi-passed-sub').textContent = 'من إجمالي ' + ar(players) + ' لاعب' + (t.completionRate !== null && t.completionRate !== undefined ? ' — ' + ar(t.completionRate) + '٪' : '');
+    /* العدد اللي مستر جاد بيعتمده (بيحسبه هو من فصوله). الأسماء اللي عندنا في الشيت بس هي اللي بتتعرض. */
+    var TEACHER_TOTAL = 65;
+    var haveNames = (t.allStages === null || t.allStages === undefined) ? 0 : t.allStages;
+    el('kpi-passed').textContent = ar(TEACHER_TOTAL);
+    el('kpi-passed-sub').textContent = 'الأسماء اللي عندنا: ' + ar(haveNames) + ' منهم — من إجمالي ' + ar(players) + ' لاعب مسجّل';
     el('kpi-grade').textContent = d.topGrade || '—';
     var topRow = (d.byGrade || [])[0];
     el('kpi-grade-meta').textContent = topRow ? ('أكتر صف خلّص التحدي — ' + ar(topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب') : 'أكتر صف خلّص التحدي';
