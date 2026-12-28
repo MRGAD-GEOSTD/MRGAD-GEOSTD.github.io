@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة أبطال «عباقرة الدراسات» | مهندس الدراسات</title>
+<meta name="description" content="أرقام حقيقية لمشاركة الطلاب في ألعاب عباقرة الدراسات مع مستر جاد — لوحة شرف، توزيع الصفوف، وآخر اللي خلّصوا التحدي.">
+<meta name="theme-color" content="#0A0E24">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0E24'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23F5C542' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0A0E24; --night2:#111838; --night3:#0C1230;
+  --gold:#F5C542; --gold2:#E8B931; --gold-soft:#FFE9A8;
+  --cyan:#5BD8F7; --violet:#8B7BF0; --mint:#57E2A5; --coral:#F2785C;
+  --ink:#F7F3E8; --muted:#B4C2DA; --line:rgba(245,197,66,.26); --line-cyan:rgba(91,216,247,.22);
+  --glass:linear-gradient(158deg,rgba(30,39,78,.74),rgba(13,18,43,.82));
+  --radius:22px;
+  --shadow:0 26px 52px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--night);
+  color:var(--ink);
+  font-family:"Tajawal","Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  line-height:1.7; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(1100px 520px at 82% -8%, rgba(139,123,240,.20), transparent 62%),
+    radial-gradient(900px 480px at 8% 104%, rgba(91,216,247,.13), transparent 60%),
+    radial-gradient(1.6px 1.6px at 18% 22%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 72% 14%, rgba(255,255,255,.42), transparent 60%),
+    radial-gradient(1.4px 1.4px at 40% 62%, rgba(255,255,255,.28), transparent 60%),
+    radial-gradient(1.6px 1.6px at 88% 48%, rgba(255,255,255,.30), transparent 60%),
+    radial-gradient(1.4px 1.4px at 12% 76%, rgba(255,255,255,.26), transparent 60%),
+    linear-gradient(180deg,#0A0E24 0%,#111838 46%,#0B1028 100%);
+}
+h1,h2,h3,.kufi{font-family:"Cairo","Tajawal",sans-serif; line-height:1.35; margin:0}
+.wrap{width:100%; max-width:1120px; margin:0 auto; padding:0 16px}
+
+/* ===== hero ===== */
+.hero{position:relative; overflow:hidden; padding:18px 0 30px; background:#0A0E24; isolation:isolate; min-height:400px; display:flex; align-items:flex-start}
+.hero-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 22%;
+  z-index:-2; opacity:1}
+.hero::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(7,10,26,.42) 0%,rgba(7,10,26,.10) 24%,rgba(9,13,34,.62) 66%,rgba(10,14,36,.94) 88%,#0A0E24 100%),
+    linear-gradient(90deg,rgba(7,10,26,.55) 0%,rgba(7,10,26,.10) 45%,rgba(7,10,26,.55) 100%)}
+.hero::before{content:""; position:absolute; inset-inline:0; bottom:0; height:1px; z-index:1;
+  background:linear-gradient(90deg,transparent,rgba(245,197,66,.55),rgba(91,216,247,.45),transparent)}
+.hero .wrap{position:relative; z-index:2}
+
+.brand{display:flex; align-items:center; gap:12px}
+.brand .mark{
+  width:46px;height:46px;border-radius:50%;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 25%,rgba(245,197,66,.28),rgba(12,18,44,.85));
+  border:1.5px solid rgba(245,197,66,.55);
+  box-shadow:0 0 18px -4px rgba(245,197,66,.55), inset 0 0 14px -6px rgba(245,197,66,.7);
+}
+.brand .txt{min-width:0}
+.brand b{display:block;font-family:"Cairo",sans-serif;font-size:18px;font-weight:800;color:#fff;
+  text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.brand span{display:block;font-size:12.5px;color:#D5DEEE;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+
+.head-title{margin-top:20px}
+.head-title h1{font-size:clamp(27px,7.4vw,44px); font-weight:900; letter-spacing:-.4px; color:#fff;
+  text-shadow:0 3px 22px rgba(0,0,0,.65)}
+.head-title h1 em{font-style:normal;color:var(--gold);
+  text-shadow:0 0 26px rgba(245,197,66,.45), 0 3px 18px rgba(0,0,0,.5)}
+.head-title p{margin:8px 0 0; color:#DCE4F2; font-size:14.5px; max-width:34ch;
+  text-shadow:0 2px 12px rgba(0,0,0,.6)}
+
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  background:rgba(10,16,40,.55); border:1px solid rgba(245,197,66,.42); color:#FFE9A8;
+  border-radius:999px; padding:6px 14px; font-size:12.5px;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  box-shadow:0 0 22px -12px rgba(245,197,66,.8)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px rgba(87,226,165,.9);
+  animation:pulse 2.4s infinite;flex:0 0 auto}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(87,226,165,.55)}70%{box-shadow:0 0 0 9px rgba(87,226,165,0)}100%{box-shadow:0 0 0 0 rgba(87,226,165,0)}}
+
+.gallery-link{
+  display:inline-flex; align-items:center; gap:8px; margin-top:14px; text-decoration:none;
+  background:linear-gradient(140deg,#FFD75E,#E8A81C); color:#2A1F04;
+  border-radius:999px; padding:10px 18px; font-size:13.5px; font-weight:800;
+  font-family:"Cairo",sans-serif; border:1px solid rgba(255,233,168,.75);
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.95), 0 0 24px -12px rgba(245,197,66,.9);
+}
+.gallery-link:active{transform:scale(.985)}
+
+main{padding:16px 0 8px}
+
+/* ===== section titles ===== */
+.section-title{display:flex;align-items:center;gap:9px;margin:24px 0 12px}
+.section-title i{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:0 0 auto;
+  box-shadow:0 0 12px 1px rgba(245,197,66,.75)}
+.section-title h2{font-size:18.5px;color:#fff;font-weight:800}
+.section-title small{margin-inline-start:auto;color:var(--muted);font-size:12px;font-family:"Tajawal",sans-serif}
+
+/* ===== glass base ===== */
+.kpi-main,.stat,.panel,.honor,.strip{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(11px) saturate(125%);
+  -webkit-backdrop-filter:blur(11px) saturate(125%);
+}
+
+/* ===== KPI hero ===== */
+.kpi-main{
+  padding:18px; display:grid; gap:14px; position:relative; overflow:hidden;
+  border-color:rgba(245,197,66,.42);
+  box-shadow:0 30px 60px -38px rgba(0,0,0,.95), 0 0 34px -22px rgba(245,197,66,.65), inset 0 1px 0 rgba(255,255,255,.09);
+}
+.kpi-main::after{content:""; position:absolute; width:250px; height:250px; border-radius:50%; inset-inline-start:-70px; top:-110px;
+  background:radial-gradient(circle,rgba(245,197,66,.20),transparent 70%); pointer-events:none}
+.kpi-main .top{display:flex; align-items:center; gap:16px; position:relative; z-index:1}
+.kpi-main .num{
+  font-family:"Cairo",sans-serif; font-size:clamp(56px,16vw,88px); line-height:.86; font-weight:900;
+  color:var(--gold); letter-spacing:-2px;
+  text-shadow:0 0 30px rgba(245,197,66,.45), 0 6px 22px rgba(0,0,0,.5);
+}
+.kpi-main .lbl{min-width:0}
+.kpi-main .lbl b{display:block;font-family:"Cairo",sans-serif;font-size:19px;font-weight:800;color:#fff}
+.kpi-main .lbl span{display:block;font-size:13px;color:#D9E2F1;margin-top:3px}
+.kpi-main .champ{
+  background:rgba(245,197,66,.10); border:1px solid rgba(245,197,66,.30); border-radius:16px;
+  padding:11px 14px; display:flex; align-items:center; gap:11px; position:relative; z-index:1;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.kpi-main .champ .ic{width:40px;height:40px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:rgba(245,197,66,.14); border:1px solid rgba(245,197,66,.35)}
+.kpi-main .champ b{display:block;font-family:"Cairo",sans-serif;font-size:16px;font-weight:800;color:var(--gold-soft)}
+.kpi-main .champ span{display:block;font-size:12.5px;color:#C9D5E7}
+
+/* ===== stat cards ===== */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{padding:15px 14px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 42%)}
+.stat .ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:9px;
+  border:1px solid rgba(255,255,255,.14)}
+.stat b{display:block;font-family:"Cairo",sans-serif;font-size:30px;line-height:1.15;font-weight:900;color:#fff;
+  letter-spacing:-.5px}
+.stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.stat .sub{display:block;font-size:11.5px;color:#93A5C2;margin-top:6px;line-height:1.5}
+.stat.t .ic{background:radial-gradient(circle at 35% 30%,rgba(91,216,247,.35),rgba(91,216,247,.06));color:var(--cyan);
+  box-shadow:0 0 20px -8px rgba(91,216,247,.8);border-color:rgba(91,216,247,.45)}
+.stat.g .ic{background:radial-gradient(circle at 35% 30%,rgba(245,197,66,.35),rgba(245,197,66,.06));color:var(--gold);
+  box-shadow:0 0 20px -8px rgba(245,197,66,.8);border-color:rgba(245,197,66,.45)}
+.stat.c .ic{background:radial-gradient(circle at 35% 30%,rgba(242,120,92,.35),rgba(242,120,92,.06));color:var(--coral);
+  box-shadow:0 0 20px -8px rgba(242,120,92,.8);border-color:rgba(242,120,92,.45)}
+.stat.v .ic{background:radial-gradient(circle at 35% 30%,rgba(139,123,240,.38),rgba(139,123,240,.06));color:#B4A8FF;
+  box-shadow:0 0 20px -8px rgba(139,123,240,.85);border-color:rgba(139,123,240,.45)}
+.stat.t{border-color:rgba(91,216,247,.24)}
+.stat.g{border-color:rgba(245,197,66,.30)}
+.stat.c{border-color:rgba(242,120,92,.24)}
+.stat.v{border-color:rgba(139,123,240,.26)}
+
+/* ===== grades ===== */
+.panel{padding:16px;margin-top:14px}
+.legend{display:flex;align-items:center;gap:14px;margin-bottom:6px;font-size:11.5px;color:var(--muted)}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-inline-end:5px;vertical-align:-1px}
+.legend .k-ok i{background:linear-gradient(180deg,#FFD75E,#E8A81C);box-shadow:0 0 10px -2px rgba(245,197,66,.9)}
+.legend .k-rest i{background:linear-gradient(180deg,#9C8CF5,#6D5BD8)}
+.grade{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+.grade:last-child{border-bottom:none;padding-bottom:2px}
+.grade .gname{font-family:"Cairo",sans-serif;font-weight:700;font-size:14px;min-width:96px;color:#F2EDE0}
+.grade .track{flex:1;height:15px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;display:flex;
+  border:1px solid rgba(255,255,255,.06)}
+.grade .seg{height:100%}
+.grade .seg.ok{background:linear-gradient(90deg,#FFD75E,#E8A81C);box-shadow:0 0 14px -2px rgba(245,197,66,.75)}
+.grade .seg.rest{background:linear-gradient(90deg,#8B7BF0,#6D5BD8)}
+.grade .gcount{font-family:"Cairo",sans-serif;font-size:14px;min-width:74px;text-align:left;color:#fff;font-weight:800;
+  line-height:1.25}
+.grade .gcount small{display:block;font-family:"Tajawal",sans-serif;font-size:11px;color:var(--muted);font-weight:400}
+
+/* ===== honor ===== */
+.honor{padding:16px;margin-top:14px;border-color:rgba(245,197,66,.34)}
+.honor .h-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.honor .h-title h2{font-size:18px;color:var(--gold);font-weight:800}
+.honor .h-title small{margin-inline-start:auto;font-size:11.5px;color:var(--muted)}
+.champ-row{display:flex;align-items:center;gap:11px;padding:10px;border-radius:15px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);margin-bottom:9px}
+.champ-row:last-child{margin-bottom:0}
+.champ-row.top{background:linear-gradient(90deg,rgba(245,197,66,.20),rgba(255,255,255,.04));
+  border-color:rgba(245,197,66,.50); box-shadow:0 0 26px -16px rgba(245,197,66,.9)}
+.champ-row .medal{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:"Cairo",sans-serif;font-size:16px;font-weight:800;background:rgba(245,197,66,.12);color:var(--gold);
+  flex:0 0 auto;border:1.5px solid rgba(245,197,66,.32)}
+.champ-row .medal.r1{background:linear-gradient(145deg,#FFD75E,#C89A12);color:#2A1F04;border-color:#FFE9A8}
+.champ-row .medal.r2{background:linear-gradient(145deg,#E7ECF5,#A3AEC0);color:#232B38;border-color:#E7ECF5}
+.champ-row .medal.r3{background:linear-gradient(145deg,#E9BD8D,#B4763F);color:#3A2410;border-color:#E9BD8D}
+.champ-row .who{min-width:0}
+.champ-row .who b{display:block;font-size:15.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:170px}
+.champ-row .who span{display:block;font-size:12px;color:var(--muted)}
+.champ-row .score{margin-inline-start:auto;text-align:left;flex:0 0 auto}
+.champ-row .score b{display:block;font-family:"Cairo",sans-serif;font-size:16px;font-weight:800;color:var(--gold)}
+.champ-row .score span{display:block;font-size:11px;color:var(--muted)}
+
+/* ===== finishers ===== */
+.strip{display:flex;align-items:center;gap:11px;padding:11px 13px;margin-bottom:10px}
+.strip .av{width:42px;height:42px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(145deg,rgba(245,197,66,.9),rgba(200,154,18,.85));color:#2A1F04;
+  display:flex;align-items:center;justify-content:center;font-family:"Cairo",sans-serif;font-size:16px;font-weight:800;
+  border:1px solid rgba(255,233,168,.6); box-shadow:0 0 18px -8px rgba(245,197,66,.9)}
+.strip .info{min-width:0;flex:1}
+.strip .info b{display:block;font-size:15.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .info .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11.5px;
+  background:rgba(91,216,247,.12);color:#A8E4F8;border:1px solid rgba(91,216,247,.28)}
+.pill.cert{background:rgba(139,123,240,.16);color:#C3B8FF;border-color:rgba(139,123,240,.34)}
+.pill.game{background:rgba(91,216,247,.12);color:#A8E4F8}
+.pill.when{background:rgba(255,255,255,.07);color:#C2CDE0;border-color:rgba(255,255,255,.12)}
+.strip .res{text-align:left;flex:0 0 auto}
+.strip .res b{display:block;font-family:"Cairo",sans-serif;font-size:15px;font-weight:800;color:var(--gold)}
+.strip .res span{display:block;font-size:11px;color:var(--muted)}
+
+/* ===== daily chart ===== */
+.chart{display:flex;align-items:flex-end;gap:6px;height:132px;padding-top:6px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.chart .barv{width:100%;min-height:4px;border-radius:8px 8px 3px 3px;
+  background:linear-gradient(180deg,#8B7BF0,#5BD8F7);box-shadow:0 0 16px -8px rgba(91,216,247,.9)}
+.chart .barv.zero{background:rgba(255,255,255,.16);box-shadow:none}
+.chart .cv{font-size:12px;font-weight:800;color:#fff;font-family:"Cairo",sans-serif}
+.chart .cl{font-size:11px;color:var(--muted)}
+
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+.empty{text-align:center;padding:34px 16px;color:var(--muted)}
+.empty b{display:block;font-family:"Cairo",sans-serif;color:#fff;font-size:17px;margin:10px 0 6px;font-weight:800}
+.empty .em{font-size:44px;line-height:1}
+.warn{background:rgba(242,120,92,.12);border:1px solid rgba(242,120,92,.4);color:#FFD5C8;border-radius:16px;
+  padding:12px 14px;font-size:13px;margin-top:14px}
+footer{padding:26px 0 44px;text-align:center;color:var(--muted);font-size:12.5px;position:relative}
+footer a{color:var(--gold-soft);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(245,197,66,.35)}
+footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index:-1;pointer-events:none;opacity:.26;
+  background:url(assets/anime-bottom.webp) bottom center/auto 100% no-repeat;display:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 42%);mask-image:linear-gradient(180deg,transparent,#000 42%)}
+@media(min-width:700px){footer .foot-deco{display:block}footer{padding-bottom:120px}}
+
+/* ===== tablet / desktop ===== */
+@media(min-width:700px){
+  body{font-size:16.5px}
+  .wrap{padding:0 24px}
+  .hero{padding:28px 0 46px;min-height:330px}
+  .head-title{margin-top:26px}
+  .head-title h1{font-size:46px}
+  .head-title p{font-size:15.5px;max-width:52ch}
+  .kpi-main{grid-template-columns:1fr .85fr;align-items:center;padding:24px 26px}
+  .kpi-main .num{font-size:92px}
+  .stats{grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{padding:18px 16px}
+  .stat b{font-size:34px}
+  .two{display:grid;grid-template-columns:1.06fr .94fr;gap:16px;align-items:start}
+  .two > .panel{margin-top:14px}
+  .champ-row .who b{max-width:280px;font-size:16.5px}
+  .strip .info b{font-size:16px}
+  .grade .gname{font-size:15px;min-width:118px}
+  .chart{height:158px}
+}
+@media(min-width:1000px){
+  .hero-bg{object-position:center 26%}
+}
+@media(max-width:600px){
+  .kpi-main,.stat,.panel,.honor,.strip,.live{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .kpi-main,.stat,.panel,.honor,.strip{background:linear-gradient(158deg,rgba(33,42,84,.94),rgba(14,19,45,.96))}
+  .live{background:rgba(12,18,44,.9)}
+  .kpi-main .champ{background:rgba(245,197,66,.13)}
+}
+@media(prefers-reduced-motion:reduce){
+  .dot{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="assets/anime-hero-1200.jpg"
+       srcset="assets/anime-hero-700.webp 700w, assets/anime-hero-1200.webp 1200w, assets/anime-hero-1600.webp 1600w"
+       sizes="100vw" width="1600" height="1225" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap">
+    <div class="brand">
+      <div class="txt">
+        <b>مهندس الدراسات</b>
+        <span>أ. محمد جمال جاد · الدراسات الاجتماعية</span>
+      </div>
+      <div class="mark">
+        <svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><circle cx="24" cy="24" r="12" fill="none" stroke="#F5C542" stroke-width="2.6"/><path d="M24 12v24M12 24h24" stroke="#F5C542" stroke-width="1.6" opacity=".55"/></svg>
+      </div>
+    </div>
+    <div class="head-title">
+      <h1>لوحة <em>أبطال</em> عباقرة الدراسات</h1>
+      <p>أرقام حقيقية من اللعب ومن شهادات الطلبة — بتتحدّث لوحدها.</p>
+    </div>
+    <div class="live"><span class="dot"></span><span id="live-txt">جارٍ التحديث…</span></div>
+    <a class="gallery-link" href="/certificates/">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+      معرض الشهادات
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="kpi-main" id="kpi" hidden>
+    <div class="top">
+      <div class="num" id="kpi-passed">٠</div>
+      <div class="lbl">
+        <b>بطل خلّصوا التحدي</b>
+        <span id="kpi-passed-sub">من إجمالي اللاعبين</span>
+      </div>
+    </div>
+    <div class="champ">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L9 14.7l2-.3.9-1.9z"/><path d="M8 3l2 5M16 3l-2 5"/></svg></div>
+      <div>
+        <b id="kpi-grade">—</b>
+        <span id="kpi-grade-meta">أكتر صف خلّص التحدي</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" id="cards" hidden>
+    <div class="stat t">
+      <div class="ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      </div>
+      <b id="c-players">٠</b><span>إجمالي اللاعبين</span>
+      <span class="sub" id="c-players-src"></span>
+    </div>
+    <div class="stat g">
+      <div class="ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+      </div>
+      <b id="c-avg">—</b><span>متوسط نتيجة الامتحان</span>
+    </div>
+    <div class="stat c">
+      <div class="ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+      </div>
+      <b id="c-top">—</b><span>أعلى نتيجة</span>
+    </div>
+    <div class="stat v">
+      <div class="ic">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/></svg>
+      </div>
+      <b id="c-complete">—</b><span>خلّصوا كل المراحل</span>
+    </div>
+  </section>
+
+  <div class="two">
+    <section>
+      <div class="section-title"><i></i><h2>توزيع الأبطال على الصفوف</h2><small>نجحوا · باقي اللاعبين</small></div>
+      <div class="panel" id="grades"><div class="empty">مفيش بيانات لسه.</div></div>
+    </section>
+
+    <section>
+      <div class="section-title"><i></i><h2>المشاركة آخر ٧ أيام</h2><small>لاعب في اليوم</small></div>
+      <div class="panel">
+        <div class="chart" id="chart"></div>
+        <div class="note" id="chart-note"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="section-title"><i></i><h2>لوحة الشرف</h2><small>أعلى النتايج</small></div>
+  <section class="honor" id="honor"><div class="empty" style="color:#B4C2DA">لسه محدش خلّص التحدي.</div></section>
+
+  <div class="section-title"><i></i><h2>آخر اللي خلّصوا</h2><small>بالأحدث</small></div>
+  <section id="finishers"><div class="empty"><b>مفيش نتايج لسه</b>أول ما حد يخلّص التحدي هيظهر اسمه هنا.</div></section>
+
+  <div id="warn" class="warn" hidden></div>
+  <div class="note" id="source-note">المصدر: شيت «سجل لاعبي عباقرة الدراسات» على درايف مستر جاد — تسجيلات اللعبة + شهادات واتساب اللي بعتها مستر جاد. الأرقام بتتحدّث تلقائيًا كل دقيقة.</div>
+
+  <footer>
+    <div class="foot-deco" aria-hidden="true"></div>
+    <div>عباقرة الدراسات مع مستر جاد — <a href="https://mrgad-geostd.github.io/">منصة مستر جاد</a> · <a href="/certificates/">معرض الشهادات</a></div>
+    <div id="stamp" style="margin-top:6px"></div>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzzg-l_xv1I6W9Aosv_GhbYs3yRzhtrAQhq87D-DrU4rf9LJmj4pRqvXpPsJtV2BCOEiw/exec';
+  var ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var el = function (id) { return document.getElementById(id); };
+  var loaded = false;
+  var RANKCLS = ['r1', 'r2', 'r3'];
+
+  function timeAr(iso) {
+    if (!iso) return '';
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(new Date(iso));
+    } catch (e) { return ''; }
+  }
+  function dateAr(iso) {
+    try {
+      return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' }).format(new Date(iso));
+    } catch (e) { return ''; }
+  }
+  function shortDay(d) {
+    try { return new Intl.DateTimeFormat('ar-EG', { weekday: 'short', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00')); }
+    catch (e) { return d.slice(5); }
+  }
+  function initials(name) {
+    var p = String(name).trim().split(/\s+/);
+    return (p[0] || '').charAt(0) + (p[1] ? p[1].charAt(0) : '');
+  }
+
+  function render(d) {
+    loaded = true;
+    el('warn').hidden = true;
+    var t = d.totals || {};
+    var players = t.players || 0;
+    el('live-txt').textContent = 'بيانات حقيقية · آخر تحديث ' + (timeAr(d.updatedAt) || '—');
+    el('stamp').textContent = 'آخر تحديث: ' + (timeAr(d.updatedAt) || '—');
+
+    if (!players) {
+      el('kpi').hidden = true; el('cards').hidden = true;
+      el('grades').innerHTML = '<div class="empty"><b>لسه مفيش بيانات</b>أول ما الطلاب يفتحوا الألعاب ويسجّلوا أسماءهم، الأرقام هتظهر هنا لوحدها.</div>';
+      el('chart').innerHTML = ''; el('chart-note').textContent = '';
+      el('honor').innerHTML = '<div class="empty" style="color:#B4C2DA"><b style="color:#F5C542">لوحة الشرف فاضية</b>أول بطل يخلّص التحدي هيتكتب اسمه هنا.</div>';
+      el('finishers').innerHTML = '<div class="empty"><b>مفيش نتايج لسه</b>أول ما حد يخلّص التحدي هيظهر اسمه هنا.</div>';
+      return;
+    }
+
+    el('kpi').hidden = false; el('cards').hidden = false;
+    el('kpi-passed').textContent = ar(t.passed || 0);
+    el('kpi-passed-sub').textContent = 'من إجمالي ' + ar(players) + ' لاعب' + (t.passRate !== null && t.passRate !== undefined ? ' — ' + ar(t.passRate) + '٪' : '');
+    el('kpi-grade').textContent = d.topGrade || '—';
+    var topRow = (d.byGrade || [])[0];
+    el('kpi-grade-meta').textContent = topRow ? ('أكتر صف خلّص التحدي — ' + ar(topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب') : 'أكتر صف خلّص التحدي';
+
+    el('c-players').textContent = ar(players);
+    var gp = t.gamePlayers, cp = t.certPlayers;
+    el('c-players-src').textContent = (gp === undefined || gp === null) ? '' : ('من اللعبة ' + ar(gp) + ' · شهادات ' + ar(cp));
+    el('c-avg').textContent = (t.avgPct === null || t.avgPct === undefined) ? '—' : ar(t.avgPct) + '٪';
+    el('c-top').textContent = (t.topPct === null || t.topPct === undefined) ? '—' : ar(t.topPct) + '٪';
+    el('c-complete').textContent = (t.completionRate === null || t.completionRate === undefined) ? '—' : ar(t.allStages) + ' (' + ar(t.completionRate) + '٪)';
+
+    var maxPlayers = 1;
+    (d.byGrade || []).forEach(function (g) { if (g.players > maxPlayers) maxPlayers = g.players; });
+    el('grades').innerHTML = (d.byGrade || []).map(function (g) {
+      var okW = Math.round((g.passed || 0) / maxPlayers * 100);
+      var restW = Math.round(((g.players || 0) - (g.passed || 0)) / maxPlayers * 100);
+      return '<div class="grade"><div class="gname">' + g.grade + '</div>' +
+             '<div class="track"><div class="seg ok" style="width:' + okW + '%"></div>' +
+             '<div class="seg rest" style="width:' + restW + '%"></div></div>' +
+             '<div class="gcount">' + ar(g.passed) + ' من ' + ar(g.players) + '<small>نجحوا</small></div></div>';
+    }).join('');
+
+    var daily = d.daily || [], maxD = 1;
+    daily.forEach(function (x) { if (x.players > maxD) maxD = x.players; });
+    el('chart').innerHTML = daily.map(function (x) {
+      var h = Math.max(5, Math.round(x.players / maxD * 100));
+      var zero = !x.players;
+      return '<div class="col"><div class="cv">' + ar(x.players) + '</div>' +
+        '<div class="barv' + (zero ? ' zero' : '') + '" style="height:' + (zero ? 4 : h) + 'px"></div>' +
+        '<div class="cl">' + shortDay(x.day) + '</div></div>';
+    }).join('');
+    el('chart-note').textContent = 'كل لاعب بيتحسب في اليوم اللي لعب فيه أول مرة.';
+
+    var f = (d.latestFinishers || []).slice(0, 12);
+    if (!f.length) {
+      el('honor').innerHTML = '<div class="empty" style="color:#B4C2DA"><b style="color:#F5C542">لوحة الشرف فاضية</b>أول بطل يخلّص التحدي هيتكتب اسمه هنا.</div>';
+      el('finishers').innerHTML = '<div class="empty"><b>مفيش نتايج لسه</b>أول ما حد يخلّص التحدي هيظهر اسمه هنا.</div>';
+      return;
+    }
+
+    el('honor').innerHTML = '<div class="h-title"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="2" stroke-linecap="round" style="vertical-align:-4px"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg> أحسن خمسة أبطال</h2><small>بالنتيجة</small></div>' +
+      f.slice().sort(function (a, b) { return (b.pct || 0) - (a.pct || 0); }).slice(0, 5).map(function (x, i) {
+        var score = (x.score !== null && x.score !== undefined) ? ar(x.score) + ' / ' + ar(x.total) : '—';
+        return '<div class="champ-row' + (i === 0 ? ' top' : '') + '">' +
+          '<div class="medal ' + (RANKCLS[i] || '') + '">' + ar(i + 1) + '</div>' +
+          '<div class="who"><b>' + x.name + '</b><span>' + (x.grade || '—') + '</span></div>' +
+          '<div class="score"><b>' + score + '</b><span>' + (x.pct !== null ? 'الدرجة ' + (x.pct === 100 ? 'كاملة' : ar(x.pct) + '٪') : '') + '</span></div></div>';
+      }).join('');
+
+    el('finishers').innerHTML = f.map(function (x) {
+      var isCert = x.src && x.src.indexOf('شهادة') >= 0;
+      var when = x.at ? (isCert ? dateAr(new Date(x.at).toISOString()) : timeAr(new Date(x.at).toISOString())) : '—';
+      var score = (x.score !== null && x.score !== undefined) ? ar(x.score) + '/' + ar(x.total) : '—';
+      var pct = (x.pct !== null && x.pct !== undefined) ? ar(x.pct) + '٪' : '';
+      return '<div class="strip">' +
+        '<div class="av">' + initials(x.name) + '</div>' +
+        '<div class="info"><b>' + x.name + '</b><div class="meta">' +
+          '<span class="pill">' + (x.grade || '—') + '</span>' +
+          '<span class="pill ' + (isCert ? 'cert' : 'game') + '">' + (isCert ? 'شهادة واتساب' : 'لعبة') + '</span>' +
+          '<span class="pill when">' + when + '</span>' +
+        '</div></div>' +
+        '<div class="res"><b>' + score + '</b><span>' + pct + '</span></div></div>';
+    }).join('');
+  }
+
+  function fail() {
+    el('warn').hidden = false;
+    el('warn').textContent = 'مش قادر أوصل لبيانات التسجيل دلوقتي. جرّب تحديث الصفحة بعد شوية — اللعبة نفسها شغالة عادي.';
+    if (!loaded) { el('kpi').hidden = true; el('cards').hidden = true; }
+  }
+
+  var busy = false;
+  function load() {
+    if (busy) return;
+    busy = true;
+    var name = 'mrGadStats_' + Date.now(), done = false;
+    window[name] = function (d) {
+      done = true; busy = false;
+      try { render(d); } catch (e) { fail(); }
+      delete window[name];
+    };
+    var s = document.createElement('script');
+    s.src = ENDPOINT + '?callback=' + name + '&t=' + Date.now();
+    s.onerror = function () { if (!done) { busy = false; fail(); } };
+    document.body.appendChild(s);
+    setTimeout(function () { if (!done) { busy = false; fail(); } }, 15000);
+  }
+
+  load();
+  setInterval(load, 60000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(); });
+})();
+</script>
+</body>
+</html>
