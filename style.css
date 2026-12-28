@@ -517,28 +517,6 @@ section[id],#top{scroll-margin-top:82px}
   .tt-strip .tt-card{flex:0 0 74%}
 }
 
-/* ===== معرض الشهادات (بانر) ===== */
-.cert-teaser{
-  display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;
-  background:linear-gradient(180deg,#FFFDF7,#FBF3E2);
-  border:1.5px solid rgba(212,175,55,.45);
-  border-radius:22px; padding:22px 20px;
-  box-shadow:0 20px 44px -34px rgba(11,31,58,.6);
-  max-width:1000px; margin:0 auto;
-}
-.cert-teaser-art{flex:0 0 auto; display:flex; justify-content:center}
-.cert-teaser-art svg{filter:drop-shadow(0 12px 18px rgba(11,31,58,.18))}
-.cert-teaser-body{flex:1; min-width:0}
-.cert-teaser-body .eyebrow{margin:0 0 6px}
-.cert-teaser-body h2{font-size:clamp(20px,4.4vw,27px);color:var(--navy)}
-.cert-teaser-body .lead{margin:8px auto 0;max-width:560px}
-.cert-teaser-cta{margin-top:16px}
-@media (min-width:820px){
-  .cert-teaser{flex-direction:row; gap:30px; padding:26px 32px}
-  .cert-teaser-body{text-align:right}
-  .cert-teaser-body .lead{margin-inline:0;max-width:640px}
-}
-
 /* ================================================================
    ثيم «الأنمي الدارك» — طبقة فوق التصميم الأصلي
    نفس هوية الداشبورد: خلفية ليلية، كروت زجاجية، حدود نيون دهبي/سماوي
@@ -638,15 +616,6 @@ h2{letter-spacing:-.3px}
 .about,.files,.samples,.games,.champions{background:transparent}
 .games{background:transparent}
 .samples{background:transparent}
-.cert-teaser{
-  background:var(--glass);
-  border:1px solid rgba(245,197,66,.42);
-  box-shadow:0 30px 60px -38px rgba(0,0,0,.95),0 0 34px -22px rgba(245,197,66,.6),inset 0 1px 0 rgba(255,255,255,.08);
-  backdrop-filter:blur(11px) saturate(125%);-webkit-backdrop-filter:blur(11px) saturate(125%);
-}
-.cert-teaser-body h2{color:var(--gold-2)}
-.cert-teaser-art svg{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
-
 /* ---------- الأزرار ---------- */
 .btn{border-radius:999px;font-weight:800}
 .btn-gold{background:linear-gradient(135deg,#FFD75E,#E8A81C);color:#2A1F04;border-color:rgba(255,233,168,.7);
@@ -767,10 +736,37 @@ h2{letter-spacing:-.3px}
   .champ-actions .btn{flex:1 1 100%;justify-content:center}
 }
 
+/* لوحة الشرف — «آخر اللي خلّصوا» */
+.board-sub{display:flex;align-items:center;gap:12px;margin:22px 0 10px;font-family:"Cairo",sans-serif;
+  font-size:clamp(15px,3.6vw,17px);font-weight:800;color:#fff}
+.board-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(245,197,66,.5),rgba(245,197,66,0))}
+.recent-list{display:grid;gap:8px}
+.recent-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;
+  background:var(--glass);border:1px solid rgba(255,255,255,.07)}
+.recent-row .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;
+  background:#3DDC97;box-shadow:0 0 10px rgba(61,220,151,.85)}
+.recent-row .who{min-width:0;flex:1}
+.recent-row .who b{display:block;font-family:"Cairo",sans-serif;font-size:15px;font-weight:700;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-row .who span{display:block;font-size:12px;color:var(--muted)}
+.recent-row .meta{text-align:left;flex:0 0 auto}
+.recent-row .meta b{display:block;font-family:"IBM Plex Sans Arabic","Tajawal",sans-serif;font-size:17px;
+  font-weight:700;letter-spacing:.3px;color:var(--gold-2)}
+.recent-row .meta span{display:block;font-size:11.5px;color:var(--muted)}
+@media (min-width:900px){
+  .recent-list{grid-template-columns:1fr 1fr;gap:10px}
+}
+@media (max-width:600px){
+  .recent-row{padding:9px 12px;gap:10px}
+  .recent-row .who b{font-size:14px}
+  .recent-row .meta b{font-size:16px}
+  .recent-row:nth-child(n+9){display:none}
+}
+
 /* ---------- الموبايل: أخف ---------- */
 @media (max-width:600px){
   .facts li,.chip,.game-card,.file-card,.sample-card,.lessons .video-card,.coming-soon,
-  .champ-row,.cert-teaser,.contact-card,.site-header{
+  .champ-row,.recent-row,.contact-card,.site-header{
     backdrop-filter:none;-webkit-backdrop-filter:none}
   .facts li,.chip,.game-card,.file-card,.sample-card,.lessons .video-card,.coming-soon,.champ-row{
     background:linear-gradient(158deg,rgba(33,42,84,.94),rgba(14,19,45,.96))}
