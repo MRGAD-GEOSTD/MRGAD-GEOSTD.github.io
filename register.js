@@ -110,11 +110,3 @@
     if (document.visibilityState === 'hidden') send(true);
   });
 })();
-
-/* شاشة الإغلاق — بتحمّل lock.js على كل لعبة فيها ملف التسجيل (تظهر بعد ٥ ثواني من فتح اللعبة لو lock.json مقفول) */
-(function () {
-  if (document.querySelector('script[src*="lock.js"]')) return;
-  var s = document.createElement('script');
-  s.src = 'https://mrgad-geostd.github.io/lock.js?v=2';
-  document.head.appendChild(s);
-})();
