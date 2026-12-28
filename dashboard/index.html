@@ -22,6 +22,7 @@
   --shadow:0 26px 52px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.07);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0;padding:0}
 body{
   background:var(--night);
@@ -271,6 +272,12 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
 }
 @media(min-width:1000px){
   .hero-bg{object-position:center 26%}
+}
+@media(max-width:600px){
+  .kpi-main,.stat,.panel,.honor,.strip,.live{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .kpi-main,.stat,.panel,.honor,.strip{background:linear-gradient(158deg,rgba(33,42,84,.94),rgba(14,19,45,.96))}
+  .live{background:rgba(12,18,44,.9)}
+  .kpi-main .champ{background:rgba(245,197,66,.13)}
 }
 @media(prefers-reduced-motion:reduce){
   .dot{animation:none}
