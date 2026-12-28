@@ -425,6 +425,25 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
 
 <script src="/certificates/certs.js"></script>
 <script>
+/* قائمة الشهادات بتتقرا من غير كاش، عشان عدد الشهادات ما يبقاش قديم على موبايل الزائر */
+(function () {
+  window.__certsPulled = null;
+  function pull() {
+    fetch('/certificates/certs.js?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        try {
+          new Function(t)();
+          if (typeof window.__certsPulled === 'function') window.__certsPulled();
+        } catch (e) {}
+      })
+      .catch(function () {});
+  }
+  pull();
+  setInterval(pull, 60000);
+})();
+</script>
+<script>
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzzg-l_xv1I6W9Aosv_GhbYs3yRzhtrAQhq87D-DrU4rf9LJmj4pRqvXpPsJtV2BCOEiw/exec';
   var ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
@@ -491,7 +510,8 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
 
     el('c-players').textContent = ar(players);
     var gp = t.gamePlayers, cp = t.certPlayers;
-    el('c-players-src').textContent = (gp === undefined || gp === null) ? '' : ('من اللعبة ' + ar(gp) + ' · شهادات ' + ar(cp));
+    /* عدد الشهادات بيتحسب من معرض الشهادات نفسه (certs.js) — مش من سكربت الشيت */
+    el('c-players-src').textContent = 'شهادات المعرض: ' + ar(galleryCount);
     el('c-avg').textContent = (t.avgPct === null || t.avgPct === undefined) ? '—' : ar(t.avgPct) + '٪';
     el('c-top').textContent = (t.topPct === null || t.topPct === undefined) ? '—' : ar(t.topPct) + '٪';
     var compRate = players ? Math.round(haveNames / players * 100) : null;
@@ -585,6 +605,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     setTimeout(function () { if (!done) { busy = false; fail(); } }, 15000);
   }
 
+  window.__certsPulled = load;
   load();
   setInterval(load, 60000);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(); });
