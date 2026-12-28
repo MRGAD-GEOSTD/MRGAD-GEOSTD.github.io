@@ -238,7 +238,7 @@
     if(!f.length) return;
     var top=f.slice().sort(function(a,b){return (b.pct||0)-(a.pct||0);}).slice(0,5);
     document.getElementById('champions-list').innerHTML=top.map(function(x,i){
-      var score=(x.score!==null&&x.score!==undefined)?ar(x.score)+' / '+ar(x.total):'—';
+      var score=(x.score!==null&&x.score!==undefined)?'<span>'+ar(x.score)+'</span><i>/</i><span>'+ar(x.total)+'</span>':'—';
       var pct=(x.pct!==null&&x.pct!==undefined)?(x.pct===100?'الدرجة كاملة':ar(x.pct)+'٪'):'';
       return '<div class="champ-row'+(i===0?' top':'')+'">'+
         '<div class="medal '+(RANK[i]||'')+'">'+ar(i+1)+'</div>'+
@@ -248,7 +248,7 @@
     var rec=f.slice(0,RECENT_MAX);
     if(rec.length){
       document.getElementById('recent-list').innerHTML=rec.map(function(x){
-        var score=(x.score!==null&&x.score!==undefined)?ar(x.score)+' / '+ar(x.total):'—';
+        var score=(x.score!==null&&x.score!==undefined)?'<span>'+ar(x.score)+'</span><i>/</i><span>'+ar(x.total)+'</span>':'—';
         var when=x.at?rel(x.at):'';
         return '<div class="recent-row"><span class="dot" aria-hidden="true"></span>'+
           '<div class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.grade||'—')+'</span></div>'+
