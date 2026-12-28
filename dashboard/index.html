@@ -519,11 +519,17 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     /* الرقم الكبير = إجمالي اللاعبين المسجّلين (حي من الشيت) */
     el('kpi-passed').textContent = ar(players);
     el('kpi-passed-sub').textContent = ar(haveNames) + ' منهم خلّصوا التحدي';
-    el('kpi-grade').textContent = d.topGrade || '—';
-    var topRow = (d.byGrade || [])[0];
-    var topComp = topRow ? ((topRow.allStages !== null && topRow.allStages !== undefined) ? topRow.allStages : topRow.passed) : 0;
-    GALLERY_ONLY.forEach(function (x) { if (topRow && x.g === topRow.grade) topComp += 1; });
-    el('kpi-grade-meta').innerHTML = topRow ? ('أكتر صف خلّص — <em class="n">' + ar(topComp) + '</em> من <em class="n">' + ar(topRow.players) + '</em> لاعب') : 'أكتر صف خلّص';
+    /* عدد شهادات المعرض لكل صف — نفس مصدر المعرض (قرار مستر جاد ٢٨/١٢ — ٩:٤٤ م) */
+    var certsByGrade = {};
+    (window.CERTS || []).forEach(function (c) { if (c && c.g) certsByGrade[c.g] = (certsByGrade[c.g] || 0) + 1; });
+    var topRow = null, topCerts = -1;
+    (d.byGrade || []).forEach(function (g) {
+      var c = certsByGrade[g.grade] || 0;
+      if (c > topCerts || (c === topCerts && topRow && (g.players || 0) > (topRow.players || 0))) { topRow = g; topCerts = c; }
+    });
+    if (!topRow) topRow = (d.byGrade || [])[0];
+    el('kpi-grade').textContent = topRow ? topRow.grade : '—';
+    el('kpi-grade-meta').innerHTML = topRow ? ('أكتر صف خلّص — <em class="n">' + ar(topCerts) + '</em> من <em class="n">' + ar(topRow.players) + '</em> لاعب') : 'أكتر صف خلّص';
 
     el('c-players').textContent = ar(players);
     var gp = t.gamePlayers, cp = t.certPlayers;
@@ -537,8 +543,8 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     var maxPlayers = 1;
     (d.byGrade || []).forEach(function (g) { if (g.players > maxPlayers) maxPlayers = g.players; });
     el('grades').innerHTML = (d.byGrade || []).map(function (g) {
-      var comp = (g.allStages === null || g.allStages === undefined) ? (g.passed || 0) : g.allStages;
-      GALLERY_ONLY.forEach(function (x) { if (x.g === g.grade) comp += 1; });
+      /* عدد الشهادات الممنوحة للصف (من المعرض) بدل عدد اللي خلّصوا المراحل في الشيت */
+      var comp = certsByGrade[g.grade] || 0;
       var okW = Math.round(comp / maxPlayers * 100);
       var restW = Math.round(((g.players || 0) - comp) / maxPlayers * 100);
       return '<div class="grade"><div class="gname">' + g.grade + '</div>' +
