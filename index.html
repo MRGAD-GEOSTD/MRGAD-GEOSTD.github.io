@@ -107,7 +107,7 @@
       </div>
       <div class="heroes-count" id="heroes-count" hidden>
         <div class="hc-num" id="hc-num">٠</div>
-        <div class="hc-txt"><b>بطل خلّصوا التحدي</b><span id="hc-sub"></span></div>
+        <div class="hc-txt"><b>بطل خلّصوا كل المراحل</b><span id="hc-sub"></span></div>
       </div>
       <h3 class="board-sub">أعلى خمسة</h3>
       <div class="champ-list" id="champions-list"></div>
@@ -245,7 +245,7 @@
     var t=(d&&d.totals)||{};
     var hasCount=(t.passed!==null&&t.passed!==undefined);
     if(hasCount){
-      document.getElementById('hc-num').textContent=ar(t.passed);
+      document.getElementById('hc-num').textContent=ar((t.allStages===null||t.allStages===undefined)?0:t.allStages);
       document.getElementById('hc-sub').textContent='من إجمالي '+(t.players!==null&&t.players!==undefined?ar(t.players):'—')+' لاعب';
       document.getElementById('heroes-count').hidden=false;
       document.getElementById('champions').hidden=false;
