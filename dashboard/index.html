@@ -423,6 +423,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
   </footer>
 </main>
 
+<script src="/certificates/certs.js"></script>
 <script>
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzzg-l_xv1I6W9Aosv_GhbYs3yRzhtrAQhq87D-DrU4rf9LJmj4pRqvXpPsJtV2BCOEiw/exec';
@@ -474,24 +475,33 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     el('kpi').hidden = false; el('cards').hidden = false;
     /* العدد اللي مستر جاد بيعتمده (بيحسبه هو من فصوله). الأسماء اللي عندنا في الشيت بس هي اللي بتتعرض. */
     var TEACHER_TOTAL = 65;
-    var haveNames = (t.allStages === null || t.allStages === undefined) ? 0 : t.allStages;
+    /* طلاب خلّصوا وعندنا شهادتهم في المعرض، بس مش مسجّلين في الشيت
+       (محمود أحمد محمود خلّص ٢٥/١٢ قبل ما التتبع يشتغل) */
+    var GALLERY_ONLY = [{n:'محمود أحمد محمود', g:'سادسة ابتدائي', t:'2026-12-25'}];
+    var sheetNames = (t.allStages === null || t.allStages === undefined) ? 0 : t.allStages;
+    var galleryCount = (window.CERTS || []).length;
+    var haveNames = Math.max(galleryCount, sheetNames + GALLERY_ONLY.length);
     el('kpi-passed').textContent = ar(TEACHER_TOTAL);
     el('kpi-passed-sub').textContent = 'الأسماء اللي عندنا: ' + ar(haveNames) + ' منهم — من إجمالي ' + ar(players) + ' لاعب مسجّل';
     el('kpi-grade').textContent = d.topGrade || '—';
     var topRow = (d.byGrade || [])[0];
-    el('kpi-grade-meta').textContent = topRow ? ('أكتر صف خلّص كل المراحل — ' + ar(topRow.allStages !== null && topRow.allStages !== undefined ? topRow.allStages : topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب') : 'أكتر صف خلّص كل المراحل';
+    var topComp = topRow ? ((topRow.allStages !== null && topRow.allStages !== undefined) ? topRow.allStages : topRow.passed) : 0;
+    GALLERY_ONLY.forEach(function (x) { if (topRow && x.g === topRow.grade) topComp += 1; });
+    el('kpi-grade-meta').textContent = topRow ? ('أكتر صف خلّص كل المراحل — ' + ar(topComp) + ' من ' + ar(topRow.players) + ' لاعب') : 'أكتر صف خلّص كل المراحل';
 
     el('c-players').textContent = ar(players);
     var gp = t.gamePlayers, cp = t.certPlayers;
     el('c-players-src').textContent = (gp === undefined || gp === null) ? '' : ('من اللعبة ' + ar(gp) + ' · شهادات ' + ar(cp));
     el('c-avg').textContent = (t.avgPct === null || t.avgPct === undefined) ? '—' : ar(t.avgPct) + '٪';
     el('c-top').textContent = (t.topPct === null || t.topPct === undefined) ? '—' : ar(t.topPct) + '٪';
-    el('c-complete').textContent = (t.completionRate === null || t.completionRate === undefined) ? '—' : ar(t.completionRate) + '٪';
+    var compRate = players ? Math.round(haveNames / players * 100) : null;
+    el('c-complete').textContent = (compRate === null || compRate === undefined || !players) ? '—' : ar(compRate) + '٪';
 
     var maxPlayers = 1;
     (d.byGrade || []).forEach(function (g) { if (g.players > maxPlayers) maxPlayers = g.players; });
     el('grades').innerHTML = (d.byGrade || []).map(function (g) {
       var comp = (g.allStages === null || g.allStages === undefined) ? (g.passed || 0) : g.allStages;
+      GALLERY_ONLY.forEach(function (x) { if (x.g === g.grade) comp += 1; });
       var okW = Math.round(comp / maxPlayers * 100);
       var restW = Math.round(((g.players || 0) - comp) / maxPlayers * 100);
       return '<div class="grade"><div class="gname">' + g.grade + '</div>' +
@@ -512,6 +522,12 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     el('chart-note').textContent = 'كل لاعب بيتحسب في اليوم اللي لعب فيه أول مرة.';
 
     var f = (d.latestFinishers || []).slice(0, 12);
+    /* طالب عنده شهادة في المعرض بس مش مسجّل في الشيت — بيتضاف للقايمة بعلامة واضحة */
+    GALLERY_ONLY.forEach(function (x) {
+      if (!f.some(function (y) { return y.name === x.n; })) {
+        f.unshift({ name: x.n, grade: x.g, score: null, total: null, pct: null, at: x.t, src: 'شهادة معرض', galleryOnly: true });
+      }
+    });
     if (!f.length) {
       el('honor').innerHTML = '<div class="empty" style="color:#B4C2DA"><b style="color:#F5C542">لوحة الشرف فاضية</b>أول بطل يخلّص التحدي هيتكتب اسمه هنا.</div>';
       el('finishers').innerHTML = '<div class="empty"><b>مفيش أبطال لسه</b>أول ما حد يخلّص التحدي هيظهر اسمه هنا.</div>';
@@ -539,7 +555,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
         '<div class="av">' + initials(x.name) + '</div>' +
         '<div class="info"><b>' + x.name + '</b><div class="meta">' +
           '<span class="pill">' + (x.grade || '—') + '</span>' +
-          '<span class="pill ' + (isCert ? 'cert' : 'game') + '">' + (isCert ? 'شهادة واتساب' : 'لعبة') + '</span>' +
+          '<span class="pill ' + (isCert ? 'cert' : 'game') + '">' + (x.galleryOnly ? 'شهادة معرض · مش في الشيت' : (isCert ? 'شهادة واتساب' : 'لعبة')) + '</span>' +
           '<span class="pill when">' + when + '</span>' +
         '</div></div>' +
         badge('sm') + '</div>';
