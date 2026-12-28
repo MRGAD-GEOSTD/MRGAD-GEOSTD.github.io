@@ -200,10 +200,15 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
   });
 
   // الاسم المعروض: الأول لو مش متكرر، ولو متكرر نضيف اسم الأب كامل (مفيش حروف مقطوعة)
-  var firstCounts = {};
+  var firstCounts = {}, twoCounts = {};
   ALL.forEach(function (c) {
-    var f = normName(String(c.n).trim().split(/\s+/)[0] || '');
+    var parts = String(c.n).trim().split(/\s+/);
+    var f = normName(parts[0] || '');
     firstCounts[f] = (firstCounts[f] || 0) + 1;
+    if (parts.length > 1) {
+      var t = normName(parts.slice(0, 2).join(' '));
+      twoCounts[t] = (twoCounts[t] || 0) + 1;
+    }
   });
   var NAME_MODE = 'first'; // 'first' = الاسم الأول (واسم الأب لو متكرر) | 'full' = الاسم كامل
   try {
@@ -214,8 +219,10 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
     var p = String(full).trim().split(/\s+/);
     if (NAME_MODE === 'full') return p.join(' ');
     if (p.length < 2) return p[0] || '';
-    if ((firstCounts[normName(p[0])] || 0) > 1) return p[0] + ' ' + p[1];
-    return p[0];
+    if ((firstCounts[normName(p[0])] || 0) === 1) return p[0];
+    var two = p.slice(0, 2).join(' ');
+    if (p.length > 2 && (twoCounts[normName(two)] || 0) === 1) return two;
+    return p.join(' ');
   }
 
   var SEAL = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l1.5 3 3.2.5-2.3 2.2.6 3.2-3-1.6-3 1.6.6-3.2-2.3-2.2 3.2-.5z"/></svg>';
