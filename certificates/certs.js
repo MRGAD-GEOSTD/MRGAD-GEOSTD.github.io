@@ -7,7 +7,7 @@ window.CERTS = [
   {id:"c60", n:"محمد علاء احمد", g:"خامسة ابتدائي", d:"2026-12-28", t:"2026-12-28T22:38:03+02:00", img:"img/mohamed-alaa-g5.webp", thumb:"img/mohamed-alaa-g5-s.webp", w:1400, h:989},
   {id:"c59", n:"محمد هشام", g:"خامسة ابتدائي", d:"2026-12-28", t:"2026-12-28T22:29:20+02:00", img:"img/mohamed-hesham-g5.webp", thumb:"img/mohamed-hesham-g5-s.webp", w:1400, h:989},
   {id:"c53", n:"مصطفى محمد عبد العزيز", g:"خامسة ابتدائي", d:"2026-12-28", t:"2026-12-28T22:11:23+02:00", img:"img/mostafa-g5.webp", thumb:"img/mostafa-g5-s.webp", w:1400, h:989},
-  {id:"c54", n:"يوسف", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T22:10:40+02:00", img:"img/youssef-g4.webp", thumb:"img/youssef-g4-s.webp", w:1400, h:989},
+  {id:"c54", n:"يوسف مصطفى عبد الوهاب", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T22:10:40+02:00", img:"img/youssef-full-g4.webp", thumb:"img/youssef-full-g4-s.webp", w:1400, h:989},
   {id:"c55", n:"علي مصطفى علي", g:"خامسة ابتدائي", d:"2026-12-28", t:"2026-12-28T22:09:06+02:00", img:"img/ali-g5.webp", thumb:"img/ali-g5-s.webp", w:1400, h:989},
   {id:"c56", n:"يوسف محمد عادل", g:"خامسة ابتدائي", d:"2026-12-28", t:"2026-12-28T21:58:25+02:00", img:"img/youssefadel-g5.webp", thumb:"img/youssefadel-g5-s.webp", w:1400, h:989},
   {id:"c57", n:"سليم محمد انور", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T21:53:41+02:00", img:"img/salim-g4.webp", thumb:"img/salim-g4-s.webp", w:1400, h:989},
