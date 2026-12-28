@@ -215,13 +215,22 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
     var q = new URLSearchParams(location.search).get('names');
     if (q === 'full' || q === 'first') NAME_MODE = q;
   } catch (e) {}
+  function prefixClash(fn) {
+    var clash = false;
+    Object.keys(firstCounts).forEach(function (k) {
+      if (k !== fn && k.indexOf(fn) === 0) clash = true;
+    });
+    return clash;
+  }
+
   function displayName(full) {
     var p = String(full).trim().split(/\s+/);
     if (NAME_MODE === 'full') return p.join(' ');
     if (p.length < 2) return p[0] || '';
-    if ((firstCounts[normName(p[0])] || 0) === 1) return p[0];
+    var fn = normName(p[0]);
+    if ((firstCounts[fn] || 0) === 1 && !prefixClash(fn)) return p[0];
     var two = p.slice(0, 2).join(' ');
-    if (p.length > 2 && (twoCounts[normName(two)] || 0) === 1) return two;
+    if ((twoCounts[normName(two)] || 0) === 1) return two;
     return p.join(' ');
   }
 
