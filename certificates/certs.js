@@ -1,7 +1,7 @@
 /* قائمة شهادات المعرض — كل شهادة: الاسم والصف وتاريخ الإتمام وصورة الشهادة (WebP).
    الترتيب: الأحدث إتمامًا الأول. الصور في مجلد img/. */
 window.CERTS = [
-  {id:"c26", n:"حسن أحمد ألهلباوي", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T18:06:00+02:00", img:"img/hassan-ahmed-elhalbawy.webp", thumb:"img/hassan-ahmed-elhalbawy-s.webp", w:1400, h:989},
+  {id:"c26", n:"حسن أحمد ألهلباوي", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T18:06:00+02:00", img:"img/hassan-ahmed-elhalbawy.webp", thumb:"img/hassan-ahmed-elhalbawy-s.webp", w:1400, h:942},
   {id:"c01", n:"مالك محمد بركات", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T15:54:06+02:00", img:"img/malek-mohamed-barakat.webp", thumb:"img/malek-mohamed-barakat-s.webp", w:1400, h:989},
   {id:"c02", n:"سامر احمد", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T15:51:54+02:00", img:"img/samer-ahmed.webp", thumb:"img/samer-ahmed-s.webp", w:1400, h:989},
   {id:"c03", n:"حسن محمد حسن", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T14:19:29+02:00", img:"img/hasan-mohamed-hasan.webp", thumb:"img/hasan-mohamed-hasan-s.webp", w:1400, h:989},
