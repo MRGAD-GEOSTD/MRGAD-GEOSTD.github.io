@@ -1,6 +1,8 @@
 /* قائمة شهادات المعرض — كل شهادة: الاسم والصف وتاريخ الإتمام وصورة الشهادة (WebP).
    الترتيب: الأحدث إتمامًا الأول. الصور في مجلد img/. */
 window.CERTS = [
+  {id:"c28", n:"عمر محمد عرفات", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T18:57:00+02:00", img:"img/omar-mohamed-arafat.webp", thumb:"img/omar-mohamed-arafat-s.webp", w:1400, h:989},
+  {id:"c27", n:"اياد يحيي احمد", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T18:52:37+02:00", img:"img/eyad-yahia-ahmed.webp", thumb:"img/eyad-yahia-ahmed-s.webp", w:1400, h:989},
   {id:"c01", n:"حسن أحمد ألهلباوي", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T18:06:00+02:00", img:"img/hassan-ahmed-elhalbawy.webp", thumb:"img/hassan-ahmed-elhalbawy-s.webp", w:1400, h:942},
   {id:"c02", n:"عمر محمد عرفات", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T16:54:05+02:00", img:"img/omar-mohamed-arafat.webp", thumb:"img/omar-mohamed-arafat-s.webp", w:1400, h:989},
   {id:"c03", n:"اياد يحيي احمد", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T16:52:37+02:00", img:"img/eyad-yahia-ahmed.webp", thumb:"img/eyad-yahia-ahmed-s.webp", w:1400, h:989},
