@@ -73,8 +73,16 @@ body{
 .cert.pre.in{opacity:1; transform:none}
 @media (hover:hover){ .cert:hover{box-shadow:var(--sh-hover); border-color:var(--gold2); transform:translateY(-3px)} }
 /* صورة الشهادة */
-.shot{display:block; position:relative; border-radius:11px; overflow:hidden; border:1.6px solid var(--gold); background:#FBF5E6; aspect-ratio:3/4}
-.shot img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain}
+.shot{display:block; position:relative; border-radius:11px; overflow:hidden; border:1.6px solid var(--gold); background:#FBF5E6; aspect-ratio:1400/989}
+.shot img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; background:#FBF5E6}
+/* كارت مؤقت (شهادة لسه من غير صورة) */
+.pending{position:relative; aspect-ratio:1400/989; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:4px;
+  border-radius:11px; overflow:hidden; border:1.6px solid var(--gold); background:repeating-linear-gradient(45deg,#FEFBF3 0 12px,#FAF3E3 12px 24px); padding:10px}
+.pending .pk{font-size:8.5px; font-weight:700; color:#8a6d1f; letter-spacing:.2px}
+.pending .pn{font-family:"Noto Kufi Arabic",sans-serif; font-weight:800; font-size:14px; color:var(--navy2); line-height:1.35}
+.pending .pg{font-size:9.5px; font-weight:700; color:var(--red)}
+.pending .pd{font-size:9.5px; color:var(--muted)}
+.pending .pw{margin-top:3px; font-size:8.5px; font-weight:700; color:#8a6d1f; border:1px solid rgba(199,154,30,.55); border-radius:999px; padding:2px 8px; background:rgba(232,185,49,.18)}
 .shot .zoom{position:absolute; inset-inline-end:6px; top:6px; width:24px; height:24px; border-radius:50%; background:rgba(11,37,69,.72); color:#fff; display:flex; align-items:center; justify-content:center; opacity:0; transition:.2s}
 .cert:hover .zoom{opacity:1}
 .cap{padding:7px 4px 3px; text-align:center}
@@ -184,7 +192,10 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
     return String(s).replace(/[\u064B-\u0652\u0670]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
   }
 
+  function stamp(c) { return Date.parse(c.t || c.d) || 0; }
   var ALL = (window.CERTS || []).slice().sort(function (a, b) {
+    var da = stamp(a), db = stamp(b);
+    if (db !== da) return db - da;
     return String(b.d).localeCompare(String(a.d));
   });
 
@@ -225,16 +236,26 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
     '</div>';
   }
 
+  function pendingTile(c) {
+    return '<div class="pending">' +
+      '<div class="pk">شهادة عباقرة الدراسات</div>' +
+      '<div class="pn">' + esc(displayName(c.n)) + '</div>' +
+      '<div class="pg">' + esc(c.g) + '</div>' +
+      '<div class="pd">' + esc(dateAr(c.d)) + '</div>' +
+      '<div class="pw">الصورة قريبًا</div>' +
+    '</div>';
+  }
+
   function card(c, eager) {
     var name = esc(displayName(c.n));
     var head = c.img
-      ? '<a class="shot" href="' + esc(c.img) + '" target="_blank" rel="noopener">' +
-          '<img src="' + esc(c.img) + '" alt="شهادة ' + esc(c.n) + ' — ' + esc(c.g) + '" ' +
-          'width="' + (c.w || 720) + '" height="' + (c.h || 960) + '" ' +
+      ? '<a class="shot" href="' + esc(c.img) + '" target="_blank" rel="noopener" aria-label="تكبير شهادة ' + esc(c.n) + '">' +
+          '<img src="' + esc(c.thumb || c.img) + '" alt="شهادة ' + esc(c.n) + ' — ' + esc(c.g) + '" ' +
+          'width="' + (c.w || 1400) + '" height="' + (c.h || 989) + '" ' +
           (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">' +
           '<span class="zoom">' + ZOOM + '</span>' +
         '</a>'
-      : designedTile(c);
+      : pendingTile(c);
     var cap = c.img
       ? '<div class="cap"><div class="cn">' + name + '</div>' +
         '<div class="cg">' + esc(c.g) + '</div>' +
@@ -249,12 +270,13 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
       if (!map[c.g]) { map[c.g] = []; order.push(c.g); }
       map[c.g].push(c);
     });
-    // الأقسام: الأحدث نشاطًا فوق
+    // الأقسام بترتيب الصفوف الدراسية، والكروت جوه القسم الأحدث الأول
     order.sort(function (a, b) {
       var ia = GRADE_ORDER.indexOf(a), ib = GRADE_ORDER.indexOf(b);
-      var da = map[a][0].d, db = map[b][0].d;
-      if (da !== db) return String(db).localeCompare(String(da));
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    order.forEach(function (g) {
+      map[g].sort(function (a, b) { return stamp(b) - stamp(a); });
     });
     return order.map(function (g) { return { grade: g, items: map[g] }; });
   }
