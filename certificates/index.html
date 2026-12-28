@@ -201,12 +201,20 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
 
   // الاسم المعروض: الأول لو مش متكرر، ولو متكرر نضيف اسم الأب كامل (مفيش حروف مقطوعة)
   var firstCounts = {}, twoCounts = {};
+  // الاسم الأول ممكن يكون مركّب (عبد الرحمن، أبو بكر...) — منفصلوش
+  var KUNYA = { 'عبد': 1, 'ابو': 1, 'ام': 1, 'ابن': 1 };
+  function splitName(n) {
+    var p = String(n).trim().split(/\s+/);
+    var f = normName(p[0] || '');
+    if (KUNYA[f] && p.length > 1) return { first: p[0] + ' ' + p[1], rest: p.slice(2) };
+    return { first: p[0] || '', rest: p.slice(1) };
+  }
   ALL.forEach(function (c) {
-    var parts = String(c.n).trim().split(/\s+/);
-    var f = normName(parts[0] || '');
+    var s = splitName(c.n);
+    var f = normName(s.first);
     firstCounts[f] = (firstCounts[f] || 0) + 1;
-    if (parts.length > 1) {
-      var t = normName(parts.slice(0, 2).join(' '));
+    if (s.rest.length) {
+      var t = normName(s.first + ' ' + s.rest[0]);
       twoCounts[t] = (twoCounts[t] || 0) + 1;
     }
   });
@@ -226,10 +234,12 @@ footer.site .wa{display:inline-block; margin-top:8px; border:1.5px solid rgba(11
   function displayName(full) {
     var p = String(full).trim().split(/\s+/);
     if (NAME_MODE === 'full') return p.join(' ');
-    if (p.length < 2) return p[0] || '';
-    var fn = normName(p[0]);
-    if ((firstCounts[fn] || 0) === 1 && !prefixClash(fn)) return p[0];
-    var two = p.slice(0, 2).join(' ');
+    var s = splitName(full);
+    if (!s.first) return '';
+    if (!s.rest.length) return s.first;
+    var fn = normName(s.first);
+    if ((firstCounts[fn] || 0) === 1 && !prefixClash(fn)) return s.first;
+    var two = s.first + ' ' + s.rest[0];
     if ((twoCounts[normName(two)] || 0) === 1) return two;
     return p.join(' ');
   }
