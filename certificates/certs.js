@@ -1,6 +1,8 @@
 /* قائمة شهادات المعرض — كل شهادة: الاسم والصف وتاريخ الإتمام وصورة الشهادة (WebP).
    الترتيب: الأحدث إتمامًا الأول. الصور في مجلد img/. */
 window.CERTS = [
+  {id:"c69", n:"Omar Ahmed", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T23:13:57+02:00", img:"img/omar-ahmed-g4.webp", thumb:"img/omar-ahmed-g4-s.webp", w:1400, h:989},
+  {id:"c70", n:"ساجد اسلام", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T23:11:54+02:00", img:"img/saged-g4.webp", thumb:"img/saged-g4-s.webp", w:1400, h:989},
   {id:"c65", n:"ياسين محمود عثمان", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T23:09:32+02:00", img:"img/yassin-mahmoud-g4.webp", thumb:"img/yassin-mahmoud-g4-s.webp", w:1400, h:989},
   {id:"c66", n:"محمد حسين", g:"رابعة ابتدائي", d:"2026-12-28", t:"2026-12-28T23:05:40+02:00", img:"img/mohamed-hussein-g4.webp", thumb:"img/mohamed-hussein-g4-s.webp", w:1400, h:989},
   {id:"c67", n:"كريم مصطفى محمد أحمد", g:"خامسة ابتدائي", d:"2026-12-28", t:"2026-12-28T23:05:23+02:00", img:"img/karim-mostafa-g5.webp", thumb:"img/karim-mostafa-g5-s.webp", w:1400, h:989},
