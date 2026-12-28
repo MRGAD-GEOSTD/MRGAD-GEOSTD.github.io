@@ -25,4 +25,5 @@ window.CERTS = [
   {id:"c22", n:"رضوى فضل حسين", g:"تانية إعدادي", d:"2026-12-28", t:"2026-12-27T12:00:00+02:00", img:"img/radwa-fadl-hussein.webp", thumb:"img/radwa-fadl-hussein-s.webp", w:1400, h:989},
   {id:"c23", n:"سما محمد زكريا خليل", g:"تانية إعدادي", d:"2026-12-28", t:"2026-12-27T12:00:00+02:00", img:"img/sama-mohamed-zakaria.webp", thumb:"img/sama-mohamed-zakaria-s.webp", w:1400, h:989},
   {id:"c24", n:"مصطفى", g:"تانية إعدادي", d:"2026-12-28", t:"2026-12-27T12:00:00+02:00", img:"img/mostafa.webp", thumb:"img/mostafa-s.webp", w:1400, h:989},
+  {id:"c25", n:"محمود أحمد محمود", g:"سادسة ابتدائي", d:"2026-12-25", t:"2026-12-25T12:00:00+02:00", img:"img/mahmoud-ahmed-mahmoud.webp", thumb:"img/mahmoud-ahmed-mahmoud-s.webp", w:1400, h:989},
 ];
