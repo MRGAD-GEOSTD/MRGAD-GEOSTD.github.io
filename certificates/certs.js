@@ -1,6 +1,8 @@
 /* قائمة شهادات المعرض — كل شهادة: الاسم والصف وتاريخ الإتمام وصورة الشهادة (WebP).
    الترتيب: الأحدث إتمامًا الأول. الصور في مجلد img/. */
 window.CERTS = [
+  {id:"c80", n:"مهدي صدام سمير", g:"خامسة ابتدائي", d:"2026-12-29", t:"2026-12-29T00:50:00+02:00", img:"img/mahdi-sadam-g5.webp", thumb:"img/mahdi-sadam-g5-s.webp", w:1400, h:989},
+  {id:"c79", n:"عادل محمد عادل", g:"خامسة ابتدائي", d:"2026-12-29", t:"2026-12-29T00:44:00+02:00", img:"img/adel-mohamed-adel-g5.webp", thumb:"img/adel-mohamed-adel-g5-s.webp", w:1400, h:989},
   {id:"c78", n:"ادم طاهر صلاح", g:"رابعة ابتدائي", d:"2026-12-29", t:"2026-12-29T00:37:45+02:00", img:"img/adam-taher-g4-cert.webp", thumb:"img/adam-taher-g4-cert-s.webp", w:1400, h:989},
   {id:"c77", n:"محمود احمد اسماعيل", g:"رابعة ابتدائي", d:"2026-12-29", t:"2026-12-29T00:01:59+02:00", img:"img/mahmoud-ahmed-ismail-g4.webp", thumb:"img/mahmoud-ahmed-ismail-g4-s.webp", w:1400, h:989},
   {id:"c76", n:"بيجاد اشرف", g:"خامسة ابتدائي", d:"2026-12-29", t:"2026-12-29T00:04:56+02:00", img:"img/bejad-ashraf-g5.webp", thumb:"img/bejad-ashraf-g5-s.webp", w:1400, h:989},
