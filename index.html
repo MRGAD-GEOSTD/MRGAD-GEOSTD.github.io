@@ -38,7 +38,7 @@
     <nav class="nav" id="nav" aria-label="روابط الصفحة">
       <a href="#about">التعريف</a>
       <a href="#games">الألعاب</a>
-      <a href="#certificates">الشهادات</a>
+      <a href="#champions">لوحة الشرف</a>
       <a href="#interviews">اللقاءات</a>
       <a href="#lessons">الشروحات</a>
       <a href="#files">المراجعات</a>
@@ -97,45 +97,20 @@
     </div>
   </section>
 
-  <!-- ===== لوحة الأبطال ===== -->
+  <!-- ===== لوحة الشرف (لايف) ===== -->
   <section class="section champions" id="champions" hidden>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">لوحة الأبطال</p>
-        <h2>أحسن خمسة أبطال</h2>
-        <p class="lead" id="champions-lead">أعلى نتايج الامتحان الشامل — الأرقام بتتحدّث لوحدها من سجل اللاعبين.</p>
+        <p class="eyebrow">لوحة الشرف</p>
+        <h2>أبطال المنصة — أول بأول</h2>
+        <p class="lead" id="champions-lead">أعلى الدرجات في الامتحان الشامل، وآخر الطلبة اللي خلّصوا. كل ده بيتحدّث لوحده من سجل اللاعبين.</p>
       </div>
+      <h3 class="board-sub">أعلى خمسة</h3>
       <div class="champ-list" id="champions-list"></div>
+      <h3 class="board-sub" id="recent-head" hidden>آخر اللي خلّصوا</h3>
+      <div class="recent-list" id="recent-list" hidden></div>
       <div class="champ-actions">
         <a class="btn btn-gold" href="dashboard/">شوف كل الأبطال</a>
-        <a class="btn btn-dark" href="certificates/">معرض الشهادات</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== معرض الشهادات ===== -->
-  <section class="section certificates" id="certificates">
-    <div class="wrap">
-      <div class="cert-teaser reveal">
-        <div class="cert-teaser-art" aria-hidden="true">
-          <svg viewBox="0 0 150 108" width="150" height="108">
-            <rect x="1.5" y="1.5" width="147" height="105" rx="9" fill="#FDF8EE" stroke="#D4AF37" stroke-width="3"/>
-            <rect x="8" y="8" width="134" height="16" rx="3" fill="#0B1F3A"/>
-            <rect x="26" y="34" width="98" height="7" rx="3.5" fill="#0B1F3A" opacity=".85"/>
-            <rect x="38" y="48" width="74" height="4" rx="2" fill="#B5342B" opacity=".55"/>
-            <rect x="30" y="60" width="90" height="9" rx="4.5" fill="#1B4F72"/>
-            <rect x="44" y="76" width="62" height="4" rx="2" fill="#8a97a6" opacity=".7"/>
-            <circle cx="126" cy="80" r="14" fill="none" stroke="#C79A1E" stroke-width="2"/>
-            <circle cx="126" cy="80" r="9" fill="none" stroke="#C79A1E" stroke-width="1.2" opacity=".7"/>
-            <path d="M120 80h12M126 74v12" stroke="#C79A1E" stroke-width="1.2" opacity=".8"/>
-          </svg>
-        </div>
-        <div class="cert-teaser-body">
-          <p class="eyebrow" id="certificates-eyebrow">معرض الشهادات</p>
-          <h2 id="certificates-title"></h2>
-          <p class="lead" id="certificates-lead"></p>
-          <a class="btn btn-gold cert-teaser-cta" id="certificates-cta" href="certificates/">افتح معرض الشهادات</a>
-        </div>
       </div>
     </div>
   </section>
@@ -239,11 +214,25 @@
 <script src="app.js"></script>
 
 <script>
-/* لوحة الأبطال — أعلى ٥ من نفس مصدر بيانات الداشبورد */
+/* لوحة الشرف — أعلى ٥ + آخر اللي خلّصوا، من نفس مصدر بيانات الداشبورد */
 (function(){
   var ENDPOINT='https://script.google.com/macros/s/AKfycbzzg-l_xv1I6W9Aosv_GhbYs3yRzhtrAQhq87D-DrU4rf9LJmj4pRqvXpPsJtV2BCOEiw/exec';
   var ar=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};
+  var esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
   var RANK=['r1','r2','r3'];
+  var RECENT_MAX=10;
+  function rel(ms){
+    var d=Date.now()-ms; if(!isFinite(d)||d<0) d=0;
+    var m=Math.floor(d/60000);
+    if(m<1) return 'دلوقتي';
+    if(m<60) return 'من '+ar(m)+' '+(m===1?'دقيقة':m===2?'دقيقتين':m<11?'دقايق':'دقيقة');
+    var h=Math.floor(m/60);
+    if(h<24) return 'من '+ar(h)+' '+(h===1?'ساعة':h===2?'ساعتين':h<11?'ساعات':'ساعة');
+    var dd=Math.floor(h/24);
+    if(dd<7) return 'من '+ar(dd)+' '+(dd===1?'يوم':dd===2?'يومين':dd<11?'أيام':'يوم');
+    var t=new Date(ms);
+    return ar(t.getDate())+'/'+ar(t.getMonth()+1);
+  }
   function render(d){
     var f=(d&&d.latestFinishers)||[];
     if(!f.length) return;
@@ -253,9 +242,21 @@
       var pct=(x.pct!==null&&x.pct!==undefined)?(x.pct===100?'الدرجة كاملة':ar(x.pct)+'٪'):'';
       return '<div class="champ-row'+(i===0?' top':'')+'">'+
         '<div class="medal '+(RANK[i]||'')+'">'+ar(i+1)+'</div>'+
-        '<div class="who"><b>'+x.name+'</b><span>'+(x.grade||'—')+'</span></div>'+
+        '<div class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.grade||'—')+'</span></div>'+
         '<div class="score"><b>'+score+'</b><span>'+pct+'</span></div></div>';
     }).join('');
+    var rec=f.slice(0,RECENT_MAX);
+    if(rec.length){
+      document.getElementById('recent-list').innerHTML=rec.map(function(x){
+        var score=(x.score!==null&&x.score!==undefined)?ar(x.score)+' / '+ar(x.total):'—';
+        var when=x.at?rel(x.at):'';
+        return '<div class="recent-row"><span class="dot" aria-hidden="true"></span>'+
+          '<div class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.grade||'—')+'</span></div>'+
+          '<div class="meta"><b>'+score+'</b>'+(when?'<span>'+when+'</span>':'')+'</div></div>';
+      }).join('');
+      document.getElementById('recent-list').hidden=false;
+      document.getElementById('recent-head').hidden=false;
+    }
     document.getElementById('champions').hidden=false;
   }
   var busy=false;
