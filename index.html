@@ -251,7 +251,11 @@
       document.getElementById('champions').hidden=false;
     }
     if(!f.length) return;
-    var top=f.slice().sort(function(a,b){return (b.pct||0)-(a.pct||0);}).slice(0,5);
+    var top=f.slice().sort(function(a,b){
+      var d=(b.pct||0)-(a.pct||0); if(d) return d;
+      var t=(b.at||0)-(a.at||0); if(t) return t;
+      return String(a.name||'').localeCompare(String(b.name||''),'ar');
+    }).slice(0,5);
     document.getElementById('champions-list').innerHTML=top.map(function(x,i){
       var cls=i===0?'b1':i===1?'b2':i===2?'b3':'bm';
       return '<div class="champ-row'+(i===0?' top':'')+'">'+
