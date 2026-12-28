@@ -376,13 +376,13 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
       <div class="ic">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
       </div>
-      <b id="c-avg">—</b><span>متوسط نسبة الإنجاز</span>
+      <b id="c-avg">—</b><span>متوسط نتيجة الامتحان</span>
     </div>
     <div class="stat c">
       <div class="ic">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
       </div>
-      <b id="c-top">—</b><span>أعلى نسبة إنجاز</span>
+      <b id="c-top">—</b><span>أعلى نتيجة امتحان</span>
     </div>
     <div class="stat v">
       <div class="ic">
@@ -479,7 +479,7 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     el('kpi-passed-sub').textContent = 'الأسماء اللي عندنا: ' + ar(haveNames) + ' منهم — من إجمالي ' + ar(players) + ' لاعب مسجّل';
     el('kpi-grade').textContent = d.topGrade || '—';
     var topRow = (d.byGrade || [])[0];
-    el('kpi-grade-meta').textContent = topRow ? ('أكتر صف خلّص التحدي — ' + ar(topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب') : 'أكتر صف خلّص التحدي';
+    el('kpi-grade-meta').textContent = topRow ? ('أكتر صف خلّص كل المراحل — ' + ar(topRow.allStages !== null && topRow.allStages !== undefined ? topRow.allStages : topRow.passed) + ' من ' + ar(topRow.players) + ' لاعب') : 'أكتر صف خلّص كل المراحل';
 
     el('c-players').textContent = ar(players);
     var gp = t.gamePlayers, cp = t.certPlayers;
