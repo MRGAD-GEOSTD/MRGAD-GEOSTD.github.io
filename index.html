@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منصة مستر جاد | مهندس الدراسات الاجتماعية</title>
 <meta name="description" content="منصة أ. محمد جمال جاد للدراسات الاجتماعية: ألعاب تعليمية تفاعلية على منهج الوزارة، فيديوهات شرح، مراجعات وملفات، ولقاءات تلفزيونية عن نظم المعلومات الجغرافية.">
-<meta name="theme-color" content="#081527">
+<meta name="theme-color" content="#0A0E24">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="منصة مستر جاد">
@@ -14,10 +14,10 @@
 <meta property="og:url" content="https://mrgad-geostd.github.io/">
 <meta property="og:image" content="https://mrgad-geostd.github.io/mr-gad-genius-g6/assets/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23081527'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpath d='M32 17v30M17 32h30' stroke='%23D4AF37' stroke-width='2' opacity='.55'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0E24'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23F5C542' stroke-width='3'/%3E%3Cpath d='M32 17v30M17 32h30' stroke='%23F5C542' stroke-width='2' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -94,6 +94,22 @@
       <div class="chips reveal" id="game-filter" role="group" aria-label="فلتر الصفوف"></div>
       <div class="games-grid" id="games-grid"></div>
       <p class="coming-soon reveal" id="games-coming" hidden></p>
+    </div>
+  </section>
+
+  <!-- ===== لوحة الأبطال ===== -->
+  <section class="section champions" id="champions" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">لوحة الأبطال</p>
+        <h2>أحسن خمسة أبطال</h2>
+        <p class="lead" id="champions-lead">أعلى نتايج الامتحان الشامل — الأرقام بتتحدّث لوحدها من سجل اللاعبين.</p>
+      </div>
+      <div class="champ-list" id="champions-list"></div>
+      <div class="champ-actions">
+        <a class="btn btn-gold" href="dashboard/">شوف كل الأبطال</a>
+        <a class="btn btn-dark" href="certificates/">معرض الشهادات</a>
+      </div>
     </div>
   </section>
 
@@ -221,5 +237,42 @@
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+
+<script>
+/* لوحة الأبطال — أعلى ٥ من نفس مصدر بيانات الداشبورد */
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbzzg-l_xv1I6W9Aosv_GhbYs3yRzhtrAQhq87D-DrU4rf9LJmj4pRqvXpPsJtV2BCOEiw/exec';
+  var ar=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});};
+  var RANK=['r1','r2','r3'];
+  function render(d){
+    var f=(d&&d.latestFinishers)||[];
+    if(!f.length) return;
+    var top=f.slice().sort(function(a,b){return (b.pct||0)-(a.pct||0);}).slice(0,5);
+    document.getElementById('champions-list').innerHTML=top.map(function(x,i){
+      var score=(x.score!==null&&x.score!==undefined)?ar(x.score)+' / '+ar(x.total):'—';
+      var pct=(x.pct!==null&&x.pct!==undefined)?(x.pct===100?'الدرجة كاملة':ar(x.pct)+'٪'):'';
+      return '<div class="champ-row'+(i===0?' top':'')+'">'+
+        '<div class="medal '+(RANK[i]||'')+'">'+ar(i+1)+'</div>'+
+        '<div class="who"><b>'+x.name+'</b><span>'+(x.grade||'—')+'</span></div>'+
+        '<div class="score"><b>'+score+'</b><span>'+pct+'</span></div></div>';
+    }).join('');
+    document.getElementById('champions').hidden=false;
+  }
+  var busy=false;
+  function load(){
+    if(busy) return; busy=true;
+    var name='mrgadChamps_'+Date.now(), done=false;
+    window[name]=function(d){done=true;busy=false;try{render(d);}catch(e){}delete window[name];};
+    var sc=document.createElement('script');
+    sc.src=ENDPOINT+'?callback='+name+'&t='+Date.now();
+    sc.onerror=function(){if(!done){busy=false;}};
+    document.body.appendChild(sc);
+    setTimeout(function(){if(!done){busy=false;}},15000);
+  }
+  load();
+  setInterval(load,60000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load();});
+})();
+</script>
 </body>
 </html>
