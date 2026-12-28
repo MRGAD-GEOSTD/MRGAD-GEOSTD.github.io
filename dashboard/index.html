@@ -507,8 +507,9 @@ footer .foot-deco{position:absolute;inset-inline:0;bottom:0;height:170px;z-index
     /* طلاب خلّصوا وعندنا شهادتهم في المعرض، بس مش مسجّلين في الشيت
        (محمود أحمد محمود خلّص ٢٥/١٢ قبل ما التتبع يشتغل) */
     var GALLERY_ONLY = [{n:'محمود أحمد محمود', g:'سادسة ابتدائي', t:'2026-12-25'}];
-    /* عدد اللي خلّصوا التحدي = خلّص المراحل + عمل الامتحان (زي المعرض)، مش المراحل بس */
-    var sheetNames = (t.passed === null || t.passed === undefined) ? 0 : t.passed;
+    /* عدد اللي خلّصوا التحدي = خلّص كل المراحل + عمل الامتحان (زي المعرض بالظبط).
+       الحقل finished جاي من سكربت الشيت نفسه (allStages && examPct !== null). */
+    var sheetNames = (t.finished === null || t.finished === undefined) ? ((t.passed === null || t.passed === undefined) ? 0 : t.passed) : t.finished;
     var galleryCount = (window.CERTS || []).length;
     /* عدد الأسماء = الأكبر بين الشيت والمعرض. مش بنزوّد محمود هنا لأنه بقى متسجل في المعرض نفسه،
        فإضافته كانت بتعدّه مرتين (٣٥ بدل ٣٤). */
