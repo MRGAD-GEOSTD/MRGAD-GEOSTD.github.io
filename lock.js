@@ -13,17 +13,24 @@
     -webkit-tap-highlight-color:transparent;overflow:auto}
   #games-lock .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 16%,rgba(242,201,76,.22),transparent 58%),
     radial-gradient(circle at 10% 94%,rgba(27,79,114,.8),transparent 60%),linear-gradient(180deg,#0b2233 0%,#12364f 55%,#0b2233 100%)}
-  #games-lock .card{position:relative;width:100%;max-width:430px;border-radius:26px;padding:26px 20px 22px;text-align:center;
+  #games-lock .card{position:relative;width:100%;max-width:430px;border-radius:26px;padding:20px 18px 18px;text-align:center;
     background:linear-gradient(170deg,#FDF8EE 0%,#F7EEDC 100%);border:3px solid #D4AC0D;
     box-shadow:0 26px 60px rgba(0,0,0,.45),inset 0 0 0 6px rgba(212,172,13,.10)}
-  #games-lock .lock-ic{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  #games-lock .lock-ic{width:66px;height:66px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     background:radial-gradient(circle at 35% 30%,#F2C94C,#D4AC0D);box-shadow:0 10px 26px rgba(212,172,13,.42)}
   #games-lock .lock-ic svg{width:40px;height:40px;display:block}
-  #games-lock h2{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-weight:800;font-size:31px;line-height:1.25;
+  #games-lock h2{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-weight:800;font-size:29px;line-height:1.25;
     color:#12364f;margin:0 0 6px}
   #games-lock p.sub{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;line-height:1.5;color:#1B4F72;margin:0 0 6px}
-  #games-lock p.hint{font-family:'Cairo',sans-serif;font-weight:600;font-size:14.5px;line-height:1.7;color:#5f7280;margin:0 0 14px}
+  #games-lock p.hint{font-family:'Cairo',sans-serif;font-weight:600;font-size:13.5px;line-height:1.6;color:#5f7280;margin:0 0 12px}
   #games-lock .rule{height:2px;background:linear-gradient(90deg,transparent,#D4AC0D,transparent);margin:0 0 14px;opacity:.7}
+  #games-lock .covers{display:flex;gap:12px;justify-content:center;margin:2px 0 12px}
+  #games-lock .cv{width:110px}
+  #games-lock .cv-img{height:160px;background:#fff;border:2px solid #e3d9bf;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;box-shadow:0 8px 18px rgba(18,54,79,.14)}
+  #games-lock .cv-img img{max-height:100%;max-width:100%;object-fit:contain;display:block}
+  #games-lock .cv-lbl{margin-top:6px;font-family:'Cairo',sans-serif;font-weight:900;font-size:12.5px;color:#12364f;
+    background:linear-gradient(180deg,#F2C94C,#E8B931);border-radius:999px;padding:3px 0;box-shadow:0 3px 8px rgba(232,185,49,.35)}
   #games-lock .book{background:#fff;border:2px solid #e3d9bf;border-radius:18px;padding:12px 12px 10px;margin:0 0 12px}
   #games-lock .book .lbl{font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;color:#12364f;margin:0 0 8px}
   #games-lock .book input{width:100%;box-sizing:border-box;border:2px solid #dfd3b6;border-radius:12px;padding:11px 12px;
@@ -48,6 +55,30 @@
     return t || '';
   }
 
+  var COVER_KEY = { 'g4': 'g4', 'g5': 'g5', 'g6': 'g6', 'prep2': 'prep2' };
+  function gradeKey() {
+    var m = (location.pathname || '').match(/mr-gad-genius-(g4|g5|g6|prep1|prep2|prep3)/);
+    if (m) return COVER_KEY[m[1]] || '';
+    var t = grade();
+    if (t.indexOf('رابعة') >= 0) return 'g4';
+    if (t.indexOf('خامسة') >= 0) return 'g5';
+    if (t.indexOf('سادسة') >= 0) return 'g6';
+    if (t.indexOf('تانية') >= 0) return 'prep2';
+    return '';
+  }
+  var COVER_BASE = 'https://mrgad-geostd.github.io/covers/';
+
+  function coversHtml() {
+    var k = gradeKey();
+    if (!k) return '';
+    return '<div class="covers">'
+      + '<div class="cv"><div class="cv-img"><img src="' + COVER_BASE + k + '-book.webp" alt="الملزمة" loading="eager"></div>'
+      + '<div class="cv-lbl">الملزمة</div></div>'
+      + '<div class="cv"><div class="cv-img"><img src="' + COVER_BASE + k + '-fold.webp" alt="المطوية" loading="eager"></div>'
+      + '<div class="cv-lbl">المطوية</div></div>'
+      + '</div>';
+  }
+
   function build() {
     var d = document.createElement('div');
     d.id = 'games-lock';
@@ -61,6 +92,7 @@
       + '<h2>الألعاب مقفولة دلوقتي</h2>'
       + '<p class="sub">جاي دور المراجعة النهائية</p>'
       + '<p class="hint">فتح الألعاب بإذن مستر جاد بس. احجز مكانك في المراجعة النهائية من هنا على طول.</p>'
+      + coversHtml()
       + '<div class="rule"></div>'
       + '<div class="book"><div class="lbl">احجز مكانك في المراجعة النهائية</div>'
       + '<input id="lock-name" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" maxlength="40">'
