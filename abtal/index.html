@@ -102,6 +102,15 @@ a{color:inherit}
   text-shadow:0 6px 0 rgba(255,201,60,.35);
 }
 .hero .sub{font-size:clamp(18px,4.4vw,25px);font-weight:600;color:var(--ink-soft)}
+.school-name{
+  display:inline-flex;align-items:center;gap:10px;justify-content:center;
+  margin-top:14px;background:var(--navy-900);color:#fff;
+  font-size:clamp(17px,4.6vw,24px);font-weight:800;letter-spacing:0;
+  padding:10px 24px;border-radius:999px;
+  box-shadow:0 12px 24px rgba(8,21,39,.22);
+  border:3px solid var(--gold);
+}
+.school-name svg{flex:0 0 auto;opacity:.95}
 .hero .school{margin-top:6px;font-size:16px;color:#6b7c92}
 .stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0 4px}
 .stat{
@@ -223,6 +232,7 @@ a{color:inherit}
       <span class="pill">مسابقة عباقرة الدراسات</span>
       <h1>لوحة الأبطال</h1>
       <p class="sub">الصف الرابع الابتدائي</p>
+      <p class="school-name" id="school-name"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg><span id="school-text"></span></p>
       <p class="school">مع أ. محمد جمال جاد — مهندس الدراسات الاجتماعية</p>
       <div class="stats" id="stats"></div>
     </div>
@@ -270,6 +280,7 @@ a{color:inherit}
 window.ABTAL = {
   title: 'لوحة الأبطال',
   subtitle: 'الصف الرابع الابتدائي',
+  school: 'مدرسة الحسينية الخاصة',
   competition: 'مسابقة عباقرة الدراسات',
   phone: '01155661264',
   whatsapp: '201155661264',
@@ -288,7 +299,7 @@ window.ABTAL = {
       name: 'فصل ٤-١',
       color: '#2EC4B6',
       names: [
-        'Adam Hassan',
+        'آدم حسن',
         'حسن محمد حسن',
         'سامر احمد',
         'مالك محمد بركات',
@@ -341,6 +352,9 @@ window.ABTAL = {
   var wa = 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(D.whatsappMessage);
   document.getElementById('wa-link').href = wa;
   document.getElementById('wa-link-2').href = wa;
+
+  /* اسم المدرسة */
+  document.getElementById('school-text').textContent = D.school;
 
   /* أرقام سريعة */
   var total = D.classes.reduce(function (s, c) { return s + c.names.length; }, 0);
