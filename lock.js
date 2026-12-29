@@ -39,8 +39,8 @@
   #games-lock .grade{font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;color:#7b8a94;margin:6px 2px 0}
   #games-lock a.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;
     text-decoration:none;border-radius:14px;padding:14px 12px;font-family:'Cairo',sans-serif;font-weight:900;font-size:17px;line-height:1.2}
-  #games-lock a.wa{background:linear-gradient(180deg,#25D366,#1DA851);color:#fff;box-shadow:0 10px 22px rgba(29,168,81,.34);margin:0 0 10px}
-  #games-lock a.wa svg{width:22px;height:22px;flex:0 0 22px}
+  #games-lock a.gold{background:linear-gradient(180deg,#F2C94C,#E8B931);color:#3a2a00;box-shadow:0 10px 22px rgba(232,185,49,.4);margin:0 0 10px}
+  #games-lock a.ghost svg{width:22px;height:22px;flex:0 0 22px}
   #games-lock a.ghost{background:#12364f;color:#FDF8EE;box-shadow:0 8px 18px rgba(18,54,79,.28)}
   #games-lock .who{margin-top:14px;font-family:'Cairo',sans-serif;font-weight:900;font-size:15px;color:#12364f;line-height:1.5}
   #games-lock .who span{display:block;font-weight:700;font-size:12.5px;color:#7b8a94;margin-top:2px}
@@ -48,7 +48,7 @@
   #games-lock .ph b{direction:ltr;unicode-bidi:bidi-override;display:inline-block}
   `;
 
-  var WA_ICON = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.95-4.4-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.71-.17 1.39z"/></svg>';
+  var WA_ICON_G = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.95-4.4-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.71-.17 1.39z"/></svg>';
 
   function grade() {
     var t = (document.title || '').split('—').pop().trim();
@@ -94,12 +94,8 @@
       + '<p class="hint">فتح الألعاب بإذن مستر جاد بس. احجز مكانك في المراجعة النهائية من هنا على طول.</p>'
       + coversHtml()
       + '<div class="rule"></div>'
-      + '<div class="book"><div class="lbl">احجز مكانك في المراجعة النهائية</div>'
-      + '<input id="lock-name" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك هنا" maxlength="40">'
-      + (g ? '<div class="grade">الصف: ' + g + '</div>' : '')
-      + '</div>'
-      + '<a class="btn wa" id="lock-book" href="#" target="_blank" rel="noopener">' + WA_ICON + 'احجز على واتساب</a>'
-      + '<a class="btn ghost" id="lock-wa" href="#" target="_blank" rel="noopener">تواصل مع مستر جاد</a>'
+      + '<a class="btn gold" id="lock-book" href="#">احجز المراجعة النهائية</a>'
+      + '<a class="btn ghost" id="lock-wa" href="#" target="_blank" rel="noopener">' + WA_ICON_G + 'تواصل مع مستر جاد</a>'
       + '<div class="who">مهندس الدراسات · أ. محمد جمال جاد<span>الدراسات الاجتماعية</span></div>'
       + '<div class="ph">واتساب: <b>' + PHONE_AR + '</b></div>'
       + '</div>';
@@ -112,22 +108,10 @@
 
   function wire(root) {
     var g = grade();
-    var nameEl = root.querySelector('#lock-name');
     var bookEl = root.querySelector('#lock-book');
     var waEl = root.querySelector('#lock-wa');
-    var plain = 'السلام عليكم مستر جاد، عايز أحجز في المراجعة النهائية' + (g ? ' — ' + g : '');
-    waEl.setAttribute('href', waHref(plain));
-    bookEl.setAttribute('href', waHref(plain));
-    var sync = function () {
-      var n = (nameEl.value || '').trim();
-      var msg = 'السلام عليكم مستر جاد، عايز أحجز في المراجعة النهائية'
-        + (g ? ' — ' + g : '')
-        + (n ? '\nالاسم: ' + n : '');
-      bookEl.setAttribute('href', waHref(msg));
-    };
-    nameEl.addEventListener('input', sync);
-    bookEl.addEventListener('click', sync);
-    sync();
+    waEl.setAttribute('href', waHref('السلام عليكم مستر جاد، عايز أستفسر عن المراجعة النهائية' + (g ? ' — ' + g : '')));
+    bookEl.setAttribute('href', 'https://mrgad-geostd.github.io/booking/' + (g ? '?grade=' + encodeURIComponent(g) : ''));
   }
 
   function show() {
