@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حجز حصة المراجعة النهائية — مستر جاد</title>
+<meta name="description" content="سجّل بيانات الطالب لحجز مكان في حصة المراجعة النهائية مع مستر جاد — الدراسات الاجتماعية.">
+<meta name="theme-color" content="#0B2545">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Baloo+Bhaijaan+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545; --navy2:#12364f; --gold:#E8B931; --gold2:#F2C94C; --cream:#FDF8EE;
+    --ink:#12364f; --muted:#5f7280; --line:#e3d9bf; --ok:#1DA851; --err:#C0392B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,sans-serif; background:
+      radial-gradient(circle at 50% 0%,rgba(242,201,76,.16),transparent 55%),
+      radial-gradient(circle at 8% 100%,rgba(27,79,114,.85),transparent 60%),
+      linear-gradient(180deg,#0b2233 0%,#12364f 55%,#0b2233 100%);
+    min-height:100vh; color:var(--ink); padding:18px 14px 34px; direction:rtl;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 16px;color:var(--cream)}
+  header.top .brand{display:flex;flex-direction:column;line-height:1.25}
+  header.top .brand b{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-size:18px}
+  header.top .brand span{font-size:12px;color:#c7d4dd;font-weight:600}
+  header.top a.back{color:var(--navy);background:var(--gold);text-decoration:none;font-weight:900;font-size:13px;
+    padding:8px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(232,185,49,.32)}
+  .card{background:linear-gradient(170deg,#FDF8EE 0%,#F7EEDC 100%);border:3px solid #D4AC0D;border-radius:24px;
+    padding:22px 18px 20px;box-shadow:0 22px 50px rgba(0,0,0,.38),inset 0 0 0 6px rgba(212,172,13,.08)}
+  h1{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--ink);text-align:center}
+  .lead{font-size:14px;line-height:1.7;color:var(--muted);font-weight:600;text-align:center;margin:0 0 16px}
+  .rule{height:2px;background:linear-gradient(90deg,transparent,#D4AC0D,transparent);margin:0 0 16px;opacity:.7}
+  label{display:block;font-weight:900;font-size:14.5px;margin:0 2px 6px;color:var(--ink)}
+  .field{margin-bottom:14px}
+  input,select{width:100%;font-family:'Cairo',sans-serif;font-weight:700;font-size:16px;color:var(--ink);
+    background:#FFFDF7;border:2px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;appearance:none}
+  input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,185,49,.2)}
+  input::placeholder{color:#9aa8b1;font-weight:600}
+  select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312364f' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:left 14px center;background-size:18px;padding-left:40px}
+  .hint{font-size:12px;color:var(--muted);font-weight:600;margin:6px 2px 0}
+  .err{display:none;font-size:13px;font-weight:800;color:var(--err);margin:6px 2px 0}
+  .field.bad input,.field.bad select{border-color:var(--err);box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+  .field.bad .err{display:block}
+  button.send{width:100%;border:0;cursor:pointer;border-radius:16px;padding:16px 14px;font-family:'Cairo',sans-serif;
+    font-weight:900;font-size:18px;color:#3a2a00;background:linear-gradient(180deg,#F2C94C,#E8B931);
+    box-shadow:0 12px 26px rgba(232,185,49,.4);margin-top:6px}
+  button.send:active{transform:translateY(1px)}
+  button.send[disabled]{opacity:.65;cursor:default;box-shadow:none}
+  .foot{margin-top:16px;text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.8}
+  .foot b{color:var(--ink)}
+  .phone{direction:ltr;unicode-bidi:bidi-override;display:inline-block}
+  /* success */
+  #done{display:none;text-align:center}
+  #done .tick{width:76px;height:76px;margin:6px auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 30%,#25D366,#1DA851);box-shadow:0 12px 26px rgba(29,168,81,.35)}
+  #done .tick svg{width:38px;height:38px}
+  #done h2{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-size:24px;margin:0 0 8px;color:var(--ink)}
+  #done p{font-size:15px;line-height:1.8;color:var(--muted);font-weight:700;margin:0 0 4px}
+  #done .who{font-size:17px;font-weight:900;color:var(--ink);margin:10px 0 2px}
+  #done a.wa{display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;background:linear-gradient(180deg,#25D366,#1DA851);
+    color:#fff;font-weight:900;font-size:15px;padding:13px 22px;border-radius:14px;box-shadow:0 10px 22px rgba(29,168,81,.32)}
+  #done a.wa svg{width:20px;height:20px}
+  .badge{display:inline-block;background:rgba(18,54,79,.08);color:var(--navy);font-weight:900;font-size:12.5px;
+    padding:5px 12px;border-radius:999px;margin:0 auto 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>مهندس الدراسات · أ. محمد جمال جاد</b><span>الدراسات الاجتماعية</span></div>
+    <a class="back" href="../">المنصة</a>
+  </header>
+
+  <div class="card">
+    <form id="form" novalidate>
+      <h1>احجز مكانك في حصة المراجعة النهائية</h1>
+      <p class="lead">اكتب بيانات الطالب وابعت الحجز — البيانات بتوصل لمستر جاد على طول.</p>
+      <div class="rule"></div>
+
+      <div class="field" id="f-name">
+        <label for="name">اسم الطالب</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="اسم الطالب زي ما هو في المدرسة" maxlength="60" required>
+        <div class="err" id="e-name">اكتب اسم الطالب كامل (٣ حروف على الأقل).</div>
+      </div>
+
+      <div class="field" id="f-grade">
+        <label for="grade">الصف</label>
+        <select id="grade" name="grade" required>
+          <option value="" selected disabled>اختار الصف</option>
+          <option>رابعة ابتدائي</option>
+          <option>خامسة ابتدائي</option>
+          <option>سادسة ابتدائي</option>
+          <option>أولى إعدادي</option>
+          <option>تانية إعدادي</option>
+          <option>ثالثة إعدادي</option>
+        </select>
+        <div class="err" id="e-grade">اختار الصف الأول.</div>
+      </div>
+
+      <div class="field" id="f-phone">
+        <label for="phone">رقم الهاتف</label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="20" required>
+        <div class="hint">رقم ولي الأمر — ١١ رقم يبدأ بـ 010 أو 011 أو 012 أو 015.</div>
+        <div class="err" id="e-phone">الرقم مش صح. اكتبه ١١ رقم زي 01012345678.</div>
+      </div>
+
+      <button class="send" id="send" type="submit">تأكيد الحجز</button>
+      <div class="foot">لو فيه أي مشكلة في الحجز، كلّم مستر جاد على واتساب <b class="phone">+٢٠ ١١ ٥٥٦٦ ١٢٦٤</b></div>
+    </form>
+
+    <div id="done">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2>تم تسجيل الحجز</h2>
+      <p>بيانات الحجز وصلت لمستر جاد.</p>
+      <div class="who" id="done-who"></div>
+      <p>خلّي رقمك معاك، ومستر جاد هيكلمك لتأكيد ميعاد الحصة.</p>
+      <a class="wa" id="done-wa" href="https://wa.me/201155661264" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.95-4.4-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.71-.17 1.39z"/></svg>
+        كلّم مستر جاد
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby-Y6yrVi4c7o41tQddJ8I6--3vXloqZwBiShszQtujQbB3-5J9fSF4jNipVudgUNTEmQ/exec';
+  var form = document.getElementById('form');
+  var done = document.getElementById('done');
+  var sendBtn = document.getElementById('send');
+  var fields = {
+    name: document.getElementById('f-name'),
+    grade: document.getElementById('f-grade'),
+    phone: document.getElementById('f-phone')
+  };
+  var inputs = {
+    name: document.getElementById('name'),
+    grade: document.getElementById('grade'),
+    phone: document.getElementById('phone')
+  };
+
+  // الصف من الرابط: booking/?grade=رابعة ابتدائي
+  try {
+    var q = new URLSearchParams(location.search).get('grade');
+    if (q) {
+      for (var i = 0; i < inputs.grade.options.length; i++) {
+        if (inputs.grade.options[i].value === q) { inputs.grade.value = q; break; }
+      }
+    }
+  } catch (e) {}
+
+  function digits(v) {
+    v = String(v || '').replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+    v = v.replace(/\D/g, '');
+    if (v.indexOf('20') === 0 && v.length === 13) v = '0' + v.slice(2);
+    if (v.indexOf('0020') === 0 && v.length === 15) v = '0' + v.slice(4);
+    return v;
+  }
+  function validPhone(v) { return /^01[0125][0-9]{8}$/.test(v); }
+
+  function mark(key, bad) {
+    fields[key].classList.toggle('bad', !!bad);
+  }
+  ['name', 'grade', 'phone'].forEach(function (k) {
+    inputs[k].addEventListener('input', function () { mark(k, false); });
+    inputs[k].addEventListener('change', function () { mark(k, false); });
+  });
+
+  var cbName = '__bookingCb';
+  function cleanup() {
+    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+    var old = document.getElementById('jsonp');
+    if (old) old.parentNode.removeChild(old);
+  }
+
+  function showDone(name, grade) {
+    form.style.display = 'none';
+    done.style.display = 'block';
+    document.getElementById('done-who').textContent = name + ' — ' + grade;
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+
+  function fail(msg) {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'تأكيد الحجز';
+    alert(msg || 'حصلت مشكلة في إرسال الحجز. جرّب تاني أو كلّم مستر جاد على واتساب.');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = (inputs.name.value || '').replace(/\s+/g, ' ').trim();
+    var grade = inputs.grade.value;
+    var phone = digits(inputs.phone.value);
+
+    var bad = false;
+    if (name.length < 3) { mark('name', true); bad = true; }
+    if (!grade) { mark('grade', true); bad = true; }
+    if (!validPhone(phone)) { mark('phone', true); bad = true; }
+    if (bad) return;
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'بنرسل الحجز…';
+
+    var payload = encodeURIComponent(JSON.stringify({ name: name, grade: grade, phone: phone, src: 'booking-page' }));
+    var timedOut = false;
+    var timer = setTimeout(function () { timedOut = true; fail('الإرسال واخد وقت. جرّب تاني.'); cleanup(); }, 20000);
+
+    window[cbName] = function (res) {
+      if (timedOut) return;
+      clearTimeout(timer);
+      cleanup();
+      if (res && res.ok) {
+        showDone(res.name || name, res.grade || grade);
+      } else {
+        fail('الحجز ما اترسلش. راجع البيانات وجرّب تاني.');
+      }
+    };
+
+    var s = document.createElement('script');
+    s.id = 'jsonp';
+    s.src = ENDPOINT + '?d=' + payload + '&callback=' + cbName + '&t=' + Date.now();
+    s.onerror = function () { if (!timedOut) { clearTimeout(timer); fail('مش قادر أوصل للسيرفر. جرّب تاني.'); cleanup(); } };
+    document.body.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>
