@@ -90,7 +90,7 @@
       + '<rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path>'
       + '<circle cx="12" cy="15.5" r="1.4" fill="#12364f" stroke="none"></circle></svg></div>'
       + '<h2>الألعاب مقفولة دلوقتي</h2>'
-      + '<p class="sub">جاي دور المراجعة النهائية</p>'
+      + '<p class="sub">دلوقتي دور المراجعة النهائية</p>'
       + '<p class="hint">فتح الألعاب بإذن مستر جاد بس. احجز مكانك في المراجعة النهائية من هنا على طول.</p>'
       + coversHtml()
       + '<div class="rule"></div>'
