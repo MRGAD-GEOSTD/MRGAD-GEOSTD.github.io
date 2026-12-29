@@ -103,6 +103,22 @@
         <div class="err" id="e-grade">اختار الصف الأول.</div>
       </div>
 
+      <div class="field" id="f-klass">
+        <label for="klass">الفصل</label>
+        <input id="klass" name="klass" type="text" placeholder="مثال: ٤/١ أو ٥/٢" maxlength="20" required>
+        <div class="err" id="e-klass">اكتب الفصل (مثال: ٤/١).</div>
+      </div>
+
+      <div class="field" id="f-session">
+        <label for="session">الحصة</label>
+        <select id="session" name="session" required>
+          <option value="" selected disabled>اختار الحصة</option>
+          <option>حصة أولى</option>
+          <option>حصة تانية</option>
+        </select>
+        <div class="err" id="e-session">اختار الحصة الأول.</div>
+      </div>
+
       <div class="field" id="f-phone">
         <label for="phone">رقم الهاتف</label>
         <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="20" required>
@@ -137,11 +153,15 @@
   var fields = {
     name: document.getElementById('f-name'),
     grade: document.getElementById('f-grade'),
+    klass: document.getElementById('f-klass'),
+    session: document.getElementById('f-session'),
     phone: document.getElementById('f-phone')
   };
   var inputs = {
     name: document.getElementById('name'),
     grade: document.getElementById('grade'),
+    klass: document.getElementById('klass'),
+    session: document.getElementById('session'),
     phone: document.getElementById('phone')
   };
 
@@ -167,7 +187,7 @@
   function mark(key, bad) {
     fields[key].classList.toggle('bad', !!bad);
   }
-  ['name', 'grade', 'phone'].forEach(function (k) {
+  ['name', 'grade', 'klass', 'session', 'phone'].forEach(function (k) {
     inputs[k].addEventListener('input', function () { mark(k, false); });
     inputs[k].addEventListener('change', function () { mark(k, false); });
   });
@@ -179,10 +199,10 @@
     if (old) old.parentNode.removeChild(old);
   }
 
-  function showDone(name, grade) {
+  function showDone(name, grade, klass, session) {
     form.style.display = 'none';
     done.style.display = 'block';
-    document.getElementById('done-who').textContent = name + ' — ' + grade;
+    document.getElementById('done-who').textContent = name + ' — ' + grade + ' — فصل ' + klass + ' — ' + session;
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
 
@@ -196,18 +216,22 @@
     ev.preventDefault();
     var name = (inputs.name.value || '').replace(/\s+/g, ' ').trim();
     var grade = inputs.grade.value;
+    var klass = (inputs.klass.value || '').replace(/\s+/g, ' ').trim();
+    var session = inputs.session.value;
     var phone = digits(inputs.phone.value);
 
     var bad = false;
     if (name.length < 3) { mark('name', true); bad = true; }
     if (!grade) { mark('grade', true); bad = true; }
+    if (klass.length < 1) { mark('klass', true); bad = true; }
+    if (!session) { mark('session', true); bad = true; }
     if (!validPhone(phone)) { mark('phone', true); bad = true; }
     if (bad) return;
 
     sendBtn.disabled = true;
     sendBtn.textContent = 'بنرسل الحجز…';
 
-    var payload = encodeURIComponent(JSON.stringify({ name: name, grade: grade, phone: phone, src: 'booking-page' }));
+    var payload = encodeURIComponent(JSON.stringify({ name: name, grade: grade, klass: klass, session: session, phone: phone, src: 'booking-page' }));
     var timedOut = false;
     var timer = setTimeout(function () { timedOut = true; fail('الإرسال واخد وقت. جرّب تاني.'); cleanup(); }, 20000);
 
@@ -216,7 +240,7 @@
       clearTimeout(timer);
       cleanup();
       if (res && res.ok) {
-        showDone(res.name || name, res.grade || grade);
+        showDone(res.name || name, res.grade || grade, res.klass || klass, res.session || session);
       } else {
         fail('الحجز ما اترسلش. راجع البيانات وجرّب تاني.');
       }
