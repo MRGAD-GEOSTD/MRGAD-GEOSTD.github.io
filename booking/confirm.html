@@ -65,7 +65,7 @@
   .who small{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-top:4px}
   .pay-btn{width:100%;padding:16px 20px;font-size:16.5px;font-weight:900;margin-top:4px}
   .pay-note{font-size:13px;color:var(--ink-soft);margin:12px 0 0}
-  .price-line{font-size:14px;color:var(--gold-2);font-weight:800;margin:10px 0 0}
+  .price-line{font-size:15.5px;color:#fff;font-weight:800;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.34);border-radius:12px;padding:10px 14px;margin:16px 0 12px}
   .back-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 20px;border-radius:999px;border:1px solid rgba(245,197,66,.34);color:var(--ink-soft);font-weight:700;font-size:14px}
   .back-link:hover{border-color:var(--gold);color:#fff}
 </style>
@@ -101,9 +101,9 @@
 
       <div class="who" id="who">—</div>
 
+      <p class="price-line" id="price-line">تكلفة المراجعة: ١٢٠ جنيه</p>
       <a class="btn btn-gold pay-btn" id="pay" href="https://wa.me/201155661264" target="_blank" rel="noopener">حوّل تكلفة المراجعة على واتساب</a>
       <p class="pay-note">المكان بيتأكد بعد التحويل.</p>
-      <p class="price-line" id="price-line" hidden></p>
 
       <a class="back-link" href="../">الرجوع للمنصة</a>
     </div>
@@ -129,7 +129,7 @@
 (function () {
   var WA = '201155661264';
   // التكلفة: اكتب المبلغ هنا بس (مثال: '150 جنيه') وهو هيظهر في سطر لوحده. سيبها فاضية = مفيش سطر سعر.
-  var PRICE = '';
+  var PRICE = '١٢٠ جنيه';
   var q = new URLSearchParams(location.search);
   var name = (q.get('name') || '').trim();
   var grade = (q.get('grade') || '').trim();
@@ -145,14 +145,12 @@
     who.appendChild(sm);
   }
 
-  var msg = 'حجزت المراجعة النهائية — اسم الطالب: ' + (name || '') + ' — الصف: ' + (grade || '') + ' — عايز أحوّل تكلفة المراجعة';
+  var msg = 'حجزت المراجعة النهائية — اسم الطالب: ' + (name || '') + ' — الصف: ' + (grade || '') + ' — تكلفة المراجعة: ' + PRICE + ' — عايز أحوّل التكلفة';
   document.getElementById('pay').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
 
-  if (PRICE) {
-    var pl = document.getElementById('price-line');
-    pl.textContent = 'تكلفة المراجعة: ' + PRICE;
-    pl.hidden = false;
-  }
+  var pl = document.getElementById('price-line');
+  if (PRICE) { pl.textContent = 'تكلفة المراجعة: ' + PRICE; }
+  else { pl.hidden = true; }
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
