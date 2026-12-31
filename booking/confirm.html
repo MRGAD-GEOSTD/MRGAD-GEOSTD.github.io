@@ -56,6 +56,17 @@
     .nav{display:none}
     .book-card{border-radius:18px}
   }
+
+  .group-join{margin-top:18px;padding:16px 14px;border-radius:16px;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.45);text-align:center}
+  .group-join-title{margin:0 0 10px;font-family:"Cairo","Tajawal",sans-serif;font-weight:800;font-size:15px;color:#E9CE86}
+  .group-join-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:999px;background:linear-gradient(135deg,#25D366,#128C4A);color:#062b16;font-weight:900;font-size:16px;border:0}
+  .group-join-note{margin:10px 0 0;font-size:12.5px;color:#C6D4E8;line-height:1.85}
+  .pay-status{margin-top:16px;padding:14px 13px;border-radius:16px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.38);text-align:center}
+  .pay-status.ok{background:rgba(37,211,102,.10);border-color:rgba(37,211,102,.45)}
+  .pay-status-line{margin:0;font-weight:800;font-size:14.5px;color:#E9CE86}
+  .pay-status.ok .pay-status-line{color:#7EE2A8}
+  .pay-status-sub{margin:8px 0 0;font-size:12.5px;color:#C6D4E8;line-height:1.85}
+  .pay-status-btn{margin-top:12px;padding:10px 18px;border-radius:999px;background:transparent;border:1px solid rgba(212,175,55,.6);color:#E9CE86;font-family:inherit;font-weight:800;font-size:13.5px}
 </style>
 <style>
   .confirm-card{max-width:560px;margin:22px auto 0;text-align:center}
@@ -214,13 +225,19 @@ body{
       </div>
 
       <a class="btn btn-gold pay-btn" id="pay" href="https://wa.me/201155661264" target="_blank" rel="noopener">ابعت صورة التحويل</a>
-      <p class="pay-note">ابعت صورة التحويل على واتساب مع اسم الطالب والصف.</p>
+      <p class="pay-note">بعد التحويل، ابعت صورة التحويل على واتساب مع اسم الطالب والصف. المستر بيأكد الدفع بنفسه، وأول ما يتأكد لينك جروب صفك هيظهر هنا تحت.</p>
 
-      <a class="btn group-btn" id="group" href="#" target="_blank" rel="noopener" hidden>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.7 2.6.3 1.3 1.3 2.7 2.4 3.6 1.6 1.3 3.2 1.8 4.2 1.8.7 0 1.3-.3 1.8-.9.2-.3.4-.8.4-1.1 0-.2 0-.3-.2-.4Z"/></svg>
-        ادخل جروب صفك على واتساب
-      </a>
-      <a class="back-link" href="https://mrgad-geostd.github.io/#groups">روح لصفحة جروب صفك</a>
+      <div class="pay-status" id="pay-status" hidden>
+        <p class="pay-status-line" id="pay-status-line">لسه مستنيين تأكيد الدفع من المستر.</p>
+        <p class="pay-status-sub" id="pay-status-sub">لينك جروب صفك هيظهر هنا أول ما الدفع يتأكد.</p>
+        <button class="pay-status-btn" id="pay-status-btn" type="button">تحقّق من حالة الدفع</button>
+      </div>
+
+      <div class="group-join" id="group-join" hidden>
+        <p class="group-join-title" id="group-join-title">جروب صفك على واتساب</p>
+        <a class="btn group-join-btn" id="group-join-btn" href="#" target="_blank" rel="noopener">جروب الصف</a>
+        <p class="group-join-note">الدفع اتأكد — ادخل جروب صفك عشان يوصلك كل تفاصيل الحصة.</p>
+      </div>
     </div>
   </div>
 </main>
@@ -252,6 +269,8 @@ body{
   };
   // التكلفة: اكتب المبلغ هنا بس (مثال: '150 جنيه') وهو هيظهر في سطر لوحده. سيبها فاضية = مفيش سطر سعر.
   var PRICE = '١٢٠ جنيه';
+  // نقطة التحقق من حالة الدفع (نفس سكريبت الحجز) — بترجّع JSONP
+  var STATUS_API = 'https://script.google.com/macros/s/AKfycby-Y6yrVi4c7o41tQddJ8I6--3vXloqZwBiShszQtujQbB3-5J9fSF4jNipVudgUNTEmQ/exec';
   var q = new URLSearchParams(location.search);
   var name = (q.get('name') || '').trim();
   var grade = (q.get('grade') || '').trim();
@@ -270,14 +289,99 @@ body{
   var msg = 'أنا ' + (name || '') + ' في ' + (grade || '') + ' — حوّلت تكلفة المراجعة ' + PRICE + ' فودافون كاش';
   document.getElementById('pay').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
 
-  var gbtn = document.getElementById('group');
-  var glink = (GROUP_LINKS[grade] || '').trim();
-  if (glink) {
-    gbtn.href = glink;
-    gbtn.hidden = false;
-    gbtn.classList.add('on');
-  } else {
-    gbtn.hidden = true;
+  var GRADE_LINKS = {
+    'رابعة ابتدائي': 'https://chat.whatsapp.com/DOAQdCEzaKxKvpruJNrDSY?s=cl&p=a&iam=2',
+    'خامسة ابتدائي': 'https://chat.whatsapp.com/HcdT8MYr60tECgmUo2uYtn?s=cl&p=a&iam=2',
+    'سادسة ابتدائي': 'https://chat.whatsapp.com/JGvX9dj3cYfHsJ3gOZ6rLC?s=cl&p=a&iam=2'
+  };
+  var GRADE_NAME = {
+    'رابعة ابتدائي': 'جروب الصف الرابع الابتدائي',
+    'خامسة ابتدائي': 'جروب الصف الخامس الابتدائي',
+    'سادسة ابتدائي': 'جروب الصف السادس الابتدائي'
+  };
+  var gj = document.getElementById('group-join');
+  var gjBtn = document.getElementById('group-join-btn');
+  var gjTitle = document.getElementById('group-join-title');
+  var glink = GRADE_LINKS[grade] || '';
+  var psBox = document.getElementById('pay-status');
+  var psLine = document.getElementById('pay-status-line');
+  var psSub = document.getElementById('pay-status-sub');
+  var psBtn = document.getElementById('pay-status-btn');
+
+  function showGroup() {
+    if (!gj || !gjBtn || !glink) return;
+    gjBtn.href = glink;
+    gjBtn.textContent = GRADE_NAME[grade] || 'جروب صفك';
+    gjTitle.textContent = 'جروب صفك على واتساب';
+    gj.hidden = false;
+  }
+
+  function setState(state) {
+    if (!psBox) return;
+    psBox.hidden = false;
+    psBox.classList.toggle('ok', state === 'confirmed');
+    if (state === 'confirmed') {
+      psLine.textContent = 'تم تأكيد الدفع';
+      psSub.textContent = 'جروب صفك ظاهر تحت — ادخل عشان يوصلك كل تفاصيل الحصة.';
+      if (psBtn) psBtn.hidden = true;
+      showGroup();
+    } else if (state === 'pending') {
+      psLine.textContent = 'لسه مستنيين تأكيد الدفع من المستر.';
+      psSub.textContent = 'بعد ما تبعت صورة التحويل على واتساب، المستر بيأكد الدفع في الشيت، واللينك بيظهر هنا لوحده.';
+      if (psBtn) { psBtn.hidden = false; psBtn.textContent = 'تحقّق من حالة الدفع'; }
+    } else if (state === 'notfound') {
+      psLine.textContent = 'لسه مستنيين تأكيد الدفع من المستر.';
+      psSub.textContent = 'لسه مفيش حجز مؤكد بالاسم ده. اتأكد إن الاسم زي ما كتبته في الحجز، أو ابعت للمستر على واتساب.';
+      if (psBtn) { psBtn.hidden = false; psBtn.textContent = 'تحقّق تاني'; }
+    } else {
+      psLine.textContent = 'مش قادرين نتأكد من حالة الدفع دلوقتي.';
+      psSub.textContent = 'جرّب تاني بعد شوية، أو ابعت للمستر على واتساب وهو هيأكدلك.';
+      if (psBtn) { psBtn.hidden = false; psBtn.textContent = 'جرّب تاني'; }
+    }
+  }
+
+  if (psBox && glink) {
+    if (!name || !grade) {
+      psBox.hidden = true;
+    } else {
+      setState('pending');
+      var checks = 0, MAXCHECKS = 20, settled = false, inflight = false;
+      var checkStatus = function () {
+        if (settled || inflight) return;
+        inflight = true;
+        checks++;
+        var cb = 'mrGadStatus_' + Math.random().toString(36).slice(2);
+        var scriptEl = document.createElement('script');
+        var to = setTimeout(function () { finish({ ok: false }); }, 12000);
+        function finish(r) {
+          if (!inflight) return;
+          clearTimeout(to);
+          inflight = false;
+          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+          if (scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+          if (r && r.ok && r.confirmed) { settled = true; setState('confirmed'); }
+          else if (r && r.ok) { setState(r.found ? 'pending' : 'notfound'); }
+          else { setState('error'); }
+        }
+        window[cb] = finish;
+        scriptEl.src = STATUS_API + '?type=status&callback=' + cb +
+          '&name=' + encodeURIComponent(name) + '&grade=' + encodeURIComponent(grade) +
+          '&_=' + Date.now();
+        scriptEl.onerror = function () { finish({ ok: false }); };
+        document.body.appendChild(scriptEl);
+      };
+      checkStatus();
+      if (psBtn) psBtn.addEventListener('click', function () { checks = 0; checkStatus(); });
+      var ticker = setInterval(function () {
+        if (settled || checks >= MAXCHECKS || document.hidden) return;
+        checkStatus();
+      }, 45000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && !settled) { checks = 0; checkStatus(); }
+      });
+    }
+  } else if (psBox && !glink) {
+    psBox.hidden = true;
   }
 
   var pl = document.getElementById('price-line');
