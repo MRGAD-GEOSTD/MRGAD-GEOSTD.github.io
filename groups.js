@@ -7,7 +7,7 @@
 
   var LINKS = {
     'رابعة ابتدائي': 'https://chat.whatsapp.com/DOAQdCEzaKxKvpruJNrDSY?s=cl&p=a&iam=2',
-    'خامسة ابتدائي': '',
+    'خامسة ابتدائي': 'https://chat.whatsapp.com/HcdT8MYr60tECgmUo2uYtn?s=cl&p=a&iam=2',
     'سادسة ابتدائي': ''
   };
   var GRADES = ['رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي'];
@@ -28,6 +28,7 @@
     'mrGadGeniusPrep2_v1': 'تانية إعدادي'
   };
 
+  var GRADE_KEY = { 'رابعة ابتدائي': 'g4', 'خامسة ابتدائي': 'g5', 'سادسة ابتدائي': 'g6' };
   function groupName(grade) { return GROUP_NAME[grade] || ('جروب ' + grade); }
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
@@ -79,6 +80,31 @@
     p.appendChild(document.createTextNode(' — ' + student.grade));
     return p;
   }
+  function sampleBlock(grade) {
+    var key = GRADE_KEY[grade];
+    if (!key) return null;
+    var wrap = node('div', 'group-sample');
+    wrap.appendChild(node('h3', 'group-sample-title', 'عيّنة من ملزمة ' + grade));
+    var thumbs = node('div', 'sample-thumbs');
+    [['cover', 'الغلاف'], ['page1', 'أول صفحة']].forEach(function (pair) {
+      var src = 'assets/samples/' + key + '-' + pair[0] + '.webp';
+      var a = node('a', 'sample-thumb');
+      a.href = src;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.setAttribute('aria-label', grade + ' — ' + pair[1]);
+      var img = node('img');
+      img.src = src;
+      img.alt = grade + ' — ' + pair[1];
+      img.loading = 'lazy';
+      a.appendChild(img);
+      a.appendChild(node('span', null, pair[1]));
+      thumbs.appendChild(a);
+    });
+    wrap.appendChild(thumbs);
+    return wrap;
+  }
+
   function changeBtn() {
     var b = node('button', 'group-change', 'مش صفك؟ غيّر الاسم والصف');
     b.type = 'button';
@@ -165,6 +191,8 @@
     card.appendChild(book);
     card.appendChild(changeBtn());
     box.appendChild(card);
+    var smp = sampleBlock(student.grade);
+    if (smp) box.appendChild(smp);
   }
 
   function renderReady(student) {
@@ -180,6 +208,8 @@
     card.appendChild(a);
     card.appendChild(changeBtn());
     box.appendChild(card);
+    var smp = sampleBlock(student.grade);
+    if (smp) box.appendChild(smp);
   }
 
   function renderSoon(student) {
@@ -195,6 +225,8 @@
     card.appendChild(a);
     card.appendChild(changeBtn());
     box.appendChild(card);
+    var smp = sampleBlock(student.grade);
+    if (smp) box.appendChild(smp);
   }
 
   var polling = null;

@@ -566,3 +566,20 @@ section[id],#top{scroll-margin-top:82px}
   position:absolute;top:10px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;
   border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:26px;line-height:1;
 }
+
+/* ---------- خطوات جروب صفك ---------- */
+.group-steps{list-style:none;counter-reset:gs;margin:0 0 8px;padding:0;display:grid;gap:10px;max-width:760px}
+.group-steps li{counter-increment:gs;position:relative;padding:12px 56px 12px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-1);font-size:15.5px;color:var(--ink-soft)}
+.group-steps li b{color:var(--ink)}
+.group-steps li:before{
+  content:counter(gs);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold));
+  color:#3a2c05;font-family:"Noto Kufi Arabic",sans-serif;font-weight:700;font-size:13px;
+  display:grid;place-items:center;
+}
+.group-steps-note{color:var(--muted);font-size:14px;margin:0 0 20px;max-width:60ch}
+
+/* ---------- عيّنة ملزمة صف الطالب ---------- */
+.group-sample{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-1);max-width:760px}
+.group-sample-title{font-size:16px;margin:0 0 12px;color:var(--ink)}
+.group-sample .sample-thumb{display:block}
