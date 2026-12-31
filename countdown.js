@@ -96,7 +96,8 @@
       } else {
         var act = host.querySelector('.intro-actions');
         var node = el(cardHtml());
-        if (act) host.insertBefore(node, act); else host.appendChild(node);
+        if (act && act.parentNode) act.parentNode.insertBefore(node, act);
+        else host.appendChild(node);
       }
     }
     /* شاشة الإغلاق الحالية (lock.js) بتظهر بعد ما lock.json يرد — بنستناها ونحط الشريط جواها */
