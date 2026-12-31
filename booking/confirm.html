@@ -221,6 +221,11 @@
     } else { window.prompt('انسخ الرقم:', wallet); }
   });
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* بيعلّم إن الطالب عدّى خطوة التحويل — قسم «جروب صفك» في المنصة بيقرا العلامة دي */
+  try {
+    if (grade) localStorage.setItem('mrGadTransfer_v1', JSON.stringify({ grade: grade, name: name, at: Date.now() }));
+  } catch (e) {}
 })();
 </script>
 </body>
