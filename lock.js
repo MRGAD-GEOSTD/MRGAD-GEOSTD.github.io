@@ -48,6 +48,7 @@
   #games-lock .ph b{direction:ltr;unicode-bidi:bidi-override;display:inline-block}
   `;
 
+  var _blockers = null;
   var WA_ICON_G = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.95-4.4-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.71-.17 1.39z"/></svg>';
 
   function grade() {
@@ -130,11 +131,13 @@
       return false;
     };
     var block = function (e) { if (!inside(e)) { e.preventDefault(); e.stopPropagation(); } };
+    var keyBlock = function (e) {
+      if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); }
+    };
     document.addEventListener('touchmove', block, { passive: false });
     document.addEventListener('click', block, true);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); e.stopPropagation(); }
-    }, true);
+    document.addEventListener('keydown', keyBlock, true);
+    _blockers = { block: block, keyBlock: keyBlock };
   }
 
   function hide() {
@@ -142,6 +145,13 @@
     if (el) el.parentNode.removeChild(el);
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
+    /* مهم: نشيل مستمعات المنع وإلا الألعاب بتفضل مش بتستجيب للكليك حتى بعد الفتح */
+    if (_blockers) {
+      document.removeEventListener('touchmove', _blockers.block, { passive: false });
+      document.removeEventListener('click', _blockers.block, true);
+      document.removeEventListener('keydown', _blockers.keyBlock, true);
+      _blockers = null;
+    }
   }
 
   function start() { show(); }
