@@ -192,7 +192,7 @@
     if (g.grade) body.appendChild(el('span', 'game-grade', esc(g.grade)));
     if (g.title) body.appendChild(el('h3', null, esc(g.title)));
     if (g.note) body.appendChild(el('p', 'note', esc(g.note)));
-    body.appendChild(el('span', 'game-play', 'انتظروا ألعاب الترم الثاني'));
+    body.appendChild(el('span', 'game-play', 'العب'));
 
     card.appendChild(media);
     card.appendChild(body);
