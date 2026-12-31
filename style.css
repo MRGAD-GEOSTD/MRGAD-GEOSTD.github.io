@@ -930,3 +930,59 @@ html,body{max-width:100%;overflow-x:clip}
 .group-sample{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-1);max-width:760px}
 .group-sample-title{font-size:16px;margin:0 0 12px;color:var(--ink)}
 .group-sample .sample-thumb{display:block}
+
+/* ================== تحسين كروت الألعاب + كروت عيّنة الملزمة (٣١/١٢) ================== */
+/* كروت الألعاب */
+.games-grid{gap:16px!important}
+.game-card{
+  border-radius:18px!important;overflow:hidden!important;
+  background:linear-gradient(180deg,#0E2340 0%,#081527 100%)!important;
+  border:1px solid rgba(212,175,55,.30)!important;
+  box-shadow:0 14px 34px -22px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.02) inset!important;
+}
+.game-card:hover{transform:translateY(-5px)!important;border-color:rgba(245,197,66,.62)!important;
+  box-shadow:0 26px 50px -26px rgba(0,0,0,1),0 0 26px -16px rgba(245,197,66,.85)!important}
+.game-media img{aspect-ratio:3/4!important;object-fit:cover!important;object-position:center top!important;display:block!important}
+.game-media::after{content:"";position:absolute;inset-inline:0;bottom:0;height:38%;
+  background:linear-gradient(180deg,rgba(8,21,39,0),rgba(8,21,39,.82))!important;pointer-events:none}
+.game-body{padding:12px 12px 14px!important;gap:7px!important}
+.game-grade{
+  align-self:flex-start!important;margin:0 0 2px!important;
+  font-size:11.5px!important;font-weight:900!important;letter-spacing:0!important;
+  color:#081527!important;background:linear-gradient(180deg,#FFE9A8,#F5C542)!important;
+  border-radius:999px!important;padding:4px 11px!important;line-height:1.35!important;
+}
+.game-body h3{font-size:15px!important;font-weight:900!important;color:#F7F3E8!important;line-height:1.4!important;margin:0!important}
+.game-body .note{font-size:11.8px!important;color:#9DB0C9!important;line-height:1.65!important;margin:0!important;
+  display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.game-play{
+  margin-top:10px!important;padding:9px 12px!important;width:100%!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+  background:linear-gradient(160deg,#FFE9A8,#F5C542 60%,#E8B931)!important;color:#081527!important;
+  font-size:13.5px!important;font-weight:900!important;border-radius:999px!important;
+  box-shadow:0 10px 22px -14px rgba(245,197,66,.95)!important;
+}
+.game-play .arrow{display:none!important}
+
+/* كروت عيّنة الملزمة */
+.samples-book-grid{gap:16px!important}
+.sample-card{
+  background:linear-gradient(180deg,#0E2340 0%,#081527 100%)!important;
+  border:1px solid rgba(212,175,55,.30)!important;border-radius:18px!important;padding:14px!important;
+  box-shadow:0 14px 34px -22px rgba(0,0,0,.95)!important;
+}
+.sample-card:hover{border-color:rgba(245,197,66,.62)!important;transform:translateY(-4px)!important}
+.sample-card h3{
+  color:#F5C542!important;font-size:16px!important;font-weight:900!important;
+  margin:0 0 12px!important;text-align:center!important;line-height:1.4!important;
+}
+.sample-thumbs{gap:9px!important}
+.sample-thumb{
+  border-radius:12px!important;border:1px solid rgba(212,175,55,.24)!important;
+  background:#0B1F3A!important;overflow:hidden!important;
+}
+.sample-thumb img{aspect-ratio:1000/1414!important;object-fit:cover!important;object-position:top center!important;display:block!important;width:100%!important}
+.sample-thumb span{
+  background:rgba(8,21,39,.88)!important;color:#E9CE86!important;
+  font-size:11.5px!important;font-weight:800!important;padding:6px 6px!important;letter-spacing:0!important;
+}
