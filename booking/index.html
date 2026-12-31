@@ -38,6 +38,9 @@
   .err{display:none;font-size:12.5px;color:#F2785C;margin-top:6px;font-weight:600}
   .field.bad .err{display:block}
   .book-send{width:100%;margin-top:8px;padding:15px 20px;font-size:16px;font-weight:900}
+  .book-msg{margin:14px 0 0;padding:14px 16px;border-radius:14px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.55);color:#F7F3E8;font-size:14.5px;line-height:1.9}
+  .book-msg b{color:#FFE9A8;font-size:16px;display:block;margin-bottom:4px}
+  .book-msg a{color:#7EE2A8;font-weight:800;text-decoration:none}
   .book-foot{font-size:12.5px;color:var(--muted);text-align:center;margin:14px 0 0;line-height:1.9}
   .book-foot a{color:var(--gold-2);font-weight:700}
   #done{display:none;text-align:center;padding:6px 0 2px}
@@ -300,6 +303,37 @@ body{
     alert(msg || 'حصلت مشكلة في إرسال الحجز. جرّب تاني أو كلّم مستر جاد على واتساب.');
   }
 
+  function showDuplicate(res) {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'تأكيد الحجز';
+    var box = document.getElementById('book-msg');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'book-msg';
+      box.className = 'book-msg';
+      var card = document.querySelector('.book-card') || form.parentNode;
+      card.insertBefore(box, card.firstChild ? card.firstChild : null);
+      if (!card.contains(box)) card.appendChild(box);
+    }
+    box.textContent = '';
+    var t = document.createElement('b');
+    t.textContent = 'انت مسجل بالفعل';
+    box.appendChild(t);
+    var p1 = document.createElement('div');
+    p1.textContent = 'الرقم ده متسجل عندنا قبل كده' + (res.name ? (' باسم ' + res.name) : '') + (res.grade ? (' — ' + res.grade) : '') + '. مش محتاج تسجل تاني.';
+    box.appendChild(p1);
+    var p2 = document.createElement('div');
+    var a = document.createElement('a');
+    a.href = 'https://wa.me/201155661264';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'لو عايز تعدّل حجزك كلّم مستر جاد على واتساب';
+    p2.appendChild(a);
+    box.appendChild(p2);
+    box.hidden = false;
+    try { box.scrollIntoView({ block: 'center' }); } catch (e) {}
+  }
+
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var name = (inputs.name.value || '').replace(/\s+/g, ' ').trim();
@@ -327,6 +361,8 @@ body{
       cleanup();
       if (res && res.ok) {
         showDone(res.name || name, res.grade || grade, res.klass || klass);
+      } else if (res && res.error === 'duplicate') {
+        showDuplicate(res);
       } else {
         fail('الحجز ما اترسلش. راجع البيانات وجرّب تاني.');
       }
