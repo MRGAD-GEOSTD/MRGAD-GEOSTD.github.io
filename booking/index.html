@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>حجز حصة المراجعة النهائية — مستر جاد</title>
-<meta name="description" content="سجّل بيانات الطالب لحجز مكان في حصة المراجعة النهائية مع مستر جاد — الدراسات الاجتماعية.">
+<title>حجز المراجعة النهائية — مستر جاد</title>
+<meta name="description" content="سجّل بيانات الطالب لحجز مكان في المراجعة النهائية مع مستر جاد — الدراسات الاجتماعية.">
 <meta name="theme-color" content="#0B2545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +79,7 @@
 
   <div class="card">
     <form id="form" novalidate>
-      <h1>احجز مكانك في حصة المراجعة النهائية</h1>
+      <h1>احجز مكانك في المراجعة النهائية</h1>
       <p class="lead">اكتب بيانات الطالب وابعت الحجز — البيانات بتوصل لمستر جاد على طول.</p>
       <div class="rule"></div>
 
@@ -106,16 +106,6 @@
         <div class="err" id="e-klass">اكتب الفصل (مثال: ٤/١).</div>
       </div>
 
-      <div class="field" id="f-session">
-        <label for="session">الحصة</label>
-        <select id="session" name="session" required>
-          <option value="" selected disabled>اختار الحصة</option>
-          <option>حصة أولى</option>
-          <option>حصة تانية</option>
-        </select>
-        <div class="err" id="e-session">اختار الحصة الأول.</div>
-      </div>
-
       <div class="field" id="f-phone">
         <label for="phone">رقم الهاتف</label>
         <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="20" required>
@@ -132,7 +122,7 @@
       <h2>تم تسجيل الحجز</h2>
       <p>بيانات الحجز وصلت لمستر جاد.</p>
       <div class="who" id="done-who"></div>
-      <p>خلّي رقمك معاك، ومستر جاد هيكلمك لتأكيد ميعاد الحصة.</p>
+      <p>خلّي رقمك معاك، ومستر جاد هيكلمك لتأكيد الميعاد.</p>
       <a class="wa" id="done-wa" href="https://wa.me/201155661264" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.95-4.4-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.93-1.14.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.71-.17 1.39z"/></svg>
         كلّم مستر جاد
@@ -151,14 +141,12 @@
     name: document.getElementById('f-name'),
     grade: document.getElementById('f-grade'),
     klass: document.getElementById('f-klass'),
-    session: document.getElementById('f-session'),
     phone: document.getElementById('f-phone')
   };
   var inputs = {
     name: document.getElementById('name'),
     grade: document.getElementById('grade'),
     klass: document.getElementById('klass'),
-    session: document.getElementById('session'),
     phone: document.getElementById('phone')
   };
 
@@ -184,7 +172,7 @@
   function mark(key, bad) {
     fields[key].classList.toggle('bad', !!bad);
   }
-  ['name', 'grade', 'klass', 'session', 'phone'].forEach(function (k) {
+  ['name', 'grade', 'klass', 'phone'].forEach(function (k) {
     inputs[k].addEventListener('input', function () { mark(k, false); });
     inputs[k].addEventListener('change', function () { mark(k, false); });
   });
@@ -196,10 +184,10 @@
     if (old) old.parentNode.removeChild(old);
   }
 
-  function showDone(name, grade, klass, session) {
+  function showDone(name, grade, klass) {
     form.style.display = 'none';
     done.style.display = 'block';
-    document.getElementById('done-who').textContent = name + ' — ' + grade + ' — فصل ' + klass + ' — ' + session;
+    document.getElementById('done-who').textContent = name + ' — ' + grade + ' — فصل ' + klass;
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
 
@@ -214,21 +202,19 @@
     var name = (inputs.name.value || '').replace(/\s+/g, ' ').trim();
     var grade = inputs.grade.value;
     var klass = (inputs.klass.value || '').replace(/\s+/g, ' ').trim();
-    var session = inputs.session.value;
     var phone = digits(inputs.phone.value);
 
     var bad = false;
     if (name.length < 3) { mark('name', true); bad = true; }
     if (!grade) { mark('grade', true); bad = true; }
     if (klass.length < 1) { mark('klass', true); bad = true; }
-    if (!session) { mark('session', true); bad = true; }
     if (!validPhone(phone)) { mark('phone', true); bad = true; }
     if (bad) return;
 
     sendBtn.disabled = true;
     sendBtn.textContent = 'بنرسل الحجز…';
 
-    var payload = encodeURIComponent(JSON.stringify({ name: name, grade: grade, klass: klass, session: session, phone: phone, src: 'booking-page' }));
+    var payload = encodeURIComponent(JSON.stringify({ name: name, grade: grade, klass: klass, phone: phone, src: 'booking-page' }));
     var timedOut = false;
     var timer = setTimeout(function () { timedOut = true; fail('الإرسال واخد وقت. جرّب تاني.'); cleanup(); }, 20000);
 
@@ -237,7 +223,7 @@
       clearTimeout(timer);
       cleanup();
       if (res && res.ok) {
-        showDone(res.name || name, res.grade || grade, res.klass || klass, res.session || session);
+        showDone(res.name || name, res.grade || grade, res.klass || klass);
       } else {
         fail('الحجز ما اترسلش. راجع البيانات وجرّب تاني.');
       }
