@@ -63,6 +63,22 @@
   .confirm-sub{color:var(--muted);font-size:13.5px;margin:0}
   .who{background:rgba(10,16,40,.62);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0;font-weight:800;color:#fff;font-size:17px}
   .who small{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-top:4px}
+  .book-desc{background:rgba(10,16,40,.58);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px;color:var(--ink-soft);font-size:14px;line-height:1.95;text-align:right}
+  .book-desc p{margin:0 0 10px}
+  .book-desc p:last-child{margin:0}
+  .mock-wrap{margin:0 0 14px;text-align:right}
+  .mock-cap{font-size:11.5px;color:var(--muted);margin:0 0 6px;text-align:center}
+  .mock{background:linear-gradient(160deg,rgba(30,39,78,.9),rgba(13,18,43,.95));border:1px solid rgba(245,197,66,.34);border-radius:16px;padding:14px 16px}
+  .mock-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(245,197,66,.18);font-size:14px}
+  .mock-row:last-child{border-bottom:0}
+  .mock-row .k{color:var(--muted);font-weight:600}
+  .mock-row .v{color:#fff;font-weight:800}
+  .mock-amt{font-size:20px;color:var(--gold-2)}
+  .wallet{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;background:rgba(10,16,40,.62);border:1px solid rgba(245,197,66,.3);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+  .wallet-label{font-size:13px;color:var(--muted);font-weight:700}
+  .wallet-num{font-size:19px;font-weight:900;color:#fff;direction:ltr;letter-spacing:.5px}
+  .wallet-copy{font-family:inherit;font-size:12.5px;font-weight:800;color:var(--gold-2);background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.42);border-radius:999px;padding:7px 14px;cursor:pointer}
+  .wallet-copy:active{transform:scale(.97)}
   .pay-btn{width:100%;padding:16px 20px;font-size:16.5px;font-weight:900;margin-top:4px}
   .pay-note{font-size:13px;color:var(--ink-soft);margin:12px 0 0}
   .price-line{font-size:15.5px;color:#fff;font-weight:800;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.34);border-radius:12px;padding:10px 14px;margin:16px 0 12px}
@@ -101,8 +117,29 @@
 
       <div class="who" id="who">—</div>
 
+      <div class="book-desc">
+        <p>حصتين (مراجعة و حل اهم الاسئلة المكررة بالتقييمات والنماذج الاسترشادية )</p>
+        <p>يحصل الطالب علي ملزمة نماذج لن يخرج عنها الامتحان و بوستر ملخص للمنهج.</p>
+      </div>
+
       <p class="price-line" id="price-line">تكلفة المراجعة: ١٢٠ جنيه</p>
-      <a class="btn btn-gold pay-btn" id="pay" href="https://wa.me/201155661264" target="_blank" rel="noopener">حوّل تكلفة المراجعة على واتساب</a>
+
+      <div class="mock-wrap">
+        <p class="mock-cap">دي صورة توضيحية لشكل التحويل</p>
+        <div class="mock">
+          <div class="mock-row"><span class="k">المبلغ</span><span class="v mock-amt">١٢٠ جنيه</span></div>
+          <div class="mock-row"><span class="k">إلى</span><span class="v">محفظة فودافون كاش — <span dir="ltr">01098385199</span></span></div>
+          <div class="mock-row"><span class="k">الاسم</span><span class="v">محمد جمال</span></div>
+        </div>
+      </div>
+
+      <div class="wallet">
+        <span class="wallet-label">فودافون كاش</span>
+        <span class="wallet-num" id="wallet-num">01098385199</span>
+        <button class="wallet-copy" id="copy-btn" type="button">انسخ الرقم</button>
+      </div>
+
+      <a class="btn btn-gold pay-btn" id="pay" href="https://wa.me/201155661264" target="_blank" rel="noopener">حوّل على واتساب</a>
       <p class="pay-note">المكان بيتأكد بعد التحويل.</p>
 
       <a class="back-link" href="../">الرجوع للمنصة</a>
@@ -145,12 +182,20 @@
     who.appendChild(sm);
   }
 
-  var msg = 'حجزت المراجعة النهائية — اسم الطالب: ' + (name || '') + ' — الصف: ' + (grade || '') + ' — تكلفة المراجعة: ' + PRICE + ' — عايز أحوّل التكلفة';
+  var msg = 'حجزت المراجعة النهائية — اسم الطالب: ' + (name || '') + ' — الصف: ' + (grade || '') + ' — حوّلت تكلفة المراجعة ' + PRICE + ' فودافون كاش';
   document.getElementById('pay').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
 
   var pl = document.getElementById('price-line');
   if (PRICE) { pl.textContent = 'تكلفة المراجعة: ' + PRICE; }
   else { pl.hidden = true; }
+  var copyBtn = document.getElementById('copy-btn');
+  var wallet = document.getElementById('wallet-num').textContent.trim();
+  copyBtn.addEventListener('click', function () {
+    var done = function () { copyBtn.textContent = 'تم النسخ'; setTimeout(function(){ copyBtn.textContent = 'انسخ الرقم'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(wallet).then(done, function(){ window.prompt('انسخ الرقم:', wallet); });
+    } else { window.prompt('انسخ الرقم:', wallet); }
+  });
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
