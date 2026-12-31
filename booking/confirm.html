@@ -57,10 +57,14 @@
     .book-card{border-radius:18px}
   }
 
-  .group-join{margin-top:18px;padding:16px 14px;border-radius:16px;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.45);text-align:center}
-  .group-join-title{margin:0 0 10px;font-family:"Cairo","Tajawal",sans-serif;font-weight:800;font-size:15px;color:#E9CE86}
-  .group-join-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 18px;border-radius:999px;background:linear-gradient(135deg,#25D366,#128C4A);color:#062b16;font-weight:900;font-size:16px;border:0}
-  .group-join-note{margin:10px 0 0;font-size:12.5px;color:#C6D4E8;line-height:1.85}
+  .group-card{margin-top:18px;padding:16px 14px;border-radius:18px;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.42)}
+  .group-card-label{margin:0 0 12px;font-family:"Cairo","Tajawal",sans-serif;font-weight:800;font-size:13.5px;color:#E9CE86;text-align:center}
+  .group-card-row{display:flex;align-items:center;gap:12px}
+  .group-card-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(37,211,102,.65);flex:0 0 72px;background:#0B1F3A}
+  .group-card-body{min-width:0}
+  .group-card-name{margin:0;font-weight:800;font-size:14.5px;color:#F3F7FF;line-height:1.5}
+  .group-card-sub{margin:4px 0 0;font-size:12px;color:#9FB3CC}
+  .group-card-btn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;padding:13px 18px;border-radius:999px;background:linear-gradient(135deg,#25D366,#128C4A);color:#062b16;font-weight:900;font-size:15.5px;text-decoration:none}
 </style>
 <style>
   .confirm-card{max-width:560px;margin:22px auto 0;text-align:center}
@@ -225,10 +229,16 @@ body{
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.7 2.6.3 1.3 1.3 2.7 2.4 3.6 1.6 1.3 3.2 1.8 4.2 1.8.7 0 1.3-.3 1.8-.9.2-.3.4-.8.4-1.1 0-.2 0-.3-.2-.4Z"/></svg>
         ادخل جروب صفك على واتساب
       </a>
-      <div class="group-join" id="group-join" hidden>
-        <p class="group-join-title" id="group-join-title">جروب صفك على واتساب</p>
-        <a class="btn group-join-btn" id="group-join-btn" href="#" target="_blank" rel="noopener">جروب الصف</a>
-        <p class="group-join-note">بعد ما تبعت صورة التحويل، ادخل جروب صفك عشان يوصلك كل تفاصيل الحصة.</p>
+      <div class="group-card" id="group-card" hidden>
+        <p class="group-card-label">جروب صفك على واتساب</p>
+        <div class="group-card-row">
+          <img class="group-card-avatar" id="group-card-avatar" alt="صورة جروب واتساب" width="72" height="72">
+          <div class="group-card-body">
+            <p class="group-card-name" id="group-card-name">جروب صفك</p>
+            <p class="group-card-sub">كل تفاصيل الحصة والمتابعة على الجروب</p>
+          </div>
+        </div>
+        <a class="group-card-btn" id="group-card-btn" href="#" target="_blank" rel="noopener">ادخل جروب الصف</a>
       </div>
     </div>
   </div>
@@ -299,15 +309,26 @@ body{
     'خامسة ابتدائي': 'جروب الصف الخامس الابتدائي',
     'سادسة ابتدائي': 'جروب الصف السادس الابتدائي'
   };
-  var gj = document.getElementById('group-join');
-  var gjBtn = document.getElementById('group-join-btn');
-  var gjTitle = document.getElementById('group-join-title');
+  var GROUP_IMG = {
+    'رابعة ابتدائي': 'assets/groups/g4.webp',
+    'خامسة ابتدائي': 'assets/groups/g5.webp',
+    'سادسة ابتدائي': 'assets/groups/g6.webp'
+  };
+  var GROUP_TITLE = {
+    'رابعة ابتدائي': 'مراجعة الدراسات النهائية — الصف الرابع',
+    'خامسة ابتدائي': 'مراجعة الدراسات النهائية — الصف الخامس',
+    'سادسة ابتدائي': 'مراجعة الدراسات النهائية — الصف السادس'
+  };
+  var gc = document.getElementById('group-card');
+  var gcBtn = document.getElementById('group-card-btn');
+  var gcName = document.getElementById('group-card-name');
+  var gcImg = document.getElementById('group-card-avatar');
   var glink = GRADE_LINKS[grade] || '';
-  if (gj && gjBtn && glink) {
-    gjBtn.href = glink;
-    gjBtn.textContent = GRADE_NAME[grade] || 'جروب صفك';
-    gjTitle.textContent = 'جروب صفك على واتساب';
-    gj.hidden = false;
+  if (gc && gcBtn && glink) {
+    gcBtn.href = glink;
+    gcName.textContent = GROUP_TITLE[grade] || 'جروب صفك';
+    if (gcImg && GROUP_IMG[grade]) { gcImg.src = GROUP_IMG[grade]; gcImg.alt = 'صورة ' + (GROUP_TITLE[grade] || 'جروب صفك'); }
+    gc.hidden = false;
   }
 
   var pl = document.getElementById('price-line');
