@@ -140,7 +140,7 @@
       </div>
 
       <a class="btn btn-gold pay-btn" id="pay" href="https://wa.me/201155661264" target="_blank" rel="noopener">حوّل على واتساب</a>
-      <p class="pay-note">المكان بيتأكد بعد التحويل.</p>
+      <p class="pay-note">ابعت صورة التحويل على واتساب مع اسم الطالب والصف.</p>
 
       <a class="back-link" href="../">الرجوع للمنصة</a>
     </div>
@@ -182,7 +182,7 @@
     who.appendChild(sm);
   }
 
-  var msg = 'حجزت المراجعة النهائية — اسم الطالب: ' + (name || '') + ' — الصف: ' + (grade || '') + ' — حوّلت تكلفة المراجعة ' + PRICE + ' فودافون كاش';
+  var msg = 'أنا ' + (name || '') + ' في ' + (grade || '') + ' — حوّلت تكلفة المراجعة ' + PRICE + ' فودافون كاش';
   document.getElementById('pay').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
 
   var pl = document.getElementById('price-line');
