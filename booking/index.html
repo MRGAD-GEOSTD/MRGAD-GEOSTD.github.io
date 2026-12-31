@@ -22,17 +22,17 @@
     box-shadow:var(--shadow-1);backdrop-filter:blur(10px) saturate(125%);-webkit-backdrop-filter:blur(10px) saturate(125%);
   }
   .field{margin-bottom:16px}
-  .field label{display:block;font-family:"Cairo","Tajawal",sans-serif;font-weight:800;font-size:14.5px;color:#fff;margin-bottom:7px}
+  .field label{display:block;font-family:"Cairo","Tajawal",sans-serif;font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:7px}
   .field input,.field select{
     width:100%;padding:13px 15px;border-radius:14px;
-    border:1.5px solid rgba(245,197,66,.24);
-    background:rgba(10,16,40,.6);color:#fff;
+    border:1.5px solid rgba(13,27,42,.18);
+    background:#fff;color:var(--ink);
     font-family:"Tajawal","Cairo",sans-serif;font-size:16px;font-weight:500;
     transition:border-color .2s,box-shadow .2s,background .2s;
   }
   .field select{appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5C542' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:18px;padding-left:42px}
-  .field input::placeholder{color:rgba(213,222,236,.5)}
-  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:rgba(10,16,40,.85);box-shadow:0 0 0 4px rgba(245,197,66,.16)}
+  .field input::placeholder{color:rgba(13,27,42,.42)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(212,175,55,.18)}
   .field.bad input,.field.bad select{border-color:#F2785C;box-shadow:0 0 0 4px rgba(242,120,92,.14)}
   .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
   .err{display:none;font-size:12.5px;color:#F2785C;margin-top:6px;font-weight:600}
@@ -50,10 +50,10 @@
   .site-header{background:rgba(7,11,28,.97)}
   .site-header.scrolled{background:#050814}
   .book-header-cta{padding:9px 16px;font-size:13.5px}
-  .book-desc{background:rgba(10,16,40,.58);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0 0;color:var(--ink-soft);font-size:14.5px;line-height:1.95}
+  .book-desc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0 0;color:var(--ink-soft);font-size:14.5px;line-height:1.95;box-shadow:var(--shadow-1)}
   .book-desc p{margin:0 0 10px}
   .book-desc p:last-child{margin:0}
-  .price-tag{display:inline-block;margin:12px 0 0;background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.42);color:#fff;font-weight:800;border-radius:12px;padding:9px 15px;font-size:15px}
+  .price-tag{display:inline-block;margin:12px 0 0;background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.55);color:var(--ink);font-weight:800;border-radius:12px;padding:9px 15px;font-size:15px}
   .foot{margin:16px 0 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.9}
   .foot .phone{color:var(--gold-2);font-weight:800;direction:ltr;display:inline-block}
   @media (max-width:860px){
@@ -129,7 +129,7 @@
       </div>
 
       <button class="btn btn-gold book-send" id="send" type="submit">تأكيد الحجز</button>
-      <div class="foot">لو فيه أي مشكلة في الحجز، كلّم مستر جاد على واتساب <b class="phone">+٢٠ ١١ ٥٥٦٦ ١٢٦٤</b></div>
+      <div class="foot">لو فيه أي مشكلة في الحجز، كلّم مستر جاد على واتساب <b class="phone" dir="ltr">+201155661264</b></div>
     </form>
 
 <div id="done">
