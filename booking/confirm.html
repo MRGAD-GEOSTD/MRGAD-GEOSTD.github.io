@@ -82,6 +82,9 @@
   .pay-btn{width:100%;padding:16px 20px;font-size:16.5px;font-weight:900;margin-top:4px}
   .pay-note{font-size:13px;color:var(--ink-soft);margin:12px 0 0}
   .price-line{font-size:15.5px;color:#fff;font-weight:800;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.34);border-radius:12px;padding:10px 14px;margin:16px 0 12px}
+  .group-btn{display:none;width:100%;margin-top:14px;padding:15px 18px;font-size:16px;font-weight:900;white-space:nowrap;background:linear-gradient(135deg,#25D366,#128C4A);color:#062b16;border:0;box-shadow:0 14px 30px -18px rgba(37,211,102,.9)}
+  .group-btn.on{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+  .group-btn svg{width:19px;height:19px;flex:0 0 auto}
   .back-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 20px;border-radius:999px;border:1px solid rgba(245,197,66,.34);color:var(--ink-soft);font-weight:700;font-size:14px}
   .back-link:hover{border-color:var(--gold);color:#fff}
 </style>
@@ -142,6 +145,10 @@
       <a class="btn btn-gold pay-btn" id="pay" href="https://wa.me/201155661264" target="_blank" rel="noopener">حوّل على واتساب</a>
       <p class="pay-note">ابعت صورة التحويل على واتساب مع اسم الطالب والصف.</p>
 
+      <a class="btn group-btn" id="group" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.7 2.6.3 1.3 1.3 2.7 2.4 3.6 1.6 1.3 3.2 1.8 4.2 1.8.7 0 1.3-.3 1.8-.9.2-.3.4-.8.4-1.1 0-.2 0-.3-.2-.4Z"/></svg>
+        ادخل جروب صفك على واتساب
+      </a>
       <a class="back-link" href="../">الرجوع للمنصة</a>
     </div>
   </div>
@@ -165,6 +172,13 @@
 <script>
 (function () {
   var WA = '201155661264';
+  // لينكات جروبات واتساب لكل صف — سيبها فاضية لحد ما اللينك ييجي، والزرار مش هيظهر لو اللينك فاضي.
+  // GROUP_LINKS_رابعة / GROUP_LINKS_خامسة / GROUP_LINKS_سادسة هي المتغيرات الثلاثة.
+  var GROUP_LINKS = {
+    'رابعة ابتدائي': '',   // GROUP_LINKS_رابعة
+    'خامسة ابتدائي': '',   // GROUP_LINKS_خامسة
+    'سادسة ابتدائي': ''    // GROUP_LINKS_سادسة
+  };
   // التكلفة: اكتب المبلغ هنا بس (مثال: '150 جنيه') وهو هيظهر في سطر لوحده. سيبها فاضية = مفيش سطر سعر.
   var PRICE = '١٢٠ جنيه';
   var q = new URLSearchParams(location.search);
@@ -184,6 +198,16 @@
 
   var msg = 'أنا ' + (name || '') + ' في ' + (grade || '') + ' — حوّلت تكلفة المراجعة ' + PRICE + ' فودافون كاش';
   document.getElementById('pay').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+
+  var gbtn = document.getElementById('group');
+  var glink = (GROUP_LINKS[grade] || '').trim();
+  if (glink) {
+    gbtn.href = glink;
+    gbtn.hidden = false;
+    gbtn.classList.add('on');
+  } else {
+    gbtn.hidden = true;
+  }
 
   var pl = document.getElementById('price-line');
   if (PRICE) { pl.textContent = 'تكلفة المراجعة: ' + PRICE; }
