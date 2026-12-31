@@ -208,10 +208,10 @@
   }
 
   function showDone(name, grade, klass) {
-    form.style.display = 'none';
-    done.style.display = 'block';
-    document.getElementById('done-who').textContent = name + ' — ' + grade + ' — فصل ' + klass;
-    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    var q = '?name=' + encodeURIComponent(name || '') +
+            '&grade=' + encodeURIComponent(grade || '') +
+            '&klass=' + encodeURIComponent(klass || '');
+    location.href = 'confirm.html' + q;
   }
 
   function fail(msg) {
