@@ -8,7 +8,7 @@
   var LINKS = {
     'رابعة ابتدائي': 'https://chat.whatsapp.com/DOAQdCEzaKxKvpruJNrDSY?s=cl&p=a&iam=2',
     'خامسة ابتدائي': 'https://chat.whatsapp.com/HcdT8MYr60tECgmUo2uYtn?s=cl&p=a&iam=2',
-    'سادسة ابتدائي': ''
+    'سادسة ابتدائي': 'https://chat.whatsapp.com/JGvX9dj3cYfHsJ3gOZ6rLC?s=cl&p=a&iam=2'
   };
   var GRADES = ['رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي'];
   var GROUP_NAME = {
