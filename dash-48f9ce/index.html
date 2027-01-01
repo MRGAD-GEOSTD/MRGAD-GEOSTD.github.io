@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A0E24">
+<title>داشبورد الحجوزات</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-mark-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo-mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --night:#0A0E24; --night2:#111838; --night3:#0C1230;
+  --gold:#F5C542; --gold2:#E8B931; --gold-soft:#FFE9A8;
+  --cyan:#5BD8F7; --mint:#57E2A5; --coral:#F2785C;
+  --ink:#F7F3E8; --muted:#B4C2DA; --dim:#8695B4;
+  --line:rgba(245,197,66,.24); --line2:rgba(91,216,247,.20);
+  --glass:linear-gradient(158deg,rgba(30,39,78,.72),rgba(13,18,43,.84));
+  --num:"IBM Plex Sans Arabic","Cairo",sans-serif;
+  --shadow:0 24px 48px -32px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Cairo",system-ui,sans-serif; color:var(--ink); background:var(--night);
+  min-height:100vh; padding-bottom:40px;
+  background-image:
+    radial-gradient(900px 500px at 85% -8%, rgba(91,216,247,.13), transparent 62%),
+    radial-gradient(760px 460px at 8% 4%, rgba(245,197,66,.13), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(139,123,240,.10), transparent 60%);
+  background-attachment:fixed;
+}
+.n{font-family:var(--num); direction:ltr; unicode-bidi:isolate}
+.wrap{max-width:1120px; margin:0 auto; padding:0 16px}
+/* ===== top bar ===== */
+.top{position:sticky; top:0; z-index:30; background:rgba(8,11,30,.86); backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(245,197,66,.16)}
+.top-in{display:flex; align-items:center; gap:12px; padding:12px 0}
+.top img{width:44px; height:44px; border-radius:50%; flex:0 0 auto; box-shadow:0 0 0 1px rgba(245,197,66,.3)}
+.top h1{font-size:17px; font-weight:900; line-height:1.2}
+.top .sub{font-size:11.5px; color:var(--dim); font-weight:600; margin-top:3px; display:flex; align-items:center; gap:6px}
+.dot{width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 8px var(--mint); display:inline-block}
+.dot.off{background:var(--coral); box-shadow:0 0 8px var(--coral)}
+.refresh{margin-inline-start:auto; display:flex; align-items:center; gap:7px; background:rgba(245,197,66,.12);
+  border:1px solid rgba(245,197,66,.42); color:var(--gold-soft); border-radius:999px; padding:8px 14px;
+  font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap}
+.refresh:active{transform:scale(.97)}
+.refresh svg{width:15px; height:15px}
+.refresh.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ===== kpi ===== */
+.kpis{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:16px}
+.kpi{background:var(--glass); border:1px solid var(--line); border-radius:18px; padding:15px 16px;
+  box-shadow:var(--shadow); position:relative; overflow:hidden}
+.kpi:before{content:""; position:absolute; inset-inline-start:0; top:0; width:3px; height:100%;
+  background:linear-gradient(var(--gold),transparent)}
+.kpi .lab{font-size:12.5px; color:var(--muted); font-weight:700; display:flex; align-items:center; gap:6px}
+.kpi .val{font-family:var(--num); direction:ltr; font-size:34px; font-weight:700; line-height:1.1; margin-top:6px; letter-spacing:-.5px}
+.kpi .val small{font-family:"Cairo",sans-serif; font-size:13px; font-weight:700; color:var(--dim); margin-inline-start:5px; direction:rtl}
+.kpi.gold .val{color:var(--gold)}
+.kpi.mint .val{color:var(--mint)}
+.kpi.cyan .val{color:var(--cyan)}
+.kpi .note{font-size:11.5px; color:var(--dim); font-weight:600; margin-top:4px}
+/* ===== sections ===== */
+.sec{margin-top:22px}
+.sec h2{font-size:15px; font-weight:900; display:flex; align-items:center; gap:8px; margin-bottom:10px}
+.sec h2:before{content:""; width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px rgba(245,197,66,.7)}
+.card{background:var(--glass); border:1px solid var(--line2); border-radius:18px; padding:14px; box-shadow:var(--shadow)}
+/* grade cards */
+.grades{display:grid; grid-template-columns:1fr; gap:10px}
+.g{display:flex; align-items:center; gap:12px}
+.g .name{font-size:13.5px; font-weight:800; min-width:86px}
+.g .track{flex:1; height:10px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden; display:flex}
+.g .track i{display:block; height:100%}
+.g .track .p{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.g .track .u{background:rgba(180,194,218,.28)}
+.g .nums{display:flex; gap:8px; align-items:center; font-family:var(--num); direction:ltr; font-size:13px; font-weight:700}
+.g .nums b{color:var(--gold)}
+.g .nums s{color:var(--dim); text-decoration:none}
+.g .money{font-family:var(--num); font-size:12.5px; color:var(--muted); min-width:58px; text-align:left}
+/* days */
+.days{display:flex; flex-direction:column; gap:9px}
+.day{display:flex; align-items:center; gap:10px}
+.day .dl{font-family:var(--num); direction:ltr; font-size:12px; color:var(--muted); min-width:46px; font-weight:700}
+.day .dt{flex:1; height:9px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden}
+.day .dt i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--cyan),rgba(91,216,247,.45))}
+.day .dn{font-family:var(--num); font-size:12.5px; font-weight:700; color:var(--cyan); min-width:18px; text-align:left}
+/* chips */
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{display:flex; align-items:center; gap:7px; background:rgba(255,255,255,.05); border:1px solid rgba(245,197,66,.22);
+  border-radius:11px; padding:7px 12px}
+.chip b{font-family:var(--num); direction:ltr; font-size:13px; font-weight:700}
+.chip span{font-family:var(--num); font-size:13px; font-weight:700; color:var(--gold)}
+/* rows */
+.gtabs{display:flex; gap:8px; margin-bottom:10px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
+.gtabs::-webkit-scrollbar{display:none}
+.gtab{flex:0 0 auto; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); color:var(--muted);
+  font-family:inherit; font-size:12.5px; font-weight:800; border-radius:999px; padding:8px 14px; cursor:pointer}
+.gtab.on{background:rgba(245,197,66,.16); border-color:rgba(245,197,66,.55); color:var(--gold-soft)}
+.rows{display:flex; flex-direction:column; gap:9px}
+.row{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:11px 13px}
+.row.paid{border-color:rgba(87,226,165,.28); background:rgba(87,226,165,.05)}
+.row .r1{display:flex; align-items:center; gap:8px}
+.row .nm{font-size:13.5px; font-weight:800; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.row .badge{font-size:11px; font-weight:800; border-radius:999px; padding:3px 9px; white-space:nowrap}
+.badge.y{background:rgba(87,226,165,.16); color:var(--mint); border:1px solid rgba(87,226,165,.4)}
+.badge.n{background:rgba(242,120,92,.13); color:#F0A08C; border:1px solid rgba(242,120,92,.35)}
+.row .r2{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:7px; font-size:11.5px; color:var(--muted); font-weight:600}
+.row .r2 .k{display:flex; align-items:center; gap:4px}
+.row .r2 b{font-weight:700; color:#DCE5F5; font-family:var(--num); direction:ltr}
+.row .note{margin-top:7px; font-size:11px; line-height:1.5; color:var(--dim); border-top:1px dashed rgba(255,255,255,.08); padding-top:7px}
+.row .note:empty{display:none}
+/* lock */
+.lock{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:14px}
+.lock img{width:88px; height:88px; border-radius:50%; box-shadow:0 0 0 1px rgba(245,197,66,.35), 0 18px 40px -22px #000}
+.lock h1{font-size:19px; font-weight:900}
+.lock p{font-size:13px; color:var(--muted); font-weight:600; text-align:center}
+.lock input{width:min(320px,86vw); background:rgba(255,255,255,.06); border:1px solid rgba(245,197,66,.35);
+  color:var(--ink); border-radius:14px; padding:13px 16px; font-family:var(--num); font-size:15px; text-align:center; direction:ltr}
+.lock button{width:min(320px,86vw); background:linear-gradient(180deg,#F5C542,#E0AC1F); color:#141A33; border:0;
+  border-radius:14px; padding:13px; font-family:inherit; font-size:15px; font-weight:900; cursor:pointer}
+.lock .err{color:#F0A08C; font-size:12.5px; font-weight:700; min-height:16px}
+.foot{margin-top:26px; text-align:center; font-size:11px; color:#6C7A96; font-weight:600; line-height:1.7}
+.banner{background:rgba(242,120,92,.13); border:1px solid rgba(242,120,92,.4); color:#F3B3A2; border-radius:12px;
+  padding:9px 13px; font-size:12px; font-weight:700; margin-top:12px; display:none}
+.banner.on{display:block}
+.skel{height:110px; border-radius:18px; background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.09),rgba(255,255,255,.05));
+  background-size:200% 100%; animation:sh 1.2s ease-in-out infinite}
+@keyframes sh{0%{background-position:0 0}100%{background-position:-200% 0}}
+@media (min-width:700px){
+  .kpis{grid-template-columns:repeat(4,1fr); gap:14px}
+  .kpi .val{font-size:40px}
+  .grades{grid-template-columns:repeat(3,1fr); gap:14px}
+  .g{flex-direction:column; align-items:stretch; gap:9px}
+  .g .track{width:100%; flex:0 0 10px}
+  .g .nums{justify-content:space-between}
+  .g .money{text-align:right}
+  .top h1{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<div id="lock" class="lock" hidden>
+  <img src="/assets/logo-mark.png" alt="">
+  <h1>داشبورد الحجوزات</h1>
+  <p>الصفحة دي خاصة — اكتب كود الدخول</p>
+  <input id="key" type="password" autocomplete="off" placeholder="••••••••">
+  <button id="enter">دخول</button>
+  <div class="err" id="err"></div>
+</div>
+
+<div id="app" hidden>
+  <div class="top">
+    <div class="wrap top-in">
+      <img src="/assets/logo-mark.png" alt="">
+      <div>
+        <h1>داشبورد الحجوزات</h1>
+        <div class="sub"><span class="dot" id="live"></span><span id="upd">جارٍ التحديث…</span></div>
+      </div>
+      <button class="refresh" id="rf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        تحديث
+      </button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="banner" id="banner">تعذّر التحديث — الأرقام المعروضة آخر نسخة ناجحة.</div>
+
+    <div class="kpis" id="kpis">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </div>
+
+    <div class="sec"><h2>كل صف</h2><div class="card"><div class="grades" id="grades"></div></div></div>
+    <div class="sec"><h2>الحجوزات على الأيام</h2><div class="card"><div class="days" id="days"></div></div></div>
+    <div class="sec"><h2>توزيع الفصول</h2><div class="card"><div class="chips" id="classes"></div></div></div>
+
+    <div class="sec">
+      <h2>كل الحجوزات</h2>
+      <div class="gtabs" id="gtabs"></div>
+      <div class="card"><div class="rows" id="rows"></div></div>
+    </div>
+
+    <div class="foot">
+      بيانات حيّة من شيت «حجز المراجعة النهائية» — بتتحدّث لوحدها كل ٤٥ ثانية<br>
+      صفحة خاصة — مش مربوطة بأي صفحة تانية على المنصة
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var API = 'https://script.google.com/macros/s/AKfycbznpGcnon5agOovVd7foBWK26ZnclQlUJo8jRSvyDPbsOv0Ra9M7mifxswKFD2q8AwQfg/exec';
+  var KEY = new URLSearchParams(location.search).get('k') || localStorage.getItem('dashKey') || '';
+  var DATA = null, TAB = 0, TIMER = null, BUSY = false;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = function(n){ return Number(n || 0).toLocaleString('en-US'); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  function ar2(s){ return String(s||'').replace(/[\u0660-\u0669]/g, function(ch){ return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(ch)); }); }
+
+  function parseD(v){
+    var s = String(v == null ? '' : v);
+    var m;
+    if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/)))
+      return {y:+m[1], mo:+m[2], d:+m[3], h:+m[4], mi:+m[5]};
+    if ((m = s.match(/(\d{1,2}):(\d{1,2})(?::\d{1,2})?\s*([\u0635\u0645])\s*(\d{4})\/(\d{1,2})\/(\d{1,2})/))) {
+      var h = (+m[1]) % 12; if (m[3] === '\u0645') h += 12;
+      return {y:+m[4], mo:+m[5], d:+m[6], h:h, mi:+m[2]};
+    }
+    if ((m = s.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})[ ,T]+(\d{1,2}):(\d{2})/)))
+      return {y:+m[1], mo:+m[2], d:+m[3], h:+m[4], mi:+m[5]};
+    if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/)))
+      return {y:+m[1], mo:+m[2], d:+m[3], h:0, mi:0};
+    return null;
+  }
+  function pad2(n){ return ('0' + n).slice(-2); }
+  function fmtDate(v){
+    var p = parseD(v);
+    if (!p) return String(v == null ? '' : v).slice(0, 16);
+    var ap = p.h >= 12 ? '\u0645' : '\u0635', h12 = p.h % 12; if (!h12) h12 = 12;
+    return p.d + '/' + p.mo + ' \u00b7 ' + h12 + ':' + pad2(p.mi) + ' ' + ap;
+  }
+  function sortKey(v){
+    var p = parseD(v);
+    if (!p) return '';
+    return p.y + '-' + pad2(p.mo) + '-' + pad2(p.d) + 'T' + pad2(p.h) + ':' + pad2(p.mi);
+  }
+  function fmtDay(k){
+    var m = String(k).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? (m[3] + '/' + m[2]) : k;
+  }
+
+  function showLock(msg){
+    $('lock').hidden = false; $('app').hidden = true;
+    $('err').textContent = msg || '';
+    var i = $('key'); i.value = ''; try { i.focus(); } catch(e) {}
+  }
+
+  function jsonp(){
+    return new Promise(function(res, rej){
+      var cb = 'dashcb' + Date.now() + Math.floor(Math.random() * 9999);
+      var done = false;
+      var s = document.createElement('script');
+      var t = setTimeout(function(){ finish(new Error('timeout')); }, 20000);
+      function finish(err, data){
+        if (done) return; done = true;
+        clearTimeout(t);
+        try { delete window[cb]; } catch(e) { window[cb] = undefined; }
+        if (s.parentNode) s.parentNode.removeChild(s);
+        err ? rej(err) : res(data);
+      }
+      window[cb] = function(data){ finish(null, data); };
+      s.onerror = function(){ finish(new Error('network')); };
+      s.src = API + '?action=dash&k=' + encodeURIComponent(KEY) + '&callback=' + cb + '&_=' + Date.now();
+      document.head.appendChild(s);
+    });
+  }
+
+  function render(d){
+    DATA = d;
+    var t = d.totals, pct = t.total ? Math.round(t.paid / t.total * 100) : 0;
+    $('kpis').innerHTML =
+      '<div class="kpi"><div class="lab">إجمالي الحجوزات</div><div class="val">' + nf(t.total) + '<small>حجز</small></div><div class="note">من الشيت مباشرة</div></div>' +
+      '<div class="kpi gold"><div class="lab">مدفوع</div><div class="val">' + nf(t.paid) + '<small>حجز</small></div><div class="note">' + nf(pct) + '% من الإجمالي</div></div>' +
+      '<div class="kpi"><div class="lab">لسه مدفعش</div><div class="val">' + nf(t.unpaid) + '<small>حجز</small></div><div class="note">' + nf(100 - pct) + '% من الإجمالي</div></div>' +
+      '<div class="kpi mint"><div class="lab">محصّل</div><div class="val">' + nf(t.money) + '<small>ج</small></div><div class="note">فاضل ' + nf(t.left) + ' ج</div></div>';
+
+    $('grades').innerHTML = d.grades.map(function(g){
+      var p = g.total ? (g.paid / g.total * 100) : 0;
+      return '<div class="g">' +
+        '<span class="name">' + esc(g.title) + '</span>' +
+        '<span class="track"><i class="p" style="width:' + p.toFixed(1) + '%"></i><i class="u" style="width:' + (100 - p).toFixed(1) + '%"></i></span>' +
+        '<span class="nums"><b>' + nf(g.paid) + '</b><s>/' + nf(g.total) + '</s></span>' +
+        '<span class="money">' + nf(g.money) + ' ج</span>' +
+      '</div>';
+    }).join('');
+
+    var days = Object.keys(d.days || {}).sort();
+    var max = Math.max.apply(null, days.map(function(k){ return d.days[k]; }).concat([1]));
+    $('days').innerHTML = days.map(function(k){
+      return '<div class="day"><span class="dl">' + fmtDay(k) + '</span>' +
+        '<span class="dt"><i style="width:' + (d.days[k] / max * 100).toFixed(0) + '%"></i></span>' +
+        '<span class="dn">' + nf(d.days[k]) + '</span></div>';
+    }).join('') || '<div class="day"><span class="dl">—</span></div>';
+
+    var cls = Object.keys(d.classes || {}).sort(function(a,b){ return d.classes[b] - d.classes[a]; });
+    $('classes').innerHTML = cls.map(function(c){
+      return '<span class="chip"><b>' + esc(c) + '</b><span>' + nf(d.classes[c]) + '</span></span>';
+    }).join('');
+
+    $('gtabs').innerHTML = d.grades.map(function(g, i){
+      return '<button class="gtab' + (i === TAB ? ' on' : '') + '" data-i="' + i + '">' + esc(g.title) + ' · ' + nf(g.total) + '</button>';
+    }).join('');
+    renderRows();
+  }
+
+  function renderRows(){
+    if (!DATA) return;
+    var g = DATA.grades[TAB] || { rows: [] };
+    var rows = g.rows.slice().sort(function(a, b){ return sortKey(b.date).localeCompare(sortKey(a.date)); });
+    if (!rows.length) { $('rows').innerHTML = '<div class="row"><div class="nm">مفيش حجوزات في الصف ده</div></div>'; return; }
+    $('rows').innerHTML = rows.map(function(r){
+      return '<div class="row' + (r.paid ? ' paid' : '') + '">' +
+        '<div class="r1"><span class="nm">' + esc(r.name) + '</span>' +
+          '<span class="badge ' + (r.paid ? 'y' : 'n') + '">' + (r.paid ? 'مدفوع' : 'لسه') + '</span></div>' +
+        '<div class="r2">' +
+          '<span class="k">الفصل <b>' + (r.cls ? esc(r.cls) : '—') + '</b></span>' +
+          '<span class="k">الحصة <b>' + (r.session ? esc(r.session) : '—') + '</b></span>' +
+          '<span class="k">الهاتف <b>' + (r.phone ? esc(ar2(r.phone)) : '—') + '</b></span>' +
+          '<span class="k">الحجز <b>' + fmtDate(r.date) + '</b></span>' +
+        '</div>' +
+        (r.note ? '<div class="note">' + esc(r.note) + '</div>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  function stamp(){
+    var now = new Date();
+    var h = now.getHours(), ap = h >= 12 ? 'م' : 'ص', h12 = h % 12 || 12;
+    var mi = ('0' + now.getMinutes()).slice(-2), se = ('0' + now.getSeconds()).slice(-2);
+    $('upd').textContent = 'آخر تحديث ' + h12 + ':' + mi + ':' + se + ' ' + ap;
+  }
+
+  function load(silent){
+    if (BUSY) return Promise.resolve();
+    BUSY = true;
+    $('rf').classList.add('spin');
+    return jsonp().then(function(d){
+      if (!d || d.ok !== true) {
+        if (d && d.error === 'auth') {
+          localStorage.removeItem('dashKey'); KEY = '';
+          showLock('الكود غلط — جرّب تاني');
+          return;
+        }
+        throw new Error('bad');
+      }
+      localStorage.setItem('dashKey', KEY);
+      if (location.search.indexOf('k=') >= 0) { try { history.replaceState(null, '', location.pathname); } catch(e) {} }
+      $('banner').classList.remove('on');
+      $('live').classList.remove('off');
+      render(d);
+      stamp();
+    }).catch(function(){
+      $('banner').classList.add('on');
+      $('live').classList.add('off');
+      if (!DATA && !silent) showLock('');
+    }).then(function(){
+      BUSY = false;
+      $('rf').classList.remove('spin');
+    });
+  }
+
+  function start(){
+    if (!KEY) { showLock(''); return; }
+    $('lock').hidden = true; $('app').hidden = false;
+    load();
+    if (TIMER) clearInterval(TIMER);
+    TIMER = setInterval(function(){ if (!document.hidden) load(true); }, 45000);
+  }
+
+  $('enter').addEventListener('click', function(){
+    var v = $('key').value.trim();
+    if (!v) return;
+    KEY = v; start();
+  });
+  $('key').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('enter').click(); });
+  $('rf').addEventListener('click', function(){ load(); });
+  $('gtabs').addEventListener('click', function(e){
+    var b = e.target.closest('.gtab'); if (!b) return;
+    TAB = +b.dataset.i;
+    [].forEach.call($('gtabs').children, function(c){ c.classList.toggle('on', c === b); });
+    renderRows();
+  });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) load(true); });
+
+  start();
+})();
+</script>
+</body>
+</html>
